@@ -45,6 +45,9 @@
 // Triggers: geo-regime-aggregator.yml (every 4h, gated) and
 // geo-regime-full-scan.yml (1-2x/day, always full).
 
+import { fetchPhysicalOil } from '../lib/physicalOil.mjs'
+import { fetchLatestDebrief, buildRuinsPrompt } from '../lib/ruinsReport.mjs'
+
 const WM_BASE = process.env.WORLDMONITOR_API_BASE || 'https://www.worldmonitor.app'
 
 const RISK_TO_IMPLICATION = [
@@ -792,6 +795,29 @@ async function analyzeHeadlines(articles, key) {
   } catch { return null }
 }
 
+// Re-analyzed only when a new Debrief is published (about once a day).
+async function analyzeRuins(articles, prior, key) {
+  try {
+    const debrief = await fetchLatestDebrief()
+    if (!debrief || debrief.link === prior?.link || !articles.length) return { ruins: prior ?? null, fresh: false }
+    const { verdict, tokenUsage } = await callOneMinOnce(buildRuinsPrompt(debrief, articles), key, MODEL)
+    const { body, ...meta } = debrief
+    return {
+      fresh: true,
+      ruins: {
+        ...meta,
+        analyzedAt: new Date().toISOString(),
+        analystCalls: Array.isArray(verdict.analyst_calls) ? verdict.analyst_calls : [],
+        missedStories: Array.isArray(verdict.missed_stories) ? verdict.missed_stories : [],
+        tokenUsage,
+      },
+    }
+  } catch (e) {
+    console.log('Ruins Report step failed:', e.message)
+    return { ruins: prior ?? null, fresh: false }
+  }
+}
+
 function sb() {
   const url = process.env.SUPABASE_URL, key = process.env.SUPABASE_SERVICE_ROLE_KEY
   if (!url || !key) return null
@@ -804,7 +830,7 @@ function sb() {
 async function readLastSnapshot() {
   const c = sb(); if (!c) return null
   try {
-    const r = await fetch(`${c.url}/rest/v1/geo_regime_last_snapshot?id=eq.1&select=material,pending,raw,captured_at,tier_tracking,market_pricing`, { headers: c.headers })
+    const r = await fetch(`${c.url}/rest/v1/geo_regime_last_snapshot?id=eq.1&select=material,pending,raw,captured_at,tier_tracking,market_pricing,headlines`, { headers: c.headers })
     if (!r.ok) return null
     return (await r.json())[0] ?? null
   } catch { return null }
@@ -915,7 +941,7 @@ async function handleReadOnly(req, res) {
       fetch(`${c.url}/rest/v1/geo_regime_runs?select=id,evaluated_at,run_type,flagged,confidence,risk_category,categories_considered,categories_dismissed_reason,verdict,diff,token_usage,source_errors&order=evaluated_at.desc&limit=${limit}`, { headers: c.headers }),
       fetch(`${c.url}/rest/v1/geopolitical_signals?select=*&order=severity.desc`, { headers: c.headers }),
       fetch(`${c.url}/rest/v1/current_regime?select=*&limit=1`, { headers: c.headers }),
-      fetch(`${c.url}/rest/v1/geo_regime_last_snapshot?id=eq.1&select=tier_tracking,market_pricing,headlines`, { headers: c.headers }),
+      fetch(`${c.url}/rest/v1/geo_regime_last_snapshot?id=eq.1&select=tier_tracking,market_pricing,headlines,chokepoints:raw->chokepoints`, { headers: c.headers }),
     ]
     if (window > 0) {
       const trajLimit = window * 6
@@ -935,6 +961,8 @@ async function handleReadOnly(req, res) {
       regimeRes.ok ? regimeRes.json() : [],
       snapshotRes.ok ? snapshotRes.json() : [],
     ])
+    // raw.chokepoints is World Monitor's response object, which nests the list under .chokepoints
+    const physical = await fetchPhysicalOil(snapshot[0]?.chokepoints).catch(() => null)
     const trajectory = window > 0 && dbResults[4]?.ok ? await dbResults[4].json() : []
     const assessedRuns = window > 0 && dbResults[5]?.ok ? await dbResults[5].json() : []
     const reasoningTimeline = assessedRuns.map(r => ({
@@ -948,7 +976,7 @@ async function handleReadOnly(req, res) {
       diff: r.diff && Object.keys(r.diff).length ? Object.keys(r.diff) : null,
     }))
     res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=120')
-    return res.status(200).json({ runs, signals, regime: regime[0] ?? null, tierTracking: snapshot[0]?.tier_tracking ?? null, marketPricing: snapshot[0]?.market_pricing ?? null, headlines: snapshot[0]?.headlines ?? null, trajectory, reasoningTimeline, polymarket })
+    return res.status(200).json({ runs, signals, regime: regime[0] ?? null, tierTracking: snapshot[0]?.tier_tracking ?? null, marketPricing: snapshot[0]?.market_pricing ?? null, headlines: snapshot[0]?.headlines ?? null, trajectory, reasoningTimeline, polymarket, physical })
   } catch (err) {
     return res.status(500).json({ error: err.message })
   }
@@ -991,9 +1019,10 @@ export default async function handler(req, res) {
 
     // ── Gated skip: no material change, not forced, not a full scan ────────
     if (!scanFull && !force && !diff.changed) {
-      // Preserve prior headline analysis on gated-skip (no LLM runs to regenerate it)
-      if (lastSnapshot?.headlines?.analysis) headlines.analysis = lastSnapshot.headlines.analysis
-      await writeLastSnapshot(gated.nextConfirmed, gated.nextPending, signals, tierTracking, marketPricing, headlines)
+      // No LLM on a skip: keep the prior grouped set intact (group indices point into
+      // its own article list, so analysis can't be moved onto fresh articles).
+      const kept = lastSnapshot?.headlines?.analysis ? lastSnapshot.headlines : headlines
+      await writeLastSnapshot(gated.nextConfirmed, gated.nextPending, signals, tierTracking, marketPricing, kept)
       const skipVerdict = {
         flagged: false, skipped: true, reason: 'no material change since last snapshot',
         pendingCategories: gated.pendingCategories,
@@ -1013,11 +1042,18 @@ export default async function handler(req, res) {
       ? buildFullPrompt(signals, errors)
       : buildDeltaPrompt(signals, material, diff, errors)
 
-    const [{ verdict, tokenUsage }, headlineAnalysis] = await Promise.all([
+    const priorHeadlines = lastSnapshot?.headlines
+    const [{ verdict, tokenUsage }, headlineAnalysis, ruinsResult] = await Promise.all([
       callOneMin(prompt, oneMinKey),
       analyzeHeadlines(headlines.articles, oneMinKey),
+      analyzeRuins(headlines.articles, priorHeadlines?.ruins, oneMinKey),
     ])
     headlines.analysis = headlineAnalysis
+    // If grouping failed, keep the last grouped set rather than showing a flat list.
+    const storedHeadlines = {
+      ...(!headlineAnalysis && priorHeadlines?.analysis ? priorHeadlines : headlines),
+      ruins: ruinsResult.ruins,
+    }
     const result = { verdict, evaluatedAt: new Date().toISOString(), runType, tokenUsage }
 
     // Persist the flag, but never discard a completed LLM verdict over a
@@ -1028,11 +1064,13 @@ export default async function handler(req, res) {
       catch (e) { upsertError = e.message }
     }
 
-    const runRecordError = await insertRunRecord({ runType, verdict, inputHash, errors, diff: diff.deltas, tokenUsage })
+    // Each new set of analyst calls is also kept on its run row so they can be graded later.
+    const recorded = ruinsResult.fresh ? { ...verdict, ruins_report: ruinsResult.ruins } : verdict
+    const runRecordError = await insertRunRecord({ runType, verdict: recorded, inputHash, errors, diff: diff.deltas, tokenUsage })
     // Full-scan: promote everything, clear all pending. Gated-triggered:
     // gated.nextConfirmed/nextPending already reflect the hysteresis outcome.
-    if (scanFull) await writeLastSnapshot(material, {}, signals, tierTracking, marketPricing, headlines)
-    else await writeLastSnapshot(gated.nextConfirmed, gated.nextPending, signals, tierTracking, marketPricing, headlines)
+    if (scanFull) await writeLastSnapshot(material, {}, signals, tierTracking, marketPricing, storedHeadlines)
+    else await writeLastSnapshot(gated.nextConfirmed, gated.nextPending, signals, tierTracking, marketPricing, storedHeadlines)
 
     return res.status(200).json({
       ...result, diff: diff.deltas, upsertedSignal: upserted?.slug ?? null, upsertError, runRecordError, sourceErrors: errors,

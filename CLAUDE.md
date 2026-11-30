@@ -328,11 +328,10 @@ App.jsx
   with assessment age shown, suppressed after 30 days (or grey "No
   meaningful de-escalation signals" when none found). `CounterSignals`
   component in `GeoRegimePanel.jsx`.
-- **Gated-skip headline analysis preservation** (fixed 2026-09-17):
-  `writeLastSnapshot` on gated-skip was overwriting stored `headlines`
-  (which included `.analysis` with grouped themes) with freshly-fetched
-  raw articles (no analysis). Now preserves prior `headlines.analysis`
-  during gated-skip so grouped headline themes persist between LLM runs.
+- **Headline grouping preservation** (fixed 2026-11-30; the 2026-09-17 attempt
+  never worked because `readLastSnapshot` didn't select `headlines`): on a
+  gated-skip, or when `analyzeHeadlines` fails, the prior articles+analysis are
+  kept together (group indices point into their own article list).
 - flagged=true → upsert `geopolitical_signals` (history trigger appends transitions);
   `current_regime` VIEW is what the dashboard will eventually read as a gate/weight
   on Granville timing rules (never an entry signal). Cross-repo wiring is a future step.
@@ -577,7 +576,18 @@ array in response.
 - Supabase schema: `../geo-monitor-scaffold/*.sql` (all applied)
 - worldmonitor clone: `../worldmonitor` (branch `geo-variant`)
 
-### Noah Predict Sanity Check (added 2026-09-13)
+### Physical Oil + Analyst Views (added 2026-11-30)
+Both are descriptive and **never reach the geo verdict prompt or confidence score**.
+- `lib/physicalOil.mjs` — computed live in the unauthenticated GET (`physical` in response). Brent spot (FRED DCOILBRENTEU, ~1wk lag) minus Yahoo `BZ=F` close on the same date (+20-session avg; small gaps are timing noise); EIA weekly stocks + refinery utilization from keyless `ir.eia.gov/wpsr/table1.csv` / `table9.csv`; Hormuz/Bab el-Mandeb/Suez flows reused from World Monitor `raw.chokepoints` (PortWatch-derived; excludes AIS-dark ships).
+- `lib/ruinsReport.mjs` — Ruins Report daily Debrief from `ruinsreport.substack.com/feed`. On LLM runs only, and only when a new Debrief appears (~15.5K 1min.ai credit each), extracts `analystCalls` + `missedStories` (vs our headlines). Stored in `geo_regime_last_snapshot.headlines.ruins`; each fresh result is also saved to that run's `geo_regime_runs.verdict.ruins_report` for future grading (no grading yet).
+- UI: `src/components/PhysicalOil.jsx` (`PhysicalOil`, `AnalystCard`).
+- Local preview servers could not reach outside APIs (2026-11-30); verified UI with a captured response.
+
+### Geo monitor predictive review (2026-11-30)
+535 runs Jul 11–Nov 30: 531 flagged; confidence showed no usable oil-price edge (Nov avg 86 while WTI fell ~18%). User's view: tensions are genuinely extreme, no pre-conflict baseline exists, and paper oil often diverges from physical reality — hence the Physical Oil card.
+
+### Noah Predict Sanity Check (added 2026-09-13, DISABLED 2026-11-30)
+Disabled at user request (not working properly / not helpful). Scheduled task `noah-sanity-check` is paused; do not re-enable unless asked. Details below are historical.
 
 Weekly automated comparison of Geo Monitor trajectory vs Noah Predict's
 independent `risk_current_read` assessment. Runs as a **Claude desktop

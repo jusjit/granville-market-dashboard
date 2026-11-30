@@ -1,6 +1,7 @@
 import { useState, Component } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { WORLD_MAP_PATH } from '../lib/worldMapPath'
+import { PhysicalOil, AnalystCard } from './PhysicalOil'
 
 class GeoErrorBoundary extends Component {
   constructor(props) { super(props); this.state = { error: null } }
@@ -923,7 +924,7 @@ function Headlines({ headlineData }) {
     return (
       <div className="rounded-lg border border-slate-800 bg-slate-900/30 px-3 py-2">
         <p className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider mb-2">
-          Headlines <span className="normal-case font-normal text-slate-600">({articles.length} sources · GDELT)</span>
+          Headlines <span className="normal-case font-normal text-slate-600">({articles.length} sources · {headlineData.source ?? 'news'})</span>
         </p>
         <div className="space-y-1.5">
           {groups.map((g, gi) => {
@@ -987,7 +988,7 @@ function Headlines({ headlineData }) {
   return (
     <div className="rounded-lg border border-slate-800 bg-slate-900/30 px-3 py-2">
       <p className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider mb-1">
-        Headlines <span className="normal-case font-normal text-slate-600">({articles.length} sources · GDELT)</span>
+        Headlines <span className="normal-case font-normal text-slate-600">({articles.length} sources · {headlineData.source ?? 'news'})</span>
       </p>
       <div className="space-y-0.5">
         {visible.map((a, i) => (
@@ -1387,8 +1388,10 @@ export default function GeoRegimePanel({ data, loading, error }) {
                     <WorldBriefing latestRun={latestRun} />
                     <TrajectoryLayer trajectory={trajectory} reasoningTimeline={reasoningTimeline} />
                     <MarketPricing marketPricing={data?.marketPricing} />
+                    <PhysicalOil physical={data?.physical} />
                     <PolymarketLayer polymarket={data?.polymarket} />
                     <Headlines headlineData={headlineData} />
+                    <AnalystCard ruins={headlineData?.ruins} />
                   </>
                 )}
 
