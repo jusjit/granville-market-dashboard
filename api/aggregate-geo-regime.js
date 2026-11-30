@@ -77,11 +77,14 @@ async function mintWmSession() {
   return decodeURIComponent(m[1])
 }
 
+// Error messages are stored and served publicly, so credentials must never survive in them.
+const redactKeys = s => String(s).replace(/((?:api_?key|apikey|token)=)[^&\s"]+/gi, '$1REDACTED')
+
 async function fetchJson(url, timeoutMs = 15000, wmToken = null) {
   const headers = { Accept: 'application/json', 'User-Agent': WM_UA }
   if (wmToken) headers['X-WorldMonitor-Key'] = wmToken
   const r = await fetch(url, { signal: AbortSignal.timeout(timeoutMs), headers })
-  if (!r.ok) throw new Error(`${url} -> ${r.status}`)
+  if (!r.ok) throw new Error(`${redactKeys(url)} -> ${r.status}`)
   return r.json()
 }
 
@@ -129,7 +132,6 @@ async function gatherSignals() {
     wtiSpot: fredKey ? fredSeries('DCOILWTICO', fredKey) : Promise.resolve(null),   // WTI crude
     brent: fredKey ? fredSeries('DCOILBRENTEU', fredKey) : Promise.resolve(null),  // Brent crude
     natGas: fredKey ? fredSeries('DHHNGSP', fredKey) : Promise.resolve(null),      // Henry Hub natural gas
-    gold: fredKey ? fredSeries('GOLDAMGBD228NLBM', fredKey) : Promise.resolve(null), // London AM gold fix
     copper: fredKey ? fredSeries('PCOPPUSDM', fredKey) : Promise.resolve(null),    // copper (monthly)
   }
   const keys = Object.keys(tasks)
@@ -138,7 +140,7 @@ async function gatherSignals() {
   const errors = []
   keys.forEach((k, i) => {
     if (settled[i].status === 'fulfilled') signals[k] = settled[i].value
-    else { signals[k] = null; errors.push(`${k}: ${settled[i].reason?.message ?? 'failed'}`) }
+    else { signals[k] = null; errors.push(redactKeys(`${k}: ${settled[i].reason?.message ?? 'failed'}`)) }
   })
   return { signals, errors }
 }
@@ -224,7 +226,6 @@ function extractMarketPricing(s) {
     wti: { value: latest(s.wtiSpot), series: 'DCOILWTICO', label: 'WTI Crude' },
     brent: { value: latest(s.brent), series: 'DCOILBRENTEU', label: 'Brent Crude' },
     natGas: { value: latest(s.natGas), series: 'DHHNGSP', label: 'Natural Gas (HH)' },
-    gold: { value: latest(s.gold), series: 'GOLDAMGBD228NLBM', label: 'Gold (London AM)' },
     copper: { value: latest(s.copper), series: 'PCOPPUSDM', label: 'Copper (monthly)' },
   }
 }
@@ -392,7 +393,7 @@ const SIGNAL_TO_MATERIAL_KEY = {
 }
 
 // Market data keys — excluded from the LLM prompt and material-state diffing.
-const MARKET_SIGNAL_KEYS = new Set(['wtiSpot', 'brent', 'natGas', 'gold', 'copper'])
+const MARKET_SIGNAL_KEYS = new Set(['wtiSpot', 'brent', 'natGas', 'copper'])
 
 // Delta prompt — used by gated-triggered mode. Chokepoints (+ hormuz) are
 // core to the trading thesis so they're always sent in full regardless of

@@ -482,8 +482,9 @@ violet pill-button switcher (same pattern as AlmaPanel sigma band selector).
    human-readable names.
 3. **Market Pricing** (revised 2026-08-12) — geo-relevant commodities from
    FRED: WTI Crude (DCOILWTICO), Brent Crude (DCOILBRENTEU), Natural Gas
-   Henry Hub (DHHNGSP), Gold London AM (GOLDAMGBD228NLBM), Copper monthly
-   (PCOPPUSDM). Each tile labeled with its geo-theme relevance. Removed
+   Henry Hub (DHHNGSP), Copper monthly (PCOPPUSDM). Gold removed 2026-11-30 (FRED
+   GOLDAMGBD228NLBM returns 400); source-error URLs are now key-redacted
+   (`redactKeys`) because they are stored and served publicly. Each tile labeled with its geo-theme relevance. Removed
    VIX/HY OAS/USD/JPY (redundant with main dashboard). Baltic Dry Index
    not available on FRED — would need external source.
 4. **Polymarket Layer** (added 2026-08-12, tightened 2026-08-17) — dynamic

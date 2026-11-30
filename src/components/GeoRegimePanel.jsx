@@ -798,7 +798,6 @@ function MarketPricing({ marketPricing }) {
     { key: 'wti', ...marketPricing.wti, theme: 'Hormuz / oil shock' },
     { key: 'brent', ...marketPricing.brent, theme: 'Hormuz / oil shock' },
     { key: 'natGas', ...marketPricing.natGas, theme: 'Energy supply' },
-    { key: 'gold', ...marketPricing.gold, theme: 'Safe haven / geo stress' },
     { key: 'copper', ...marketPricing.copper, theme: 'Taiwan / China demand' },
   ].filter(i => i.value != null)
 
@@ -809,7 +808,7 @@ function MarketPricing({ marketPricing }) {
       <p className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider mb-1.5">
         Market Pricing <span className="normal-case font-normal text-slate-600">(independent — not used in geo scoring)</span>
       </p>
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
         {items.map(i => (
           <div key={i.key} className="rounded-lg border border-slate-800 bg-slate-950/40 px-2.5 py-1.5">
             <p className="text-[9px] text-slate-500 uppercase tracking-wider">{i.label}</p>
