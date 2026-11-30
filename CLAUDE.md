@@ -182,7 +182,8 @@ Tables: `intraday_posts` (Alma daily levels), `weekly_posts`, `market_data` (SPX
 1b. **Overnight Context (descriptive)** — ES overnight OHLC/range/volume vs 20d, gap in pts/σ, range position, timing split, foreign-index spillover z-scores, one-line summary, feed timestamps + stale/missing chips. Both dashboards.
 2. **Vol Surface** — SPX term structure, Tradier/ORATS options data. Has its own Refresh button (re-fetches live data without refreshing the full dashboard) + Compare snapshot toggle for historical overlay.
 3. **AI Synthesis** — indigo panel, gemini-3-flash-preview via 1min.ai, updates on refresh
-4. **Granville Composite** — Recharts half-circle gauge (0–100)
+**Granville sections 4–6 hidden (2026-11-30, user no longer uses them)**: `SHOW_GRANVILLE = false` in `App.jsx` hides the composite gauge, signal cards and signal log on both dashboards; set it to `true` to restore. The signals are still fetched because the AI synthesis prompt (`api/synthesis.js`) is built on the Granville composite. Header subtitle and footer no longer mention Granville.
+4. **Granville Composite** (hidden) — Recharts half-circle gauge (0–100)
 5. **7 Granville Signal Cards** — green/yellow/red
 6. **Granville Signal Log** — plain-English bullet log
 7. **Macro Conditions** — slate cards, descriptive only (not scored)

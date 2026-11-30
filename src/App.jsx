@@ -20,6 +20,9 @@ import LoginGate from './components/LoginGate'
 
 const SHOW_ALMA = import.meta.env.VITE_SHOW_ALMA === 'true'
 const SHOW_GEO = import.meta.env.VITE_SHOW_GEO_REGIME === 'true'
+// Granville composite, signal cards and signal log hidden 2026-11-30 (user no longer uses them).
+// The signals are still fetched because the AI synthesis prompt is built on them.
+const SHOW_GRANVILLE = false
 import Header from './components/Header'
 import ScoreGauge from './components/ScoreGauge'
 import SignalCard from './components/SignalCard'
@@ -245,7 +248,7 @@ export default function App() {
         />
 
         {/* Section 4 — Granville Composite */}
-        <section>
+        {SHOW_GRANVILLE && <section>
           <h2 className="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-3">
             Granville Composite
           </h2>
@@ -262,10 +265,10 @@ export default function App() {
               />
             )}
           </div>
-        </section>
+        </section>}
 
         {/* Granville Signal Cards */}
-        {signals.length > 0 && (
+        {SHOW_GRANVILLE && signals.length > 0 && (
           <section>
             <h2 className="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-3">
               Granville Signal Cards
@@ -279,7 +282,7 @@ export default function App() {
         )}
 
         {/* Granville Signal Log — directly below the signal cards */}
-        {signals.length > 0 && <SignalLog signals={signals} />}
+        {SHOW_GRANVILLE && signals.length > 0 && <SignalLog signals={signals} />}
 
         {/* Macro Conditions */}
         <section>
@@ -335,7 +338,7 @@ export default function App() {
         )}
 
         <p className="text-xs text-slate-600 text-center pb-4">
-          Cross-validate at stockcharts.com · finviz.com · Data: Finnhub + FRED · Based on Granville's 1960 timing system
+          Cross-validate at stockcharts.com · finviz.com · Data: Finnhub + FRED + Tradier
         </p>
       </main>
     </div>

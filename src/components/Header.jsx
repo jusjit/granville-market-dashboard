@@ -15,7 +15,7 @@ export default function Header({ lastUpdated, onRefresh, loading }) {
           Granville Market Dashboard
         </h1>
         <p className="text-xs text-slate-500 mt-0.5">
-          Granville's 1960 timing system · ETF ratio signals
+          Vol surface · macro · treasury auctions
         </p>
       </div>
 
