@@ -27,6 +27,13 @@ function NextSession({ n, baseline }) {
           <span className="text-slate-500"> (flag at +15%)</span>
         </span>
       </div>
+      <p className="text-[11px] text-slate-500 mt-1">
+        Based on the {weekday(n.basedOnClose)} {md(n.basedOnClose)} close.
+        {n.scored === false && (
+          <span className="text-amber-500/80"> Not scored: this reading spans a weekend or holiday, which VIX1D also prices, so it
+          runs high and isn't counted in the stats below.</span>
+        )}
+      </p>
       {f?.n > 0 && (
         <p className="text-[11px] text-slate-400 mt-2">
           Flagged days so far: SPX next day <span className="font-mono text-slate-200">{sgn(f.retBp)} bp</span> vs{' '}
