@@ -976,6 +976,8 @@ async function handleReadOnly(req, res) {
       dismissed: r.verdict?.categories_dismissed_reason || null,
       diff: r.diff && Object.keys(r.diff).length ? Object.keys(r.diff) : null,
     }))
+    // Rows written before 2026-11-30 still hold keys in source_errors (history is not editable).
+    for (const r of runs) if (Array.isArray(r.source_errors)) r.source_errors = r.source_errors.map(redactKeys)
     res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=120')
     return res.status(200).json({ runs, signals, regime: regime[0] ?? null, tierTracking: snapshot[0]?.tier_tracking ?? null, marketPricing: snapshot[0]?.market_pricing ?? null, headlines: snapshot[0]?.headlines ?? null, trajectory, reasoningTimeline, polymarket, physical })
   } catch (err) {
