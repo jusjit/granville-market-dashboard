@@ -11,7 +11,9 @@ const weekday = s => s ? new Date(`${s}T12:00:00Z`).toLocaleDateString('en-US', 
 
 function NextSession({ n, baseline }) {
   if (!n) return null
-  const flagged = n.orig
+  // After a weekend/holiday the headline uses the closure-relative reading (its own usual level).
+  const closure = n.scored === false && n.closurePct != null
+  const flagged = closure ? n.closureFlag : n.orig
   const f = baseline?.original?.flagged, o = baseline?.original?.other
   return (
     <div className={`rounded-lg border px-4 py-3 ${flagged ? 'border-amber-800/60 bg-amber-950/20' : 'border-slate-700/60 bg-slate-900/60'}`}>
@@ -23,15 +25,16 @@ function NextSession({ n, baseline }) {
           {flagged ? 'Flagged' : 'Not flagged'}
         </span>
         <span className="text-sm text-slate-300">
-          one-day vol <span className="font-mono font-semibold">{sgn(n.premiumPct)}%</span> vs usual
+          one-day vol <span className="font-mono font-semibold">{sgn(closure ? n.closurePct : n.premiumPct)}%</span> vs {closure ? 'usual weekend/holiday level' : 'usual'}
           <span className="text-slate-500"> (flag at +15%)</span>
         </span>
       </div>
       <p className="text-[11px] text-slate-500 mt-1">
         Based on the {weekday(n.basedOnClose)} {md(n.basedOnClose)} close.
         {n.scored === false && (
-          <span className="text-amber-500/80"> Not scored: this reading spans a weekend or holiday, which VIX1D also prices, so it
-          runs high and isn't counted in the stats below.</span>
+          <span className="text-amber-500/80"> Spans a weekend or holiday, which VIX1D also prices, so it runs high and isn't
+          counted in the weekday stats.{closure && <> Against weekday closes it reads{' '}
+          <span className="font-mono">{sgn(n.premiumPct)}%</span>; tracked in the weekend/holiday row instead.</>}</span>
         )}
       </p>
       {f?.n > 0 && (
@@ -165,6 +168,19 @@ export default function KinkScorecard() {
                   ['Earnings move ÷ priced, flagged / not', '—', pair(v9.forward.earnFlagged?.z, v9.forward.earnNotFlagged?.z)],
                 ]}
               />
+
+              {v9.closure && (
+                <StatRows
+                  title="After a weekend or holiday · vs other weekend/holiday closes"
+                  forwardLabel="Forward"
+                  rows={[
+                    ['Sessions, flagged / not', `${v9.closure.baseline.flagged.n} / ${v9.closure.baseline.other.n}`, `${v9.closure.forward.flagged.n} / ${v9.closure.forward.other.n}`],
+                    ['Next session bp, flagged / not', pair(v9.closure.baseline.flagged.retBp, v9.closure.baseline.other.retBp, 'bp'), pair(v9.closure.forward.flagged.retBp, v9.closure.forward.other.retBp, 'bp')],
+                    ['Up %, flagged', v9.closure.baseline.flagged.upPct == null ? '—' : `${v9.closure.baseline.flagged.upPct}%`, v9.closure.forward.flagged.upPct == null ? '—' : `${v9.closure.forward.flagged.upPct}%`],
+                    ['Move ÷ priced, flagged / not', pair(v9.closure.baseline.flagged.z, v9.closure.baseline.other.z), pair(v9.closure.forward.flagged.z, v9.closure.forward.other.z)],
+                  ]}
+                />
+              )}
 
               <StatRows
                 title={`Surface kinks · through ${md(s.dataThrough)}`}
