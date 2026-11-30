@@ -31,50 +31,71 @@ async function cacheWrite(paragraph, inputHash, id = 1) {
   } catch { /* cache write failure is non-fatal */ }
 }
 
-function hashInputs(granvilleData, macroData) {
-  return JSON.stringify({
-    composite: Math.round((granvilleData.compositeScore ?? 0) / 5) * 5,
-    divergence: granvilleData.divergenceWarning,
-    signals: (granvilleData.signals ?? []).map(s => s.reading),
-    volStates: (macroData.volAndRisk ?? []).map(s => s.state),
-    ratesStates: (macroData.ratesAndCredit ?? []).map(s => s.state),
+// Rewritten 2026-11-30 without Granville (user stopped using it). Input = buildSynthesisContext()
+// in src/lib/synthesis.js: macro states, overnight ES context, the front of the vol surface with its
+// events and kinks, and the kink scorecard's next-session one-day vol reading. Any part may be null.
+function hashInputs(ctx) {
+  const v = ctx.volSurface ?? []
+  return 'v3:' + JSON.stringify({
+    macro: [...(ctx.macro?.volAndRisk ?? []), ...(ctx.macro?.ratesAndCredit ?? [])].map(s => s.state),
+    gap: ctx.overnight ? [ctx.overnight.session, ctx.overnight.gapLabel] : null,
+    front: v.map(p => [p.exp, Math.round(p.ivPct), p.kink, p.events]),
+    oneDay: ctx.oneDay ? [ctx.oneDay.session, ctx.oneDay.flagged, Math.round((ctx.oneDay.pct ?? 0) / 5)] : null,
   })
 }
 
-function buildPrompt(granvilleData, macroData) {
-  const { signals, compositeScore, divergenceWarning } = granvilleData
-  const { volAndRisk, ratesAndCredit } = macroData
-  const signalLines = (signals ?? []).map(s => `  - ${s.label} (${s.numerator}${s.denominator ? '/' + s.denominator : ''}): ${s.reading}, ${s.pctChange != null ? (s.pctChange >= 0 ? '+' : '') + s.pctChange.toFixed(2) + '%' : 'unavailable'}`).join('\n')
-  const volLines = (volAndRisk ?? []).filter(s => !s.error).map(s => `  - ${s.label}: ${s.state} (${s.formatted})`).join('\n')
-  const ratesLines = (ratesAndCredit ?? []).filter(s => !s.error).map(s => `  - ${s.label}: ${s.state} at ${s.formatted}`).join('\n')
-  const divergenceNote = divergenceWarning ? 'ACTIVE DIVERGENCE WARNING: SPY is rising but RSP/SPY breadth ratio is falling — composite capped at 60.' : 'No breadth divergence warning active.'
-  return `You are a pre-market market intelligence assistant for a sophisticated trader using Granville's 1960 timing system. Synthesize these signals into a morning read written in the MINTO PYRAMID style: lead with the single governing conclusion, then the grouped supporting reasons, then the action.
+function buildPrompt(ctx) {
+  const line = s => `  - ${s.label}: ${s.state} (${s.formatted})`
+  const macro = [
+    'Vol & risk:', ...(ctx.macro?.volAndRisk ?? []).map(line),
+    'Rates & credit:', ...(ctx.macro?.ratesAndCredit ?? []).map(line),
+  ].join('\n')
+  const on = ctx.overnight
+  const overnight = on
+    ? `  Session ${on.session}: ${on.summary}${on.provisional ? ' (provisional, before 8:30 CT)' : ''}`
+    : '  (unavailable)'
+  const surface = (ctx.volSurface ?? []).length
+    ? ctx.volSurface.map(p => `  - ${p.exp}: ATM IV ${p.ivPct.toFixed(1)}%${p.fwdPct != null ? `, forward ${p.fwdPct.toFixed(1)}%` : ''}${p.kink ? ', KINK (>15% above neighbours)' : ''}${p.events.length ? `, events: ${p.events.join(', ')}` : ''}`).join('\n')
+    : '  (unavailable)'
+  const kinks = (ctx.volSurface ?? []).filter(p => p.kink).map(p => p.exp)
+  const kinkLine = ctx.volSurface ? `  Kinks flagged by the surface model: ${kinks.length ? kinks.join(', ') : 'NONE'}` : ''
+  const o = ctx.oneDay
+  const oneDay = o
+    ? `  Next session ${o.session}${o.events.length ? ` (${o.events.join(', ')})` : ''}: one-day vol (VIX1D/VIX9D) ${o.pct >= 0 ? '+' : ''}${o.pct}% vs ${o.closure ? 'its usual weekend/holiday level' : 'usual'}, ${o.flagged ? 'FLAGGED (>+15%)' : 'not flagged'}.`
+    : '  (unavailable)'
+  return `You write a short pre-market read for an options-focused trader who watches the SPX vol surface, overnight futures and macro conditions. Use ONLY the data below. Minto pyramid style: the single governing conclusion first, then grouped reasons, then what to watch.
 
-Output EXACTLY this structure and nothing else — no preamble, no markdown headers, no asterisks:
+Output EXACTLY this structure and nothing else, no preamble, no markdown headers, no asterisks:
 
-Bottom line: <one crisp sentence giving the verdict — lead with the Granville composite reading as the primary answer>
+Bottom line: <one sentence: how much movement is being priced for today and the coming days, and the main reason>
 Why:
-- <supporting reason 1, specific with numbers>
-- <supporting reason 2, specific with numbers>
-- <supporting reason 3, specific with numbers — optional>
-Session lean: <one sentence with the directional lean for the session>
+- <reason 1, specific with numbers>
+- <reason 2, specific with numbers>
+- <reason 3, specific with numbers, optional>
+Watch: <one sentence naming the specific date, event or level that matters most and why>
 
-Rules: 2 to 3 "Why" bullets, each a single line, each grounded in a specific number from the data. Group related signals rather than listing every one. If the divergence warning is active, it must appear as one of the reasons. Do not restate the label inside its own sentence (write "Session lean: Cautiously bearish — ..." NOT "Session lean: The session lean is cautiously bearish"). Be concise — a trader scans this in five seconds.
+Rules:
+- 2 to 3 "Why" bullets, one line each, each tied to a number from the data. Group related items.
+- Name events by their expiry date. A KINK means the market prices that date well above its neighbours; say so when present. When a major event is on the curve with NO kink, say the market is not paying up for it.
+- Only the expiries listed under "Kinks flagged" are kinks. Never call any other date a kink or "elevated vs neighbours" from the raw IVs, especially the first (expiring) date, whose IV is naturally higher and noisier.
+- The one-day vol flag and kinks are descriptive tracking, not trade signals. Never turn them into a buy/sell call or a directional forecast. Do not predict direction from any input.
+- If a section is unavailable, ignore it; never invent values.
+- Do not restate the label inside its own sentence. A trader scans this in five seconds.
 
-GRANVILLE COMPOSITE: ${compositeScore}/100
-${divergenceNote}
+OVERNIGHT ES:
+${overnight}
 
-GRANVILLE SIGNALS:
-${signalLines}
+ONE-DAY VOL READOUT:
+${oneDay}
+
+SPX VOL SURFACE (front expiries):
+${surface}
+${kinkLine}
 
 MACRO CONDITIONS:
-Vol & Risk:
-${volLines || '  (unavailable)'}
+${macro}
 
-Rates & Credit:
-${ratesLines || '  (unavailable)'}
-
-Write the synthesis now:`
+Write the read now:`
 }
 
 // Model swap 2026-07-17: matched the aggregator's swap (see
@@ -227,17 +248,17 @@ export default async function handler(req, res) {
   let body
   try { body = typeof req.body === 'string' ? JSON.parse(req.body) : req.body }
   catch { return res.status(400).json({ error: 'Invalid JSON body' }) }
-  const { granvilleData, macroData } = body
-  if (!granvilleData || !macroData) return res.status(400).json({ error: 'granvilleData and macroData required' })
+  const ctx = body?.context
+  if (!ctx || !(ctx.macro || ctx.volSurface || ctx.overnight)) return res.status(400).json({ error: 'context required' })
   const now = Date.now()
-  const currentHash = hashInputs(granvilleData, macroData)
+  const currentHash = hashInputs(ctx)
   const cached = await cacheRead()
   if (cached?.paragraph &&
       now - new Date(cached.created_at).getTime() < CACHE_TTL_MS &&
       cached.input_hash === currentHash) {
     return res.status(200).json({ paragraph: cached.paragraph, cached: true })
   }
-  const prompt = buildPrompt(granvilleData, macroData)
+  const prompt = buildPrompt(ctx)
   try {
     const { text: trimmed } = await callOneMin(prompt, key)
     await cacheWrite(trimmed, currentHash)

@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import { fetchAllSignals, getMarketPhase } from './lib/signals'
 import { fetchAllMacroSignals } from './lib/macro'
-import { fetchSynthesis } from './lib/synthesis'
+import { fetchSynthesis, buildSynthesisContext } from './lib/synthesis'
 import { fetchAlmaData } from './lib/alma'
 import AlmaPanel, { AlmaActiveRules } from './components/AlmaPanel'
 import AlmaLog from './components/AlmaLog'
@@ -21,7 +21,7 @@ import LoginGate from './components/LoginGate'
 const SHOW_ALMA = import.meta.env.VITE_SHOW_ALMA === 'true'
 const SHOW_GEO = import.meta.env.VITE_SHOW_GEO_REGIME === 'true'
 // Granville composite, signal cards and signal log hidden 2026-11-30 (user no longer uses them).
-// The signals are still fetched because the AI synthesis prompt is built on them.
+// Their signals are no longer fetched; the AI synthesis was rewritten without them the same day.
 const SHOW_GRANVILLE = false
 import Header from './components/Header'
 import ScoreGauge from './components/ScoreGauge'
@@ -84,7 +84,8 @@ export default function App() {
     // Vol surface fetch runs in parallel, independent of the main flow
     setVolLoading(true)
     setVolError(null)
-    fetchVolSurface()
+    const volP = fetchVolSurface()
+    volP
       .then(data => { setVolData(data); setVolLoading(false) })
       .catch(err => { setVolError(err.message); setVolLoading(false) })
 
@@ -106,7 +107,8 @@ export default function App() {
 
     setOvernightLoading(true)
     setOvernightError(null)
-    fetchOvernightContext()
+    const overnightP = fetchOvernightContext()
+    overnightP
       .then(data => { setOvernightData(data); setOvernightLoading(false) })
       .catch(err => { setOvernightError(err.message); setOvernightLoading(false) })
 
@@ -127,29 +129,32 @@ export default function App() {
     }
 
     try {
-      // Fetch Granville and Macro in parallel
+      // Granville signals only load when the sections are shown (they no longer feed the synthesis)
       const [granvilleResult, macroResult] = await Promise.all([
-        fetchAllSignals(),
+        SHOW_GRANVILLE ? fetchAllSignals() : null,
         fetchAllMacroSignals(),
       ])
 
-      let currentScore
-      setCompositeScore((prev) => {
-        setPrevScore(prev)
-        currentScore = granvilleResult.compositeScore
-        return granvilleResult.compositeScore
-      })
-      setSignals(granvilleResult.signals)
-      setDivergenceWarning(granvilleResult.divergenceWarning)
+      if (granvilleResult) {
+        setCompositeScore((prev) => {
+          setPrevScore(prev)
+          return granvilleResult.compositeScore
+        })
+        setSignals(granvilleResult.signals)
+        setDivergenceWarning(granvilleResult.divergenceWarning)
+      }
       setMacroVol(macroResult.volAndRisk)
       setMacroRates(macroResult.ratesAndCredit)
       setLastUpdated(new Date())
 
       // Fire AI synthesis after data is loaded (non-blocking for the main UI)
-      fetchSynthesis(
-        { signals: granvilleResult.signals, compositeScore: granvilleResult.compositeScore, divergenceWarning: granvilleResult.divergenceWarning },
-        macroResult
-      )
+      // Synthesis waits for the vol surface, overnight context and the one-day vol readout (CDN-cached)
+      const settled = p => p.then(v => v, () => null)
+      Promise.all([
+        settled(volP), settled(overnightP),
+        settled(fetch('/api/vol-history?type=scorecard').then(r => (r.ok ? r.json() : null))),
+      ])
+        .then(([vol, overnight, scorecard]) => fetchSynthesis(buildSynthesisContext({ macro: macroResult, vol, overnight, scorecard })))
         .then(text => {
           setSynthesis(text)
           setSynthesisLoading(false)

@@ -3,7 +3,10 @@
 function Synthesis({ text }) {
   const lines = text.split('\n').map(l => l.trim()).filter(Boolean)
   const bottom = lines.find(l => /^bottom line:/i.test(l))?.replace(/^bottom line:\s*/i, '')
-  const lean = lines.find(l => /^session lean:/i.test(l))?.replace(/^session lean:\s*/i, '')
+  // "Watch:" since the 2026-11-30 rewrite; "Session lean:" kept for older cached text.
+  const leanLine = lines.find(l => /^(watch|session lean):/i.test(l))
+  const leanLabel = leanLine && /^watch:/i.test(leanLine) ? 'Watch' : 'Session lean'
+  const lean = leanLine?.replace(/^(watch|session lean):\s*/i, '')
   const drivers = lines
     .filter(l => /^[-–•]/.test(l))
     .map(l => l.replace(/^[-–•]\s*/, ''))
@@ -29,7 +32,7 @@ function Synthesis({ text }) {
       )}
       {lean && (
         <p className="text-sm text-slate-300 leading-relaxed border-t border-indigo-900/40 pt-2.5">
-          <span className="text-[10px] font-semibold text-indigo-400 uppercase tracking-widest mr-2">Session lean</span>
+          <span className="text-[10px] font-semibold text-indigo-400 uppercase tracking-widest mr-2">{leanLabel}</span>
           {lean}
         </p>
       )}
