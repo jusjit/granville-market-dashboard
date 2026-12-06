@@ -47,7 +47,7 @@
 
 import { fetchPhysicalOil } from '../lib/physicalOil.mjs'
 import { fetchLatestDebrief, buildRuinsPrompt } from '../lib/ruinsReport.mjs'
-import { CORE_QUERIES, GNEWS_QUERY_COUNT, buildQueries, fetchGoogleNews, fetchFollowUps, clusterAndSelect } from '../lib/headlineSources.mjs'
+import { CORE_QUERIES, GNEWS_QUERY_COUNT, buildQueries, fetchGoogleMany, fetchFollowUps, clusterAndSelect } from '../lib/headlineSources.mjs'
 
 const WM_BASE = process.env.WORLDMONITOR_API_BASE || 'https://www.worldmonitor.app'
 
@@ -747,7 +747,7 @@ async function fetchHeadlines({ signals, priorRuins } = {}) {
 
   const [gnewsGroups, googleSettled, followUps] = await Promise.all([
     gnewsKey ? fetchGnewsRaw(gnewsKey, CORE_QUERIES.slice(0, GNEWS_QUERY_COUNT), stats).catch(() => []) : [],
-    Promise.allSettled(googleQueries.map(q => fetchGoogleNews(q))),
+    fetchGoogleMany(googleQueries),
     fetchFollowUps(plan.followUps),
   ])
   const groups = [...gnewsGroups]

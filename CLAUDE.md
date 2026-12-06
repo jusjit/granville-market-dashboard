@@ -591,7 +591,7 @@ Audit against 12 Ruins-reported events: the old GNews-only set (7 broad queries,
 - Sources: GNews (first 10 core queries, ~100 req/day free tier shared with cron runs) + Google News RSS (unofficial, no key, `when:2d`, 10/query). GDELT only if <5 total.
 - **No per-story cap**: near-duplicate titles merge into one cluster with `copies`/`outlets`; the LLM sees `[xN]` and treats wide coverage as importance (a viral story is a signal, not noise). Selection keeps priority clusters, then copies>=3, then round-robin by rank, max 150.
 - `headlines.queryStats` records per-query counts only (no extra calls). Watch it for a source going dark (`error`/`n: 0`).
-- Not verified from Vercel IPs at write time: Google News RSS reachability; check `queryStats` after the first cron.
+- Verified from Vercel 2026-12-06: Google News RSS reachable (155 articles/17 searches), but a 17-wide parallel burst drew one HTTP 429, so searches now run 4 at a time with one retry (`fetchGoogleMany`). Ruins follow-ups were not yet exercised live (needs the first Debrief analyzed with the new `query` field).
 
 ### Geo monitor predictive review (2026-11-30)
 535 runs Jul 11–Nov 30: 531 flagged; confidence showed no usable oil-price edge (Nov avg 86 while WTI fell ~18%). User's view: tensions are genuinely extreme, no pre-conflict baseline exists, and paper oil often diverges from physical reality — hence the Physical Oil card.
