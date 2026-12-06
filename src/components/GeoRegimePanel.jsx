@@ -951,7 +951,7 @@ function Headlines({ headlineData }) {
                           converging
                         </span>
                       )}
-                      <span className="text-[9px] text-slate-600 ml-auto shrink-0">{groupArticles.length} source{groupArticles.length !== 1 ? 's' : ''}</span>
+                      <span className="text-[9px] text-slate-600 ml-auto shrink-0">{(() => { const n = groupArticles.reduce((t, a) => t + (a.copies || 1), 0); return `${n} outlet${n !== 1 ? 's' : ''}` })()}</span>
                     </div>
                     <p className="text-[10px] text-slate-500 leading-relaxed">{g.context}</p>
                   </div>
@@ -966,6 +966,7 @@ function Headlines({ headlineData }) {
                            className="text-slate-400 hover:text-slate-200 truncate transition-colors">
                           {a.title}
                         </a>
+                        {a.copies > 1 && <span className="text-[9px] text-amber-500/80 shrink-0" title={(a.outlets ?? []).join(', ')}>×{a.copies}</span>}
                       </div>
                     ))}
                   </div>

@@ -47,6 +47,7 @@
 
 import { fetchPhysicalOil } from '../lib/physicalOil.mjs'
 import { fetchLatestDebrief, buildRuinsPrompt } from '../lib/ruinsReport.mjs'
+import { CORE_QUERIES, GNEWS_QUERY_COUNT, buildQueries, fetchGoogleNews, fetchFollowUps, clusterAndSelect } from '../lib/headlineSources.mjs'
 
 const WM_BASE = process.env.WORLDMONITOR_API_BASE || 'https://www.worldmonitor.app'
 
@@ -636,16 +637,6 @@ async function fetchPolymarketPrices() {
   }
 }
 
-const GNEWS_SEARCH_TERMS = [
-  'strait of hormuz OR red sea OR houthi',
-  'taiwan strait OR south china sea',
-  'sanctions OR tariff OR trade war',
-  'OPEC OR oil pipeline OR LNG',
-  'NATO OR ballistic missile OR nuclear',
-  'cyber attack OR critical infrastructure',
-  'semiconductor OR rare earth OR TSMC',
-]
-
 const GDELT_QUERY_BATCHES = [
   '(hormuz OR "bab el-mandeb" OR houthi OR "red sea" OR "taiwan strait" OR "south china sea")',
   '("malacca strait" OR "panama canal" OR sanctions OR tariff OR "trade war" OR embargo)',
@@ -660,12 +651,12 @@ For each group:
 - Give it a short theme label (2-5 words)
 - Write 1-2 sentences of plain-language context on why this matters (or doesn't)
 - Rate importance: "high", "medium", or "low"
-- Note if multiple independent sources are reporting the same event (convergence signal)
+- Note if multiple independent sources are reporting the same event (convergence signal). Items marked [xN] were run by N outlets; wide coverage is itself an importance signal, so say so in the context and weigh it when rating importance
 - Negative developments (de-escalation, peace talks, sanctions lifted) are equally important — flag them
 
 Output strict JSON: {groups: [{theme: string, importance: "high"|"medium"|"low", context: string, converging: boolean, headline_indices: number[]}]}
 
-headline_indices are 0-based positions in the input array. Every headline must appear in exactly one group. Keep to 5-8 groups maximum — merge minor stories.`
+headline_indices are 0-based positions in the input array. Every headline must appear in exactly one group. Keep to 6-10 groups maximum — merge minor stories, but do not bury a lone report of a major escalation inside a bigger group.`
 
 const GDELT_HEADERS = { 'User-Agent': 'GranvilleDashboard/1.0', 'Referer': 'https://private-market-dashboard.vercel.app/' }
 
@@ -684,33 +675,25 @@ function titleTooSimilar(norm, existing) {
   return false
 }
 
-async function fetchGnewsHeadlines(gnewsKey) {
-  const articles = []
-  const seenUrls = new Set()
-  const seenTitles = []
-  for (let i = 0; i < GNEWS_SEARCH_TERMS.length; i++) {
+// Raw GNews results, one group per query; clustering happens later across all sources.
+async function fetchGnewsRaw(gnewsKey, queries, stats) {
+  const groups = []
+  for (let i = 0; i < queries.length; i++) {
     if (i > 0) await sleep(1500)
-    const q = GNEWS_SEARCH_TERMS[i]
+    const q = queries[i]
     try {
-      const url = `https://gnews.io/api/v4/search?q=${encodeURIComponent(q)}&lang=en&max=10&apikey=${gnewsKey}`
-      const r = await fetch(url, { signal: AbortSignal.timeout(10000) })
-      if (!r.ok) { console.log(`GNews HTTP ${r.status} for "${q}"`); continue }
-      const data = await r.json()
-      const batch = data.articles ?? []
-      let added = 0
-      for (const a of batch) {
-        if (seenUrls.has(a.url)) continue
-        const norm = normalizeTitle(a.title)
-        if (titleTooSimilar(norm, seenTitles)) continue
-        seenUrls.add(a.url)
-        seenTitles.push(norm)
-        articles.push({ title: a.title, url: a.url, domain: new URL(a.source?.url ?? a.url).hostname, seendate: a.publishedAt })
-        added++
-      }
-      console.log(`GNews [${i + 1}/${GNEWS_SEARCH_TERMS.length}] "${q.slice(0, 30)}": ${batch.length} fetched, ${added} kept, ${articles.length} unique total`)
-    } catch (e) { console.log(`GNews [${i + 1}] error:`, e.message) }
+      const r = await fetch(`https://gnews.io/api/v4/search?q=${encodeURIComponent(q)}&lang=en&max=10&apikey=${gnewsKey}`, { signal: AbortSignal.timeout(10000) })
+      if (!r.ok) { stats.push({ src: 'gnews', q, n: 0, error: `HTTP ${r.status}` }); continue }
+      const batch = ((await r.json()).articles ?? []).map(a => {
+        let domain = 'gnews.io'
+        try { domain = new URL(a.source?.url ?? a.url).hostname } catch { /* keep default */ }
+        return { title: a.title, url: a.url, domain, seendate: a.publishedAt }
+      })
+      stats.push({ src: 'gnews', q, n: batch.length })
+      groups.push({ tag: `gnews:${q}`, articles: batch })
+    } catch (e) { stats.push({ src: 'gnews', q, n: 0, error: e.message }) }
   }
-  return articles
+  return groups
 }
 
 async function gdeltFetchWithRetry(url, retries = 2) {
@@ -755,35 +738,47 @@ async function fetchGdeltFallback() {
   return articles
 }
 
-async function fetchHeadlines() {
-  const results = { articles: [], volume: [], fetchedAt: new Date().toISOString(), source: 'none' }
+async function fetchHeadlines({ signals, priorRuins } = {}) {
+  const results = { articles: [], volume: [], fetchedAt: new Date().toISOString(), source: 'none', queryStats: [] }
+  const stats = results.queryStats
+  const plan = buildQueries(signals, priorRuins)
+  const googleQueries = [...plan.core, ...plan.dynamic]
   const gnewsKey = process.env.GNEWS_KEY
-  if (gnewsKey) {
-    try {
-      const gnewsArticles = await fetchGnewsHeadlines(gnewsKey)
-      if (gnewsArticles.length >= 5) {
-        results.articles = gnewsArticles.slice(0, 50)
-        results.source = 'gnews'
-        return results
-      }
-      console.log(`GNews returned only ${gnewsArticles.length} articles, falling back to GDELT`)
-      results.articles = gnewsArticles
-    } catch (e) { console.log('GNews failed, falling back to GDELT:', e.message) }
+
+  const [gnewsGroups, googleSettled, followUps] = await Promise.all([
+    gnewsKey ? fetchGnewsRaw(gnewsKey, CORE_QUERIES.slice(0, GNEWS_QUERY_COUNT), stats).catch(() => []) : [],
+    Promise.allSettled(googleQueries.map(q => fetchGoogleNews(q))),
+    fetchFollowUps(plan.followUps),
+  ])
+  const groups = [...gnewsGroups]
+  googleSettled.forEach((r, i) => {
+    const q = googleQueries[i]
+    if (r.status === 'fulfilled') { stats.push({ src: 'google', q, n: r.value.length }); groups.push({ tag: `google:${q}`, articles: r.value }) }
+    else stats.push({ src: 'google', q, n: 0, error: r.reason?.message })
+  })
+  for (const f of followUps) {
+    stats.push({ src: 'followup', q: f.q, n: f.articles.length, ...(f.error ? { error: f.error } : {}) })
+    groups.push({ tag: `followup:${f.q}`, articles: f.articles, priority: true })
   }
+  results.followUps = followUps.map(f => ({ q: f.q, hits: f.articles.length }))
+  results.articles = clusterAndSelect(groups)
+  const used = new Set(stats.filter(x => x.n > 0).map(x => x.src))
+  results.source = [...used].filter(x => x !== 'followup').join('+') || 'none'
+  console.log(`Headlines: ${results.articles.length} clusters from ${stats.length} searches (${results.source})`)
+  if (results.articles.length >= 5) return results
+
+  console.log(`Only ${results.articles.length} headlines, falling back to GDELT`)
   try {
     const gdeltArticles = await fetchGdeltFallback()
     const seen = new Set(results.articles.map(a => a.url))
-    for (const a of gdeltArticles) {
-      if (!seen.has(a.url)) { seen.add(a.url); results.articles.push(a) }
-    }
-    results.source = results.source === 'none' ? 'gdelt' : 'gnews+gdelt'
+    for (const a of gdeltArticles) if (!seen.has(a.url)) { seen.add(a.url); results.articles.push(a) }
+    results.source = results.source === 'none' ? 'gdelt' : `${results.source}+gdelt`
   } catch (e) { console.log('GDELT fallback failed:', e.message) }
-  results.articles = results.articles.slice(0, 50)
   return results
 }
 
 function buildHeadlinePrompt(articles) {
-  const summaries = articles.map((a, i) => `[${i}] ${a.title} (${a.domain})`).join('\n')
+  const summaries = articles.map((a, i) => `[${i}] ${a.title} (${a.domain})${a.copies > 1 ? ` [x${a.copies}]` : ''}`).join('\n')
   return `${HEADLINE_ANALYSIS_PROMPT}\n\nHEADLINES:\n${summaries}\n\nRespond with the strict JSON object only — no markdown fences, no commentary.`
 }
 
@@ -794,6 +789,13 @@ async function analyzeHeadlines(articles, key) {
     const { verdict } = await callOneMinOnce(prompt, key, MODEL)
     return verdict
   } catch { return null }
+}
+
+// Records how many articles a targeted search found for each story Ruins flagged as missed.
+function withFollowUpHits(ruins, followUps) {
+  if (!ruins || !followUps?.length) return ruins
+  const hits = new Map(followUps.map(f => [f.q, f.hits]))
+  return { ...ruins, missedStories: (ruins.missedStories ?? []).map(s => hits.has(s.query) ? { ...s, followUpHits: hits.get(s.query) } : s) }
 }
 
 // Re-analyzed only when a new Debrief is published (about once a day).
@@ -1004,12 +1006,12 @@ export default async function handler(req, res) {
   try {
     const { signals, errors } = await gatherSignals()
     await sleep(3000)
-    const headlines = await fetchHeadlines()
+    const lastSnapshot = await readLastSnapshot()
+    const headlines = await fetchHeadlines({ signals, priorRuins: lastSnapshot?.headlines?.ruins })
     const material = computeMaterialState(signals)
     const marketPricing = extractMarketPricing(signals)
     const inputHash = JSON.stringify(material)
 
-    const lastSnapshot = await readLastSnapshot()
     const confirmed = lastSnapshot?.material ?? null
     const pending = lastSnapshot?.pending ?? null
     const tierTracking = updateTierTracking(lastSnapshot?.tier_tracking, signals.chokepoints)
@@ -1055,7 +1057,7 @@ export default async function handler(req, res) {
     // If grouping failed, keep the last grouped set rather than showing a flat list.
     const storedHeadlines = {
       ...(!headlineAnalysis && priorHeadlines?.analysis ? priorHeadlines : headlines),
-      ruins: ruinsResult.ruins,
+      ruins: withFollowUpHits(ruinsResult.ruins, headlines.followUps),
     }
     const result = { verdict, evaluatedAt: new Date().toISOString(), runType, tokenUsage }
 

@@ -100,7 +100,16 @@ export function AnalystCard({ ruins }) {
       <p className={`${label} mt-2 mb-1`}>Possibly missed by our headlines</p>
       {missedStories.length ? (
         <ul className="space-y-1">
-          {missedStories.map((m, i) => <Row key={i} kind={m.type} oil={m.oil_relevant}>{m.story}</Row>)}
+          {missedStories.map((m, i) => (
+            <Row key={i} kind={m.type} oil={m.oil_relevant}>
+              {m.story}
+              {m.followUpHits != null && (
+                <span className="ml-1 text-[9px] text-slate-500">
+                  · {m.followUpHits > 0 ? `targeted search found ${m.followUpHits}` : 'not found even by targeted search'}
+                </span>
+              )}
+            </Row>
+          ))}
         </ul>
       ) : <p className={note}>No uncovered stories found.</p>}
 
