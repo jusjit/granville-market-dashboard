@@ -3,7 +3,7 @@
   units: $/bbl
   source: US Energy Information Administration
   adapter: eia
-  params: { series: RBRTE }
+  params: { series: RBRTE, frequency: D }
   frequency: daily
   expected_lag_days: 7
   stale_after_days: 14
@@ -15,7 +15,7 @@
   units: $/gal
   source: US Energy Information Administration
   adapter: eia
-  params: { series: EER_EPD2DXL0_PF4_Y35NY_DPG }
+  params: { series: EER_EPD2DXL0_PF4_Y35NY_DPG, frequency: D }
   frequency: daily
   expected_lag_days: 7
   stale_after_days: 14
@@ -26,7 +26,7 @@
   units: million bbl
   source: US Energy Information Administration
   adapter: eia
-  params: { series: WDISTUS1, divide_by: 1000 }
+  params: { series: WDISTUS1, frequency: W, divide_by: 1000 }
   frequency: weekly
   expected_lag_days: 5
   stale_after_days: 14
@@ -37,7 +37,7 @@
   units: million bbl
   source: US Energy Information Administration
   adapter: eia
-  params: { series: WCESTUS1, divide_by: 1000 }
+  params: { series: WCESTUS1, frequency: W, divide_by: 1000 }
   frequency: weekly
   expected_lag_days: 5
   stale_after_days: 14

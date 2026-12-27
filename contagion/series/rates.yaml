@@ -65,18 +65,18 @@
   stale_after_days: 5
   revised: false
   status: verified
-- id: acm_term_premium_10y
-  name: ACM 10-year term premium
+- id: term_premium_10y
+  name: 10-year term premium (Kim-Wright)
   units: "%"
-  source: Federal Reserve Bank of New York (Adrian, Crump and Moench)
-  adapter: nyfed_acm
-  params: { column: ACMTP10 }
+  source: Federal Reserve Board staff model (Kim and Wright)
+  adapter: fed_kim_wright
+  params: { column: THREEFYTP1000.B }
   frequency: daily
   expected_lag_days: 7
   stale_after_days: 14
   revised: true
-  status: unverified
-  quality_notes: Model estimate. The whole history is re-estimated, so old values can change. File downloads; parsing and true publication lag not checked yet.
+  status: verified
+  quality_notes: A model estimate, not a market price. Used instead of the New York Fed's ACM series, which is published only as an old-format Excel file. The two can differ in level.
 - id: effr
   name: Effective federal funds rate
   units: "%"
@@ -116,13 +116,13 @@
   units: "%"
   source: Federal Reserve Board
   adapter: fed_ddp
-  params: { release: PRATES }
+  params: { release: PRATES, package: c27939ee810cb2e929a920a6bd77d9f6, columns: [RESBM_N.D, RESBME_N.D] }
   frequency: daily
   expected_lag_days: 1
   stale_after_days: 5
   revised: false
-  status: unverified
-  quality_notes: Starts July 2021. Earlier dates need the predecessor rate on excess reserves (IOER).
+  status: verified
+  quality_notes: Before 29 July 2021 this is the predecessor rate on excess reserves (IOER).
 - id: jgb_10y
   name: Japan 10-year government bond yield
   units: "%"

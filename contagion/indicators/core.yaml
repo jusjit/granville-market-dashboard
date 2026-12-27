@@ -160,7 +160,7 @@
 - id: term_premium_change_60d
   name: 10-year term premium, 60-session change
   units: pp
-  inputs: [{ series: acm_term_premium_10y }]
+  inputs: [{ series: term_premium_10y }]
   transform: { type: change, periods: 60, as: difference }
   history: { lookback_years: 10, min_years: 3 }
   thresholds: { high: *pct_high }

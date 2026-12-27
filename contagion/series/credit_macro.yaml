@@ -97,5 +97,5 @@
   expected_lag_days: 62
   stale_after_days: 100
   revised: true
-  status: unverified
+  status: verified
   quality_notes: Dated to the first of the month it covers. Revised, so replays use revised data.

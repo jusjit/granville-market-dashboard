@@ -9,7 +9,7 @@
   stale_after_days: 5
   revised: false
   status: verified
-  quality_notes: The standing repo facility started in July 2021. Earlier values are ad hoc Fed repo operations.
+  quality_notes: The standing repo facility started in July 2021. Earlier values are ad hoc Fed repo operations. Overnight and term operations on the same day are added together.
 - id: soma_total
   name: Fed securities portfolio (SOMA), total
   units: $bn
@@ -26,12 +26,12 @@
   units: $bn
   source: Federal Reserve Board H.4.1
   adapter: fed_ddp
-  params: { release: H41, item: foreign_custody_treasuries }
+  params: { release: H41, package: 7c037361d7d4efc82b17dcd09ff94755, columns: [RESH4FG_N.WW], divide_by: 1000 }
   frequency: weekly
   expected_lag_days: 1
   stale_after_days: 10
   revised: false
-  status: unverified
+  status: verified
 - id: ust_leveraged_short
   name: Leveraged-fund net short in Treasury futures
   units: $bn face
