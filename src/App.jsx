@@ -16,10 +16,12 @@ import TreasuryAuctionPanel from './components/TreasuryAuctionPanel'
 import OvernightContextPanel from './components/OvernightContextPanel'
 import { fetchTreasuryAuctions } from './lib/treasury'
 
+import ContagionDataPanel from './components/ContagionDataPanel'
 import LoginGate from './components/LoginGate'
 
 const SHOW_ALMA = import.meta.env.VITE_SHOW_ALMA === 'true'
 const SHOW_GEO = import.meta.env.VITE_SHOW_GEO_REGIME === 'true'
+const SHOW_CONTAGION = import.meta.env.VITE_SHOW_CONTAGION === 'true'
 // Granville composite, signal cards and signal log hidden 2026-11-30 (user no longer uses them).
 // Their signals are no longer fetched; the AI synthesis was rewritten without them the same day.
 const SHOW_GRANVILLE = false
@@ -325,6 +327,9 @@ export default function App() {
             </div>
           )}
         </section>
+
+        {/* Contagion engine data feeds (private dashboard only) */}
+        {SHOW_CONTAGION && <ContagionDataPanel />}
 
         {/* Treasury Auctions — recent auction results from Fiscal Data API */}
         <section>

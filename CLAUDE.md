@@ -54,7 +54,7 @@ Tables: `intraday_posts` (Alma daily levels), `weekly_posts`, `market_data` (SPX
 - Returns: `[{ symbol, price, prevClose, pctChange }]`
 - Cache-Control: `s-maxage=60, stale-while-revalidate=30`
 
-### `api/fred.js`
+### `/api/fred` (code in `api/finnhub.js` since the contagion branch; `vercel.json` rewrites the path)
 - GET `/api/fred?series=BAMLH0A0HYM2,DFII10,...`
 - Fetches FRED economic data server-side (CORS blocked from browser)
 - Returns: `[{ id, observations: [{date, value}] }]`
@@ -200,7 +200,7 @@ Tables: `intraday_posts` (Alma daily levels), `weekly_posts`, `market_data` (SPX
 
 ## Vercel Function Count (Hobby plan limit: 12)
 Current count: **11 JS + 1 Python = 12 total** (at the limit).
-- JS: `finnhub`, `fred`, `synthesis`, `alma`, `tradier`, `vol`, `vol-history`, `snapshot`, `login`, `reference`, `aggregate-geo-regime`
+- JS: `finnhub` (also serves `/api/fred`), `contagion`, `synthesis`, `alma`, `tradier`, `vol`, `vol-history`, `snapshot`, `login`, `reference`, `aggregate-geo-regime`
 - Python: `ingest-alma` (counts as a function; `requirements.txt` triggers Python runtime)
 - **Do not add new function files without deleting/merging an existing one.** The Python file counts even though it has a `.py` extension. Merging two JS handlers into one file (GET + POST on same route) is the standard approach to stay under the limit.
 
@@ -267,8 +267,8 @@ src/
     SignalLog.jsx          # plain-English bullet log, direction arrows
     ReferenceDataPanel.jsx # collapsible VX futures + FedWatch charts + snapshot slider
 api/
-  finnhub.js               # serverless — Finnhub proxy
-  fred.js                  # serverless — FRED proxy
+  finnhub.js               # serverless — Finnhub proxy + FRED proxy (/api/fred rewrites here)
+  contagion.js             # serverless — contagion data health, ingest, manual entry
   synthesis.js             # serverless — 1min.ai proxy
   reference.js             # GET history + POST snapshot (VX futures + FedWatch)
   vol-history.js           # GET vol snapshots + POST vol snapshot (merged handler)
@@ -636,7 +636,12 @@ Replaces Macro Conditions; private dashboard only (approved 2026-12-27: once the
 - Percentile thresholds are resolved per date from data available then, so replays have no lookahead. All thresholds are provisional until Phase 5.
 - **Never** add probabilities, composite or bull/bear scores, or trade signals. Low-confidence series cannot be key indicators.
 - **Store primary-source data only, never FRED** (its terms prohibit storing content in a database). `status: unverified` in series files = endpoint not proven yet.
-- **EIA API** (`EIA_API_KEY`, in local `.env`; not on Vercel yet): rejects Node's default client name with an HTML 403, so send a `User-Agent`. Returns at most 5,000 rows per request.
+- **Data layer (Phase 2)**: `lib/contagion/adapters.mjs` (one adapter per provider), `lib/contagion/ingest.mjs`, `api/contagion.js`, tables in `contagion/schema.sql` (run by hand in Supabase), panel `ContagionDataPanel.jsx` behind `VITE_SHOW_CONTAGION=true` (private only). Observations are keyed by series id and append-only: a revision is a new row and the highest id wins. `released_at` is estimated from `expected_lag_days` on first load, and is the day seen after that.
+- Commands: `node scripts/contagion-ingest.mjs --dry-run` tests every live source without storing; without the flag it loads history from 2010; `--full` re-checks all of it.
+- `/api/contagion` is deliberately NOT in `OPEN_PATHS` (licensed data). Middleware lets Bearer requests through and the function checks the secret; without `DASHBOARD_PASSWORD` it always answers 401.
+- Schedule: `.github/workflows/contagion-ingest.yml`, weekdays 14:00 and 23:15 UTC.
+- **Source quirks**: Fed Data Download answers with an empty file for several seconds while it builds one (retried). Fiscal Data `auctions_query` stopped updating about 2026-10-20, so recent auctions come from TreasuryDirect (`/TA_WS/securities/auctioned`); the older Treasury Auctions panel still uses only Fiscal Data. TIC needs the history file plus `slt_table5.txt`. Term premium is Kim-Wright, not ACM.
+- **EIA API** (`EIA_API_KEY`, in local `.env`; not on Vercel yet): rejects Node's default client name with an HTML 403, so send a `User-Agent`. Returns at most 5,000 rows per request, and `/v2/seriesid/` ignores `start`, so page with `offset` (newest first).
 
 ## Known Limitations & Gotchas
 - **Finnhub free tier**: No CBOE indices (`^VIX`), no MOVE index. Use ETF proxies.

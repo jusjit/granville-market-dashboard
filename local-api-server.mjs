@@ -18,6 +18,7 @@ try {
   if (!process.env.FRED_KEY)    process.env.FRED_KEY    = process.env.VITE_FRED_KEY
   if (!process.env.ONEMIN_KEY)  process.env.ONEMIN_KEY  = process.env.VITE_1MIN_KEY
 } catch {}
+process.env.CONTAGION_LOCAL_DEV = '1' // no sign-in cookie on this PC
 
 const PORT = 3001
 
@@ -70,7 +71,7 @@ const server = http.createServer(async (nodeReq, nodeRes) => {
       const { default: handler } = await import(`./api/finnhub.js?t=${Date.now()}`)
       await handler(req, res)
     } else if (url.pathname === '/api/fred') {
-      const { default: handler } = await import(`./api/fred.js?t=${Date.now()}`)
+      const { default: handler } = await import(`./api/finnhub.js?t=${Date.now()}`)
       await handler(req, res)
     } else if (url.pathname === '/api/snapshot') {
       const { default: handler } = await import(`./api/snapshot.js?t=${Date.now()}`)
@@ -92,6 +93,9 @@ const server = http.createServer(async (nodeReq, nodeRes) => {
       await handler(req, res)
     } else if (url.pathname === '/api/synthesis') {
       const { default: handler } = await import(`./api/synthesis.js?t=${Date.now()}`)
+      await handler(req, res)
+    } else if (url.pathname === '/api/contagion') {
+      const { default: handler } = await import(`./api/contagion.js?t=${Date.now()}`)
       await handler(req, res)
     } else if (url.pathname === '/api/aggregate-geo-regime') {
       const { default: handler } = await import(`./api/aggregate-geo-regime.js?t=${Date.now()}`)

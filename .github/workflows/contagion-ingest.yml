@@ -1,0 +1,27 @@
+name: Contagion Data
+on:
+  schedule:
+    - cron: '0 14 * * 1-5'   # morning: Japan, UK, New York Fed and overnight model updates
+    - cron: '15 23 * * 1-5'  # evening: US closes and Treasury yields
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Series ids, comma separated (blank = all)'
+        required: false
+
+# Safe to run late or twice: only new or changed values are stored.
+concurrency: contagion-ingest
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch and store series
+        env:
+          SECRET: ${{ secrets.SNAPSHOT_SECRET }}
+          ONLY: ${{ github.event.inputs.only }}
+        run: |
+          curl -s --fail-with-body --retry 1 --retry-delay 60 --retry-all-errors --max-time 310 \
+            -X POST "https://private-market-dashboard.vercel.app/api/contagion?action=ingest&only=${ONLY// /}" \
+            -H "Authorization: Bearer $SECRET" \
+            -w "\nHTTP %{http_code}\n"

@@ -2,7 +2,14 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/((?!api/).*)", "destination": "/index.html" }
+    {
+      "source": "/api/fred",
+      "destination": "/api/finnhub"
+    },
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
   ],
   "functions": {
     "api/aggregate-geo-regime.js": {
@@ -10,6 +17,9 @@
     },
     "api/synthesis.js": {
       "maxDuration": 75
+    },
+    "api/contagion.js": {
+      "maxDuration": 300
     }
   }
 }
