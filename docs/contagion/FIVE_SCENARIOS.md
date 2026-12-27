@@ -8,7 +8,7 @@ Replayed 2026-12-27 over every weekday since April 2013, with the 90th percentil
 | Private credit and insurer stress | 9 | 4 | 2 | 3 |
 | Household credit cascade | 5 | 2 | 0 | 3 |
 | Term premium and "sell America" | 8 | 0 | 2 | 6 |
-| Geopolitical shock (template) | 19 | 7 | 2 | 10 |
+| Geopolitical shock (template) | 19 | 6 | 3 | 10 |
 
 The AI and private credit scenarios share conditions, so most of their alarms fall on the same dates. The test episodes were not chosen with these scenarios in mind, so an overlap is weak evidence.
 
