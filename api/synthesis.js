@@ -32,12 +32,13 @@ async function cacheWrite(paragraph, inputHash, id = 1) {
 }
 
 // Rewritten 2026-11-30 without Granville (user stopped using it). Input = buildSynthesisContext()
-// in src/lib/synthesis.js: macro states, overnight ES context, the front of the vol surface with its
+// in src/lib/synthesis.js: contagion engine states (private site only), overnight ES context, the front of the vol surface with its
 // events and kinks, and the kink scorecard's next-session one-day vol reading. Any part may be null.
 function hashInputs(ctx) {
   const v = ctx.volSurface ?? []
-  return 'v3:' + JSON.stringify({
-    macro: [...(ctx.macro?.volAndRisk ?? []), ...(ctx.macro?.ratesAndCredit ?? [])].map(s => s.state),
+  const c = ctx.conditions
+  return 'v4:' + JSON.stringify({
+    conditions: c ? [c.elevated.map(e => [e.name, e.state]), c.forks] : null,
     gap: ctx.overnight ? [ctx.overnight.session, ctx.overnight.gapLabel] : null,
     front: v.map(p => [p.exp, Math.round(p.ivPct), p.kink, p.events]),
     oneDay: ctx.oneDay ? [ctx.oneDay.session, ctx.oneDay.flagged, Math.round((ctx.oneDay.pct ?? 0) / 5)] : null,
@@ -45,11 +46,13 @@ function hashInputs(ctx) {
 }
 
 function buildPrompt(ctx) {
-  const line = s => `  - ${s.label}: ${s.state} (${s.formatted})`
-  const macro = [
-    'Vol & risk:', ...(ctx.macro?.volAndRisk ?? []).map(line),
-    'Rates & credit:', ...(ctx.macro?.ratesAndCredit ?? []).map(line),
-  ].join('\n')
+  const c = ctx.conditions
+  const conditions = c ? [
+    `  Daily data as of ${c.asOf}. Levels run watch, stress, break.`,
+    ...c.elevated.map(e => `  - ${e.name}: ${e.state} since ${e.since} (${e.readings.join('; ')})`),
+    ...c.forks.map(f => `  - ${f.title}: ${f.label}`),
+    `  Normal: ${c.normal.join(', ') || 'none'}`,
+  ].join('\n') : '  (unavailable)'
   const on = ctx.overnight
   const overnight = on
     ? `  Session ${on.session}: ${on.summary}${on.provisional ? ' (provisional, before 8:30 CT)' : ''}`
@@ -63,7 +66,7 @@ function buildPrompt(ctx) {
   const oneDay = o
     ? `  Next session ${o.session}${o.events.length ? ` (${o.events.join(', ')})` : ''}: one-day vol (VIX1D/VIX9D) ${o.pct >= 0 ? '+' : ''}${o.pct}% vs ${o.closure ? 'its usual weekend/holiday level' : 'usual'}, ${o.flagged ? 'FLAGGED (>+15%)' : 'not flagged'}.`
     : '  (unavailable)'
-  return `You write a short pre-market read for an options-focused trader who watches the SPX vol surface, overnight futures and macro conditions. Use ONLY the data below. Minto pyramid style: the single governing conclusion first, then grouped reasons, then what to watch.
+  return `You write a short pre-market read for an options-focused trader who watches the SPX vol surface, overnight futures and market conditions. Use ONLY the data below. Minto pyramid style: the single governing conclusion first, then grouped reasons, then what to watch.
 
 Output EXACTLY this structure and nothing else, no preamble, no markdown headers, no asterisks:
 
@@ -79,6 +82,7 @@ Rules:
 - Name events by their expiry date. A KINK means the market prices that date well above its neighbours; say so when present. When a major event is on the curve with NO kink, say the market is not paying up for it.
 - Only the expiries listed under "Kinks flagged" are kinks. Never call any other date a kink or "elevated vs neighbours" from the raw IVs, especially the first (expiring) date, whose IV is naturally higher and noisier.
 - The one-day vol flag and kinks are descriptive tracking, not trade signals. Never turn them into a buy/sell call or a directional forecast. Do not predict direction from any input.
+- MARKET CONDITIONS are slow, daily background. Mention at most two, only at the level shown, and do not claim one caused another.
 - If a section is unavailable, ignore it; never invent values.
 - Do not restate the label inside its own sentence. A trader scans this in five seconds.
 
@@ -92,8 +96,8 @@ SPX VOL SURFACE (front expiries):
 ${surface}
 ${kinkLine}
 
-MACRO CONDITIONS:
-${macro}
+MARKET CONDITIONS:
+${conditions}
 
 Write the read now:`
 }
@@ -249,10 +253,12 @@ export default async function handler(req, res) {
   try { body = typeof req.body === 'string' ? JSON.parse(req.body) : req.body }
   catch { return res.status(400).json({ error: 'Invalid JSON body' }) }
   const ctx = body?.context
-  if (!ctx || !(ctx.macro || ctx.volSurface || ctx.overnight)) return res.status(400).json({ error: 'context required' })
+  if (!ctx || !(ctx.conditions || ctx.volSurface || ctx.overnight)) return res.status(400).json({ error: 'context required' })
   const now = Date.now()
   const currentHash = hashInputs(ctx)
-  const cached = await cacheRead()
+  // The private site sends contagion states, so it gets its own cache row. That also keeps them off the public site.
+  const row = ctx.conditions ? 3 : 1
+  const cached = await cacheRead(row)
   if (cached?.paragraph &&
       now - new Date(cached.created_at).getTime() < CACHE_TTL_MS &&
       cached.input_hash === currentHash) {
@@ -261,7 +267,7 @@ export default async function handler(req, res) {
   const prompt = buildPrompt(ctx)
   try {
     const { text: trimmed } = await callOneMin(prompt, key)
-    await cacheWrite(trimmed, currentHash)
+    await cacheWrite(trimmed, currentHash, row)
     return res.status(200).json({ paragraph: trimmed, cached: false })
   } catch (err) {
     return res.status(500).json({ error: err.message })

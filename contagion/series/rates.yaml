@@ -1,0 +1,173 @@
+# Raw data series. Each is fetched and stored once, then shared by any number of indicators.
+- id: us_2y
+  name: US Treasury 2-year par yield
+  units: "%"
+  source: US Treasury daily par yield curve
+  adapter: treasury
+  params: { curve: nominal, tenor: 2 Yr }
+  frequency: daily
+  expected_lag_days: 1
+  stale_after_days: 5
+  revised: false
+  status: verified
+- id: us_5y
+  name: US Treasury 5-year par yield
+  units: "%"
+  source: US Treasury daily par yield curve
+  adapter: treasury
+  params: { curve: nominal, tenor: 5 Yr }
+  frequency: daily
+  expected_lag_days: 1
+  stale_after_days: 5
+  revised: false
+  status: verified
+- id: us_10y
+  name: US Treasury 10-year par yield
+  units: "%"
+  source: US Treasury daily par yield curve
+  adapter: treasury
+  params: { curve: nominal, tenor: 10 Yr }
+  frequency: daily
+  expected_lag_days: 1
+  stale_after_days: 5
+  revised: false
+  status: verified
+- id: us_30y
+  name: US Treasury 30-year par yield
+  units: "%"
+  source: US Treasury daily par yield curve
+  adapter: treasury
+  params: { curve: nominal, tenor: 30 Yr }
+  frequency: daily
+  expected_lag_days: 1
+  stale_after_days: 5
+  revised: false
+  status: verified
+- id: us_real_5y
+  name: US Treasury 5-year par real yield
+  units: "%"
+  source: US Treasury daily par real yield curve
+  adapter: treasury
+  params: { curve: real, tenor: 5 Yr }
+  frequency: daily
+  expected_lag_days: 1
+  stale_after_days: 5
+  revised: false
+  status: verified
+- id: us_real_10y
+  name: US Treasury 10-year par real yield
+  units: "%"
+  source: US Treasury daily par real yield curve
+  adapter: treasury
+  params: { curve: real, tenor: 10 Yr }
+  frequency: daily
+  expected_lag_days: 1
+  stale_after_days: 5
+  revised: false
+  status: verified
+- id: term_premium_10y
+  name: 10-year term premium (Kim-Wright)
+  units: "%"
+  source: Federal Reserve Board staff model (Kim and Wright)
+  adapter: fed_kim_wright
+  params: { column: THREEFYTP1000.B }
+  frequency: daily
+  expected_lag_days: 7
+  stale_after_days: 14
+  revised: true
+  status: verified
+  quality_notes: A model estimate, not a market price. Used instead of the New York Fed's ACM series, which is published only as an old-format Excel file. The two can differ in level.
+- id: effr
+  name: Effective federal funds rate
+  units: "%"
+  source: Federal Reserve Bank of New York
+  adapter: nyfed
+  params: { rate: unsecured/effr, field: percentRate }
+  frequency: daily
+  expected_lag_days: 1
+  stale_after_days: 5
+  revised: false
+  status: verified
+- id: fed_target_upper
+  name: Fed funds target range, upper bound
+  units: "%"
+  source: Federal Reserve Bank of New York
+  adapter: nyfed
+  params: { rate: unsecured/effr, field: targetRateTo }
+  frequency: daily
+  expected_lag_days: 1
+  stale_after_days: 5
+  revised: false
+  status: verified
+- id: sofr
+  name: Secured Overnight Financing Rate
+  units: "%"
+  source: Federal Reserve Bank of New York
+  adapter: nyfed
+  params: { rate: secured/sofr, field: percentRate }
+  frequency: daily
+  expected_lag_days: 1
+  stale_after_days: 5
+  revised: false
+  status: verified
+  quality_notes: Starts April 2018.
+- id: iorb
+  name: Interest on reserve balances
+  units: "%"
+  source: Federal Reserve Board
+  adapter: fed_ddp
+  params: { release: PRATES, package: c27939ee810cb2e929a920a6bd77d9f6, columns: [RESBM_N.D, RESBME_N.D] }
+  frequency: daily
+  expected_lag_days: 1
+  stale_after_days: 5
+  revised: false
+  status: verified
+  quality_notes: Before 29 July 2021 this is the predecessor rate on excess reserves (IOER).
+- id: jgb_10y
+  name: Japan 10-year government bond yield
+  units: "%"
+  source: Japan Ministry of Finance
+  adapter: mof_japan
+  params: { tenor: 10Y }
+  frequency: daily
+  expected_lag_days: 1
+  stale_after_days: 7
+  revised: false
+  status: verified
+- id: jgb_30y
+  name: Japan 30-year government bond yield
+  units: "%"
+  source: Japan Ministry of Finance
+  adapter: mof_japan
+  params: { tenor: 30Y }
+  frequency: daily
+  expected_lag_days: 1
+  stale_after_days: 7
+  revised: false
+  status: verified
+- id: swap_spread_30y
+  name: 30-year swap spread (SOFR minus Treasury)
+  units: bp
+  source: Open-Sourced Rates Observatory, irates.today
+  adapter: irates
+  params: { file: chart_data.json, key: ss_30 }
+  frequency: daily
+  expected_lag_days: 1
+  stale_after_days: 5
+  revised: true
+  status: verified
+  quality_notes: Starts July 2024, so it is missing from earlier replays.
+  license_note: Derived series, use with attribution to Open-Sourced Rates Observatory, irates.today.
+- id: swaption_vol_3m10y
+  name: 3m10y at-the-money swaption normal vol
+  units: bp
+  source: Open-Sourced Rates Observatory, irates.today
+  adapter: irates
+  params: { file: chart_data.json, key: vol_3m10y }
+  frequency: daily
+  expected_lag_days: 1
+  stale_after_days: 5
+  revised: true
+  status: verified
+  quality_notes: Starts July 2024. Used instead of 1y10y, which had readings on only 366 days against 602.
+  license_note: Derived series, use with attribution to Open-Sourced Rates Observatory, irates.today.

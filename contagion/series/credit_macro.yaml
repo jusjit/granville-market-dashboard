@@ -1,0 +1,101 @@
+- id: ofr_credit
+  name: OFR Financial Stress Index, credit component
+  units: index
+  source: Office of Financial Research
+  adapter: ofr
+  params: { column: Credit }
+  frequency: daily
+  expected_lag_days: 2
+  stale_after_days: 8
+  revised: true
+  status: verified
+  quality_notes: Stands in for high-yield spreads, whose free history now starts in December 2023. It blends several credit measures and is not a spread in basis points.
+- id: cdx_hy_5y
+  name: CDX high-yield 5-year spread
+  units: bp
+  source: Open-Sourced Rates Observatory, irates.today
+  adapter: irates
+  params: { file: chart_data.json, key: cdx_hy5 }
+  frequency: daily
+  expected_lag_days: 1
+  stale_after_days: 5
+  revised: true
+  status: verified
+  quality_notes: Starts September 2024. Converted from price, so it is an equivalent spread. Index rolls can cause jumps.
+  license_note: Derived series, use with attribution to Open-Sourced Rates Observatory, irates.today.
+- id: cdx_ig_5y
+  name: CDX investment-grade 5-year spread
+  units: bp
+  source: Open-Sourced Rates Observatory, irates.today
+  adapter: irates
+  params: { file: chart_data.json, key: cdx_ig5 }
+  frequency: daily
+  expected_lag_days: 1
+  stale_after_days: 5
+  revised: true
+  status: verified
+  quality_notes: Starts September 2024. Index rolls can cause jumps.
+  license_note: Derived series, use with attribution to Open-Sourced Rates Observatory, irates.today.
+- id: coreweave_cds_5y
+  name: CoreWeave 5-year credit default swap
+  units: bp
+  source: Open-Sourced Rates Observatory, irates.today
+  adapter: irates
+  params: { file: chart_data.json, key: sn_coreweave }
+  frequency: daily
+  expected_lag_days: 1
+  stale_after_days: 10
+  revised: true
+  confidence: low
+  status: verified
+  quality_notes: Thinly traded, with gaps. The source corrected 16 past days on 2026-12-21, one of them from 1.2 to 533 bp.
+  license_note: Derived series, use with attribution to Open-Sourced Rates Observatory, irates.today.
+- id: gpu_h100_rental
+  name: H100 rental price, on-demand median
+  units: $/GPU-hour
+  source: GetDeploying via irates.today
+  adapter: irates
+  params: { file: chart_data.json, key: gpu_h100, resample: weekly }
+  frequency: weekly
+  expected_lag_days: 7
+  stale_after_days: 14
+  revised: true
+  confidence: low
+  status: verified
+  quality_notes: Advertised prices, not transactions. The median moves when providers join or leave. Starts October 2025.
+  license_note: GetDeploying, CC BY 4.0, via Open-Sourced Rates Observatory, irates.today.
+- id: unemployment_rate
+  name: US unemployment rate
+  units: "%"
+  source: US Bureau of Labor Statistics
+  adapter: bls
+  params: { series: LNS14000000 }
+  frequency: monthly
+  expected_lag_days: 40
+  stale_after_days: 80
+  revised: true
+  status: verified
+  quality_notes: Dated to the first of the month it covers. Seasonal factors are revised yearly, so replays use revised data.
+- id: initial_claims
+  name: Initial jobless claims
+  units: thousands
+  source: US Department of Labor weekly release, entered by hand
+  adapter: manual
+  frequency: weekly
+  expected_lag_days: 5
+  stale_after_days: 14
+  revised: true
+  status: manual
+  quality_notes: The Labor Department file refused automated requests.
+- id: core_pce_index
+  name: Core PCE price index
+  units: index
+  source: US Bureau of Economic Analysis
+  adapter: bea
+  params: { table: T20804, line: 25 }
+  frequency: monthly
+  expected_lag_days: 62
+  stale_after_days: 100
+  revised: true
+  status: verified
+  quality_notes: Dated to the first of the month it covers. Revised, so replays use revised data.

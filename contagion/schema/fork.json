@@ -1,0 +1,21 @@
+{
+  "$id": "fork.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "question", "shows", "branches", "otherwise", "rationale"],
+  "properties": {
+    "id": { "$ref": "common.json#/definitions/id" },
+    "title": { "$ref": "common.json#/definitions/text" },
+    "question": { "$ref": "common.json#/definitions/text" },
+    "shows": { "type": "array", "minItems": 1, "items": { "$ref": "common.json#/definitions/id" }, "description": "Indicators whose raw values appear beside the reading." },
+    "branches": {
+      "type": "array", "minItems": 2,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "label", "when", "meaning"],
+        "properties": { "id": { "$ref": "common.json#/definitions/id" }, "label": { "$ref": "common.json#/definitions/text" }, "when": { "$ref": "common.json#/definitions/condition" }, "meaning": { "$ref": "common.json#/definitions/text" } }
+      }
+    },
+    "otherwise": { "$ref": "common.json#/definitions/text" },
+    "rationale": { "type": "string", "minLength": 10 }
+  }
+}

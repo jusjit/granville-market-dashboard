@@ -1,0 +1,30 @@
+{
+  "$id": "node.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "description", "indicators", "rule"],
+  "properties": {
+    "id": { "$ref": "common.json#/definitions/id" },
+    "name": { "$ref": "common.json#/definitions/text" },
+    "description": { "type": "string", "minLength": 20 },
+    "indicators": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "role", "side"],
+        "properties": {
+          "id": { "$ref": "common.json#/definitions/id" },
+          "role": { "enum": ["key", "supporting"], "description": "Only key indicators set the node state." },
+          "side": { "$ref": "common.json#/definitions/side" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "rule": {
+      "oneOf": [
+        { "type": "object", "additionalProperties": false, "required": ["type"], "properties": { "type": { "const": "worst_of_key" } } },
+        { "type": "object", "additionalProperties": false, "required": ["type", "count"], "properties": { "type": { "const": "at_least" }, "count": { "type": "integer", "minimum": 2 } } }
+      ]
+    },
+    "quality_notes": { "type": "string" }
+  }
+}

@@ -31,6 +31,9 @@ export default async function middleware(req) {
 
   const url = new URL(req.url)
   if (OPEN_PATHS.some(re => re.test(url.pathname))) return
+  // Contagion holds licensed data, so it is not an open path. Only its scheduled job may skip the
+  // cookie, and the function checks the secret itself.
+  if (url.pathname === '/api/contagion' && req.headers.get('authorization')?.startsWith('Bearer ')) return
 
   const cookies = req.headers.get('cookie') ?? ''
   const match = cookies.match(/(?:^|;\s*)dashboard_auth=([^;]+)/)

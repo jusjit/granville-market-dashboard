@@ -1,0 +1,108 @@
+# Tests that tell branches apart. If no branch matches, or more than one does, the "otherwise" text is shown.
+
+- id: carry_unwind_origin
+  title: Yen vs US 10Y vs Japan 10Y
+  question: Is a yen surge being led by the US or by Japan?
+  shows: [usdjpy_change_10d, us_10y_change_10d, jgb_10y_change_10d]
+  branches:
+    - id: us_led
+      label: US-led carry unwind
+      when:
+        all:
+          - { indicator: usdjpy_change_10d, op: lte, value: -1.5 }
+          - { indicator: us_10y_change_10d, op: lte, value: -0.1 }
+      meaning: The yen is rising while US yields fall, which points to a US growth scare.
+    - id: japan_led
+      label: Japan-led shock
+      when:
+        all:
+          - { indicator: usdjpy_change_10d, op: lte, value: -1.5 }
+          - { indicator: us_10y_change_10d, op: gte, value: 0.05 }
+          - { indicator: jgb_10y_change_10d, op: gte, value: 0.05 }
+      meaning: The yen is rising while US and Japanese yields also rise, which points to Japanese money going home.
+  otherwise: No yen surge, or the bond markets do not point one way.
+  rationale: Heuristic cut-offs. A 1.5% yen gain in 10 sessions is about the strongest 15% of readings since 2010. The yield cut-offs only filter out small moves.
+
+- id: oil_rates_driver
+  title: Oil vs US 10Y
+  question: Is higher oil being treated as an inflation problem or a growth problem?
+  shows: [oil_10y_correlation_30d, brent_change_60d]
+  branches:
+    - id: inflation_led
+      label: Inflation-led
+      when:
+        all:
+          - { indicator: brent_change_60d, op: gt, value: 0 }
+          - { indicator: oil_10y_correlation_30d, op: gte, value: 0.3 }
+      meaning: Oil is up and yields move with it, so investors see an inflation shock.
+    - id: growth_led
+      label: Growth-led
+      when:
+        all:
+          - { indicator: brent_change_60d, op: gt, value: 0 }
+          - { indicator: oil_10y_correlation_30d, op: lte, value: -0.3 }
+      meaning: Oil is up and yields move against it, so investors see a hit to growth.
+  otherwise: Oil is not up, or the link with yields is too weak to read.
+  rationale: Heuristic cut-offs. With 30 observations, correlations inside about 0.36 of zero are hard to tell from chance, so readings near 0.3 are weak.
+
+- id: sell_america
+  title: Dollar vs US 10Y vs gold
+  question: Is money leaving US assets, or is the dollar only following US rates down?
+  shows: [dollar_change_10d, us_10y_change_10d, gold_change_10d]
+  branches:
+    - id: leaving_us
+      label: Selling US assets
+      when:
+        all:
+          - { indicator: dollar_change_10d, op: lte, value: -0.9 }
+          - { indicator: us_10y_change_10d, op: gte, value: 0.1 }
+          - { indicator: gold_change_10d, op: gte, value: 1 }
+      meaning: The dollar is falling while US yields and gold rise, so investors want more pay to hold US debt.
+    - id: lower_us_rates
+      label: Lower US rates
+      when:
+        all:
+          - { indicator: dollar_change_10d, op: lte, value: -0.9 }
+          - { indicator: us_10y_change_10d, op: lte, value: -0.1 }
+      meaning: The dollar is falling along with US yields, which is the usual response to expected Fed cuts.
+  otherwise: The dollar is not falling much, or yields and gold do not point one way.
+  rationale: Heuristic cut-offs. A 0.9% dollar fall in 10 sessions is about the weakest 15% of readings since 2010. All three tests together were met on 1.6% of days, seven of them in April 2025.
+
+- id: fed_path
+  title: US 2Y vs fed funds
+  question: Do investors expect the Fed to raise rates or cut them?
+  shows: [us_2y_minus_fed_funds, us_2y_change_20d]
+  branches:
+    - id: hikes
+      label: Hikes priced
+      when: { indicator: us_2y_minus_fed_funds, op: gte, value: 0.5 }
+      meaning: The 2-year yield is well above the Fed's rate, so investors expect hikes.
+    - id: cuts
+      label: Cuts priced
+      when: { indicator: us_2y_minus_fed_funds, op: lte, value: -0.5 }
+      meaning: The 2-year yield is well below the Fed's rate, which is how recession risk usually shows up first.
+  otherwise: The 2-year yield is close to the Fed's rate, so no large move is priced.
+  rationale: Heuristic. Half a point is about two quarter-point moves, the same level used for the hikes and cuts conditions.
+
+- id: treasury_selloff_driver
+  title: Swap spreads vs term premium
+  question: Are long yields rising because of supply and funding stress, or because the Fed path changed?
+  shows: [us_10y_change_20d, term_premium_change_20d, swap_spread_30y_change_20d]
+  branches:
+    - id: supply_or_basis
+      label: Supply or basis stress
+      when:
+        all:
+          - { indicator: term_premium_change_20d, op: gte, value: 0.1 }
+          - { indicator: swap_spread_30y_change_20d, op: lte, value: -3 }
+      meaning: Investors want more pay for long bonds and Treasuries are cheapening against swaps, which points to supply or leveraged selling.
+    - id: fed_repricing
+      label: Fed path repriced
+      when:
+        all:
+          - { indicator: us_10y_change_20d, op: gte, value: 0.15 }
+          - { indicator: term_premium_change_20d, op: lt, value: 0.1 }
+          - { indicator: swap_spread_30y_change_20d, op: gt, value: -3 }
+      meaning: Yields are up but term premium and swap spreads are calm, so the move is mostly about expected Fed policy.
+  otherwise: Long yields are not rising much, or the signs are mixed.
+  rationale: Heuristic cut-offs, each near the most extreme 20% to 30% of readings. Swap spread history starts in July 2024, so this test has little past behind it.

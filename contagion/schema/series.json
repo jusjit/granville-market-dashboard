@@ -1,0 +1,22 @@
+{
+  "$id": "series.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "units", "source", "adapter", "frequency", "expected_lag_days", "stale_after_days", "revised", "status"],
+  "properties": {
+    "id": { "$ref": "common.json#/definitions/id" },
+    "name": { "$ref": "common.json#/definitions/text" },
+    "units": { "type": "string", "minLength": 1 },
+    "source": { "$ref": "common.json#/definitions/text" },
+    "adapter": { "enum": ["treasury", "nyfed", "fed_kim_wright", "fed_ddp", "eia", "mof_japan", "ecb_fx", "cftc_tff", "cboe", "tradier", "ofr", "irates", "bls", "bea", "boe", "tic", "auctions", "manual"] },
+    "params": { "type": "object" },
+    "frequency": { "enum": ["intraday", "daily", "weekly", "monthly", "quarterly"] },
+    "expected_lag_days": { "type": "integer", "minimum": 0, "description": "Calendar days from the observation date to publication. Replay uses it to avoid lookahead." },
+    "stale_after_days": { "type": "integer", "minimum": 1, "description": "Shown as stale once the latest observation is older than this." },
+    "revised": { "type": "boolean", "description": "True if the source rewrites past values." },
+    "confidence": { "enum": ["normal", "low"], "default": "normal" },
+    "status": { "enum": ["verified", "unverified", "manual"], "description": "verified = endpoint and history were checked." },
+    "quality_notes": { "type": "string" },
+    "license_note": { "type": "string" }
+  }
+}

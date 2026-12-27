@@ -1,0 +1,478 @@
+# Series collected ahead of the scenarios that will use them, so their history is ready.
+# --- Rates and auctions ---
+- id: swap_spread_5y
+  name: "5-year swap spread (SOFR minus Treasury)"
+  units: "bp"
+  source: "Open-Sourced Rates Observatory, irates.today"
+  adapter: irates
+  params: { file: chart_data.json, key: ss_5 }
+  frequency: daily
+  expected_lag_days: 1
+  stale_after_days: 5
+  revised: true
+  status: verified
+  quality_notes: "Starts July 2024."
+  license_note: "Derived series, use with attribution to Open-Sourced Rates Observatory, irates.today."
+- id: swap_spread_10y
+  name: "10-year swap spread (SOFR minus Treasury)"
+  units: "bp"
+  source: "Open-Sourced Rates Observatory, irates.today"
+  adapter: irates
+  params: { file: chart_data.json, key: ss_10 }
+  frequency: daily
+  expected_lag_days: 1
+  stale_after_days: 5
+  revised: true
+  status: verified
+  quality_notes: "Starts July 2024."
+  license_note: "Derived series, use with attribution to Open-Sourced Rates Observatory, irates.today."
+- id: swaption_vol_1y10y
+  name: "1y10y at-the-money swaption normal vol"
+  units: "bp"
+  source: "Open-Sourced Rates Observatory, irates.today"
+  adapter: irates
+  params: { file: chart_data.json, key: vol_1y10y }
+  frequency: daily
+  expected_lag_days: 1
+  stale_after_days: 7
+  revised: true
+  status: verified
+  quality_notes: "Starts July 2024, with many missing days. Prefer 3m10y."
+  license_note: "Derived series, use with attribution to Open-Sourced Rates Observatory, irates.today."
+- id: gilt_10y
+  name: "UK 10-year government bond yield (zero-coupon)"
+  units: "%"
+  source: "Bank of England"
+  adapter: boe
+  params: { series: IUDMNZC }
+  frequency: daily
+  expected_lag_days: 1
+  stale_after_days: 7
+  revised: false
+  status: verified
+- id: gilt_20y
+  name: "UK 20-year government bond yield (zero-coupon)"
+  units: "%"
+  source: "Bank of England"
+  adapter: boe
+  params: { series: IUDLNZC }
+  frequency: daily
+  expected_lag_days: 1
+  stale_after_days: 7
+  revised: false
+  status: verified
+- id: auction_bid_cover_10y
+  name: "10-year Treasury auction bid-to-cover"
+  units: "ratio"
+  source: "US Treasury (Fiscal Data and TreasuryDirect)"
+  adapter: auctions
+  params: { term: 10-Year, measure: bid_to_cover }
+  frequency: monthly
+  expected_lag_days: 0
+  stale_after_days: 45
+  revised: false
+  status: verified
+  quality_notes: "New issues and reopenings together. TIPS excluded."
+- id: auction_dealer_share_10y
+  name: "10-year Treasury auction primary dealer share"
+  units: "% of competitive"
+  source: "US Treasury (Fiscal Data and TreasuryDirect)"
+  adapter: auctions
+  params: { term: 10-Year, measure: dealer_share }
+  frequency: monthly
+  expected_lag_days: 0
+  stale_after_days: 45
+  revised: false
+  status: verified
+  quality_notes: "A high share means dealers were left holding more. Compare only with the same tenor."
+- id: auction_bid_cover_30y
+  name: "30-year Treasury auction bid-to-cover"
+  units: "ratio"
+  source: "US Treasury (Fiscal Data and TreasuryDirect)"
+  adapter: auctions
+  params: { term: 30-Year, measure: bid_to_cover }
+  frequency: monthly
+  expected_lag_days: 0
+  stale_after_days: 45
+  revised: false
+  status: verified
+  quality_notes: "New issues and reopenings together. TIPS excluded."
+- id: auction_dealer_share_30y
+  name: "30-year Treasury auction primary dealer share"
+  units: "% of competitive"
+  source: "US Treasury (Fiscal Data and TreasuryDirect)"
+  adapter: auctions
+  params: { term: 30-Year, measure: dealer_share }
+  frequency: monthly
+  expected_lag_days: 0
+  stale_after_days: 45
+  revised: false
+  status: verified
+  quality_notes: "A high share means dealers were left holding more. Compare only with the same tenor."
+- id: japan_treasury_holdings
+  name: "Treasuries held by Japan"
+  units: "$bn"
+  source: "US Treasury TIC"
+  adapter: tic
+  params: { holder: Japan }
+  frequency: monthly
+  expected_lag_days: 48
+  stale_after_days: 110
+  revised: true
+  status: verified
+  quality_notes: "Recorded by where securities are held, and very late."
+- id: foreign_official_treasury_holdings
+  name: "Treasuries held by foreign official accounts"
+  units: "$bn"
+  source: "US Treasury TIC"
+  adapter: tic
+  params: { holder: For. Official, recent_name: "Of Which: Foreign Official" }
+  frequency: monthly
+  expected_lag_days: 48
+  stale_after_days: 110
+  revised: true
+  status: verified
+  quality_notes: "Very late. The weekly custody series is timelier but narrower."
+# --- Oil, dollar, gold and equity volatility ---
+- id: wti_spot
+  name: "WTI crude spot"
+  units: "$/bbl"
+  source: "US Energy Information Administration"
+  adapter: eia
+  params: { series: RWTC, frequency: D }
+  frequency: daily
+  expected_lag_days: 7
+  stale_after_days: 14
+  revised: false
+  status: verified
+- id: spr_stocks
+  name: "US Strategic Petroleum Reserve"
+  units: "million bbl"
+  source: "US Energy Information Administration"
+  adapter: eia
+  params: { series: WCSSTUS1, frequency: W, divide_by: 1000 }
+  frequency: weekly
+  expected_lag_days: 5
+  stale_after_days: 14
+  revised: false
+  status: verified
+- id: broad_dollar
+  name: "Broad dollar index"
+  units: "index"
+  source: "Federal Reserve Board H.10"
+  adapter: fed_ddp
+  params: { release: H10, package: 122e3bcb627e8e53f1bf72a1a09cfb81, columns: [JRXWTFB_N.B] }
+  frequency: daily
+  expected_lag_days: 7
+  stale_after_days: 14
+  revised: false
+  status: verified
+  quality_notes: "Daily values, but published once a week."
+- id: uup
+  name: "Dollar ETF (UUP)"
+  units: "$"
+  source: "Tradier"
+  adapter: tradier
+  params: { symbol: UUP }
+  frequency: daily
+  expected_lag_days: 0
+  stale_after_days: 5
+  revised: false
+  status: verified
+  quality_notes: "Daily stand-in for the dollar between weekly Fed releases."
+- id: gld
+  name: "Gold ETF (GLD)"
+  units: "$"
+  source: "Tradier"
+  adapter: tradier
+  params: { symbol: GLD }
+  frequency: daily
+  expected_lag_days: 0
+  stale_after_days: 5
+  revised: false
+  status: verified
+  quality_notes: "Stands in for the gold price, less a small annual fee."
+- id: spx
+  name: "S&P 500"
+  units: "index"
+  source: "Tradier"
+  adapter: tradier
+  params: { symbol: SPX }
+  frequency: daily
+  expected_lag_days: 0
+  stale_after_days: 5
+  revised: false
+  status: verified
+- id: hyg
+  name: "High-yield bond ETF (HYG)"
+  units: "$"
+  source: "Tradier"
+  adapter: tradier
+  params: { symbol: HYG }
+  frequency: daily
+  expected_lag_days: 0
+  stale_after_days: 5
+  revised: false
+  status: verified
+  quality_notes: "Price only, without distributions."
+- id: skew
+  name: "Cboe SKEW index"
+  units: "points"
+  source: "Cboe Global Markets"
+  adapter: cboe
+  params: { symbol: SKEW }
+  frequency: daily
+  expected_lag_days: 0
+  stale_after_days: 5
+  revised: false
+  status: verified
+  license_note: "Cboe data. Private use on this dashboard only; do not republish."
+- id: cor1m
+  name: "1-month implied correlation (COR1M)"
+  units: "points"
+  source: "Cboe Global Markets"
+  adapter: cboe
+  params: { symbol: COR1M }
+  frequency: daily
+  expected_lag_days: 0
+  stale_after_days: 5
+  revised: false
+  status: verified
+  license_note: "Cboe data. Private use on this dashboard only; do not republish."
+# --- Private credit, insurers and banks ---
+- id: bizd
+  name: "Business development company ETF (BIZD)"
+  units: "$"
+  source: "Tradier"
+  adapter: tradier
+  params: { symbol: BIZD }
+  frequency: daily
+  expected_lag_days: 0
+  stale_after_days: 5
+  revised: false
+  status: verified
+  quality_notes: "Price only, without distributions."
+- id: kre
+  name: "Regional bank ETF (KRE)"
+  units: "$"
+  source: "Tradier"
+  adapter: tradier
+  params: { symbol: KRE }
+  frequency: daily
+  expected_lag_days: 0
+  stale_after_days: 5
+  revised: false
+  status: verified
+  quality_notes: "Price only, without distributions."
+- id: apo
+  name: "Apollo share price"
+  units: "$"
+  source: "Tradier"
+  adapter: tradier
+  params: { symbol: APO }
+  frequency: daily
+  expected_lag_days: 0
+  stale_after_days: 5
+  revised: false
+  status: verified
+- id: ares
+  name: "Ares share price"
+  units: "$"
+  source: "Tradier"
+  adapter: tradier
+  params: { symbol: ARES }
+  frequency: daily
+  expected_lag_days: 0
+  stale_after_days: 5
+  revised: false
+  status: verified
+- id: bx
+  name: "Blackstone share price"
+  units: "$"
+  source: "Tradier"
+  adapter: tradier
+  params: { symbol: BX }
+  frequency: daily
+  expected_lag_days: 0
+  stale_after_days: 5
+  revised: false
+  status: verified
+- id: kkr
+  name: "KKR share price"
+  units: "$"
+  source: "Tradier"
+  adapter: tradier
+  params: { symbol: KKR }
+  frequency: daily
+  expected_lag_days: 0
+  stale_after_days: 5
+  revised: false
+  status: verified
+- id: owl
+  name: "Blue Owl share price"
+  units: "$"
+  source: "Tradier"
+  adapter: tradier
+  params: { symbol: OWL }
+  frequency: daily
+  expected_lag_days: 0
+  stale_after_days: 5
+  revised: false
+  status: verified
+- id: crbg
+  name: "Corebridge share price"
+  units: "$"
+  source: "Tradier"
+  adapter: tradier
+  params: { symbol: CRBG }
+  frequency: daily
+  expected_lag_days: 0
+  stale_after_days: 5
+  revised: false
+  status: verified
+- id: jxn
+  name: "Jackson Financial share price"
+  units: "$"
+  source: "Tradier"
+  adapter: tradier
+  params: { symbol: JXN }
+  frequency: daily
+  expected_lag_days: 0
+  stale_after_days: 5
+  revised: false
+  status: verified
+- id: bhf
+  name: "Brighthouse Financial share price"
+  units: "$"
+  source: "Tradier"
+  adapter: tradier
+  params: { symbol: BHF }
+  frequency: daily
+  expected_lag_days: 0
+  stale_after_days: 5
+  revised: false
+  status: verified
+- id: lnc
+  name: "Lincoln National share price"
+  units: "$"
+  source: "Tradier"
+  adapter: tradier
+  params: { symbol: LNC }
+  frequency: daily
+  expected_lag_days: 0
+  stale_after_days: 5
+  revised: false
+  status: verified
+# --- AI debt ---
+- id: oracle_cds_5y
+  name: "Oracle 5-year credit default swap"
+  units: "bp"
+  source: "Open-Sourced Rates Observatory, irates.today"
+  adapter: irates
+  params: { file: chart_data.json, key: sn_oracle }
+  frequency: daily
+  expected_lag_days: 1
+  stale_after_days: 30
+  revised: true
+  confidence: low
+  status: verified
+  quality_notes: "Thinly traded, with long gaps."
+  license_note: "Derived series, use with attribution to Open-Sourced Rates Observatory, irates.today."
+- id: gpu_b200_rental
+  name: "B200 rental price, on-demand median"
+  units: "$/GPU-hour"
+  source: "GetDeploying via irates.today"
+  adapter: irates
+  params: { file: chart_data.json, key: gpu_b200, resample: weekly }
+  frequency: weekly
+  expected_lag_days: 7
+  stale_after_days: 14
+  revised: true
+  confidence: low
+  status: verified
+  quality_notes: "Advertised prices, not transactions. The median moves when providers join or leave."
+  license_note: "GetDeploying, CC BY 4.0, via Open-Sourced Rates Observatory, irates.today."
+# --- Entered by hand ---
+- id: boj_policy_rate
+  name: "Bank of Japan policy rate"
+  units: "%"
+  source: "Bank of Japan statement"
+  adapter: manual
+  frequency: monthly
+  expected_lag_days: 0
+  stale_after_days: 70
+  revised: true
+  status: manual
+  quality_notes: "Enter after each policy meeting, even if unchanged."
+- id: fed_projected_rate
+  name: "Fed median projected rate, end of next year"
+  units: "%"
+  source: "Federal Reserve Summary of Economic Projections"
+  adapter: manual
+  frequency: quarterly
+  expected_lag_days: 0
+  stale_after_days: 110
+  revised: true
+  status: manual
+- id: hyperscaler_capex_guidance
+  name: "Hyperscaler capex guidance, next 12 months"
+  units: "$bn"
+  source: "Company earnings releases"
+  adapter: manual
+  frequency: quarterly
+  expected_lag_days: 0
+  stale_after_days: 110
+  revised: true
+  status: manual
+  quality_notes: "Total for Microsoft, Alphabet, Amazon and Meta. Keep the method the same each quarter."
+- id: insurer_rating_downgrades
+  name: "Life insurer rating downgrades in the quarter"
+  units: "count"
+  source: "Rating agency releases"
+  adapter: manual
+  frequency: quarterly
+  expected_lag_days: 0
+  stale_after_days: 110
+  revised: true
+  status: manual
+- id: bdc_pik_share
+  name: "BDC income paid in kind (PIK)"
+  units: "% of income"
+  source: "BDC quarterly filings"
+  adapter: manual
+  frequency: quarterly
+  expected_lag_days: 45
+  stale_after_days: 160
+  revised: true
+  status: manual
+- id: loan_officer_tightening
+  name: "Banks tightening business loan standards"
+  units: "net %"
+  source: "Federal Reserve Senior Loan Officer Opinion Survey"
+  adapter: manual
+  frequency: quarterly
+  expected_lag_days: 35
+  stale_after_days: 140
+  revised: true
+  status: manual
+  quality_notes: "Large and middle-market firms."
+- id: card_delinquency_transition
+  name: "Credit card balances becoming seriously delinquent"
+  units: "% a year"
+  source: "New York Fed Household Debt and Credit Report"
+  adapter: manual
+  frequency: quarterly
+  expected_lag_days: 40
+  stale_after_days: 150
+  revised: true
+  status: manual
+- id: auto_delinquency_transition
+  name: "Auto loan balances becoming seriously delinquent"
+  units: "% a year"
+  source: "New York Fed Household Debt and Credit Report"
+  adapter: manual
+  frequency: quarterly
+  expected_lag_days: 40
+  stale_after_days: 150
+  revised: true
+  status: manual

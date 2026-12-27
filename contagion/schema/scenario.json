@@ -1,0 +1,50 @@
+{
+  "$id": "scenario.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "thesis", "status", "created", "chain", "forks", "falsifiers", "analogs"],
+  "properties": {
+    "id": { "$ref": "common.json#/definitions/id" },
+    "title": { "$ref": "common.json#/definitions/text" },
+    "thesis": { "type": "string", "minLength": 40 },
+    "status": { "enum": ["active", "watching", "archived"] },
+    "created": { "$ref": "common.json#/definitions/date" },
+    "my_notes": { "type": "string" },
+    "chain": {
+      "type": "object", "additionalProperties": false, "required": ["nodes", "edges"],
+      "properties": {
+        "nodes": { "type": "array", "minItems": 2, "uniqueItems": true, "items": { "$ref": "common.json#/definitions/id" } },
+        "edges": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["from", "to", "mechanism", "lag_days"],
+            "properties": {
+              "from": { "$ref": "common.json#/definitions/id" },
+              "to": { "$ref": "common.json#/definitions/id" },
+              "mechanism": { "type": "string", "minLength": 15 },
+              "lag_days": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer", "minimum": 0 }, "description": "Expected [min, max] calendar days." },
+              "confirms_if": { "$ref": "common.json#/definitions/condition" }
+            }
+          }
+        }
+      }
+    },
+    "forks": { "type": "array", "uniqueItems": true, "items": { "$ref": "common.json#/definitions/id" } },
+    "falsifiers": {
+      "type": "array", "minItems": 1,
+      "items": { "type": "object", "additionalProperties": false, "required": ["text"], "properties": { "text": { "type": "string", "minLength": 15 }, "when": { "$ref": "common.json#/definitions/condition" } } }
+    },
+    "analogs": {
+      "type": "array",
+      "items": { "type": "object", "additionalProperties": false, "required": ["name", "start", "end", "note"], "properties": { "name": { "$ref": "common.json#/definitions/text" }, "start": { "$ref": "common.json#/definitions/date" }, "end": { "anyOf": [{ "$ref": "common.json#/definitions/date" }, { "const": "ongoing" }] }, "note": { "$ref": "common.json#/definitions/text" } } }
+    },
+    "amplifiers": { "$ref": "#/definitions/influences" },
+    "dampeners": { "$ref": "#/definitions/influences" }
+  },
+  "definitions": {
+    "influences": {
+      "type": "array",
+      "items": { "type": "object", "additionalProperties": false, "required": ["note"], "properties": { "node": { "$ref": "common.json#/definitions/id" }, "note": { "type": "string", "minLength": 10 } } }
+    }
+  }
+}

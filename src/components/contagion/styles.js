@@ -1,0 +1,5 @@
+export const CARD = 'rounded-xl border border-slate-800 bg-slate-900'
+export const INPUT = 'w-full rounded border border-slate-700 bg-slate-950 px-2 py-2 text-sm text-slate-200'
+export const SUMMARY = 'cursor-pointer py-2 text-xs text-slate-400 hover:text-slate-200'
+export const CARD_PILL_ON = 'border-indigo-500 bg-indigo-600 text-white'
+export const CARD_PILL_OFF = 'border-slate-700 text-slate-400 hover:text-slate-200'

@@ -15,7 +15,7 @@ export default function Header({ lastUpdated, onRefresh, loading }) {
           Granville Market Dashboard
         </h1>
         <p className="text-xs text-slate-500 mt-0.5">
-          Vol surface · macro · treasury auctions
+          Vol surface · overnight · treasury auctions
         </p>
       </div>
 

@@ -1,0 +1,164 @@
+# Market conditions. Only "key" indicators set the state; "supporting" ones are context.
+# worst_of_key: the state of the most stressed key indicator.
+# at_least N: the highest state that at least N key indicators have reached.
+
+- id: oil_supply_shock
+  name: Oil supply shock
+  description: Crude prices jump, or stay very high, because supply is lost or at risk.
+  rule: { type: worst_of_key }
+  indicators:
+    - { id: brent_change_60d, role: key, side: high }
+    - { id: brent_level, role: key, side: high }
+    - { id: crude_stocks_52w, role: supporting, side: low }
+  quality_notes: Price alone cannot separate lost supply from strong demand. Check the Geo Regime panel for the cause.
+
+- id: refined_products_squeeze
+  name: Diesel squeeze
+  description: Diesel rises faster than crude, which spreads the shock to freight, farming and industry.
+  rule: { type: worst_of_key }
+  indicators:
+    - { id: diesel_crack, role: key, side: high }
+    - { id: distillate_stocks_52w, role: supporting, side: low }
+
+- id: inflation_expectations_rising
+  name: Inflation expectations rising
+  description: Bond investors demand more compensation for future inflation.
+  rule: { type: worst_of_key }
+  indicators:
+    - { id: breakeven_10y_change_60d, role: key, side: high }
+    - { id: breakeven_10y, role: key, side: high }
+    - { id: inflation_5y5y, role: supporting, side: high }
+
+- id: fed_hikes_priced
+  name: Fed hikes priced
+  description: The 2-year Treasury yield sits well above the fed funds rate, so investors expect higher rates.
+  rule: { type: worst_of_key }
+  indicators:
+    - { id: us_2y_minus_fed_funds, role: key, side: high }
+    - { id: us_2y_change_20d, role: supporting, side: high }
+
+- id: fed_cuts_priced
+  name: Fed cuts priced
+  description: The 2-year Treasury yield sits well below the fed funds rate, so investors expect lower rates.
+  rule: { type: worst_of_key }
+  indicators:
+    - { id: us_2y_minus_fed_funds, role: key, side: low }
+    - { id: us_2y_change_20d, role: supporting, side: low }
+
+- id: long_end_selloff
+  name: Long-end Treasury selloff
+  description: 10-year and 30-year Treasury yields rise quickly together.
+  rule: { type: at_least, count: 2 }
+  indicators:
+    - { id: us_10y_change_20d, role: key, side: high }
+    - { id: us_30y_change_20d, role: key, side: high }
+    - { id: term_premium_change_60d, role: supporting, side: high }
+
+- id: us_yields_falling
+  name: US yields falling
+  description: 2-year and 10-year Treasury yields drop quickly together.
+  rule: { type: at_least, count: 2 }
+  indicators:
+    - { id: us_2y_change_20d, role: key, side: low }
+    - { id: us_10y_change_20d, role: key, side: low }
+
+- id: japan_pressure
+  name: Japan yen defense and repatriation
+  description: A weak yen and rising Japanese yields push Tokyo to defend the currency and Japanese investors to bring money home, often by selling Treasuries.
+  rule: { type: at_least, count: 2 }
+  indicators:
+    - { id: usdjpy_level, role: key, side: high }
+    - { id: jgb_10y_change_20d, role: key, side: high }
+    - { id: foreign_custody_change_13w, role: key, side: low }
+    - { id: jgb_30y_change_20d, role: supporting, side: high }
+  quality_notes: Shows the conditions for intervention, not intervention itself. Log confirmed intervention as an event.
+
+- id: yen_carry_unwind
+  name: Yen carry unwind
+  description: The yen surges as investors close trades funded by borrowing yen.
+  rule: { type: worst_of_key }
+  indicators:
+    - { id: usdjpy_change_10d, role: key, side: low }
+    - { id: yen_leveraged_position, role: supporting, side: low, note: Shows how much is left to unwind. }
+
+- id: treasury_volatility
+  name: Treasury volatility
+  description: Expected swings in Treasury prices rise, which raises margin requirements for leveraged holders.
+  rule: { type: worst_of_key }
+  indicators:
+    - { id: vxtlt_level, role: key, side: high }
+    - { id: swaption_vol_level, role: supporting, side: high, note: Starts July 2024. }
+
+- id: basis_trade_stress
+  name: Basis trade stress
+  description: Hedge funds holding Treasuries against futures with borrowed money face higher funding costs or margin calls and may have to sell.
+  rule: { type: at_least, count: 2 }
+  indicators:
+    - { id: sofr_minus_iorb, role: key, side: high }
+    - { id: fed_repo_usage, role: key, side: high }
+    - { id: swap_spread_30y_change_20d, role: key, side: low, note: Starts July 2024. }
+    - { id: ust_leveraged_position, role: supporting, side: high, note: "Size of the trade, not stress in it." }
+
+- id: credit_spreads_widening
+  name: Credit spreads widening
+  description: Companies pay noticeably more than the government to borrow.
+  rule: { type: worst_of_key }
+  indicators:
+    - { id: ofr_credit_change_20d, role: key, side: high }
+    - { id: ofr_credit_level, role: key, side: high }
+    - { id: cdx_hy_change_20d, role: supporting, side: high, note: Starts September 2024. }
+    - { id: cdx_ig_change_20d, role: supporting, side: high, note: Starts September 2024. }
+
+- id: ai_refinancing_stress
+  name: AI and neocloud refinancing stress
+  description: Heavily indebted AI infrastructure companies find it harder or dearer to refinance.
+  rule: { type: at_least, count: 2 }
+  indicators:
+    - { id: crwv_change_60d, role: key, side: low }
+    - { id: orcl_change_60d, role: key, side: low }
+    - { id: coreweave_cds_level, role: supporting, side: high }
+    - { id: gpu_h100_change_13w, role: supporting, side: low }
+  quality_notes: Share prices stand in for borrowing conditions because the default-swap data is too thin. No state is possible before mid-2025.
+
+- id: equity_vol_shock
+  name: Equity volatility shock
+  description: Stock volatility and expected correlation snap higher together, forcing leveraged and dispersion trades to cut risk.
+  rule: { type: at_least, count: 2 }
+  indicators:
+    - { id: vix_level, role: key, side: high }
+    - { id: vix_vix3m_ratio, role: key, side: high }
+    - { id: implied_correlation_change_10d, role: key, side: high }
+
+- id: labor_weakening
+  name: Labor market weakening
+  description: Unemployment and layoffs rise enough to suggest a slowdown.
+  rule: { type: worst_of_key }
+  indicators:
+    - { id: sahm_gap, role: key, side: high }
+    - { id: claims_change_13w, role: supporting, side: high, note: Entered by hand. }
+  quality_notes: The key indicator is monthly, so this node can lag the economy by weeks.
+
+- id: fed_liquidity_support
+  name: Fed liquidity support
+  description: The Fed adds liquidity to calm funding or Treasury markets, as distinct from bond buying to stimulate the economy.
+  rule: { type: worst_of_key }
+  indicators:
+    - { id: soma_change_4w, role: key, side: high }
+    - { id: fed_repo_usage, role: supporting, side: high }
+  quality_notes: The data cannot show the Fed's purpose. Log any announced facility as an event.
+
+- id: fed_easing
+  name: Fed easing
+  description: The Fed has actually cut its target rate, not merely been expected to.
+  rule: { type: worst_of_key }
+  indicators:
+    - { id: fed_target_change_63d, role: key, side: low }
+
+- id: stagflation
+  name: Stagflation
+  description: Inflation is well above target while unemployment is rising.
+  rule: { type: at_least, count: 2 }
+  indicators:
+    - { id: core_pce_yoy, role: key, side: high }
+    - { id: sahm_gap, role: key, side: high }
+  quality_notes: Both inputs are monthly and arrive late.
