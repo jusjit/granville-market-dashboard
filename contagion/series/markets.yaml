@@ -8,7 +8,7 @@
   expected_lag_days: 7
   stale_after_days: 14
   revised: false
-  status: unverified
+  status: verified
   quality_notes: Published with a lag of up to about a week.
 - id: diesel_nyh_spot
   name: New York Harbor ultra-low-sulfur diesel spot
@@ -20,7 +20,7 @@
   expected_lag_days: 7
   stale_after_days: 14
   revised: false
-  status: unverified
+  status: verified
 - id: distillate_stocks
   name: US distillate stocks
   units: million bbl
@@ -31,7 +31,7 @@
   expected_lag_days: 5
   stale_after_days: 14
   revised: false
-  status: unverified
+  status: verified
 - id: crude_stocks
   name: US commercial crude stocks, excluding the strategic reserve
   units: million bbl
@@ -42,7 +42,7 @@
   expected_lag_days: 5
   stale_after_days: 14
   revised: false
-  status: unverified
+  status: verified
 - id: usdjpy
   name: US dollar in Japanese yen
   units: yen

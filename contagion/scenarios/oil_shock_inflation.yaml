@@ -99,8 +99,8 @@ analogs:
     note: Tests the volatility, basis trade and Fed links. Oil fell in this episode.
   - name: Hormuz closure
     start: "2026-02-28"
-    end: "2026-05-31"
-    note: The direct case for the first links. The end date is a guess to confirm.
+    end: ongoing
+    note: The direct case for the first links. Still closed as of 2026-12-27.
   - name: October 2026 oil peak
     start: "2026-09-15"
     end: "2026-11-15"

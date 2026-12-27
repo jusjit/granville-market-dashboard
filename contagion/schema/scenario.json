@@ -36,7 +36,7 @@
     },
     "analogs": {
       "type": "array",
-      "items": { "type": "object", "additionalProperties": false, "required": ["name", "start", "end", "note"], "properties": { "name": { "$ref": "common.json#/definitions/text" }, "start": { "$ref": "common.json#/definitions/date" }, "end": { "$ref": "common.json#/definitions/date" }, "note": { "$ref": "common.json#/definitions/text" } } }
+      "items": { "type": "object", "additionalProperties": false, "required": ["name", "start", "end", "note"], "properties": { "name": { "$ref": "common.json#/definitions/text" }, "start": { "$ref": "common.json#/definitions/date" }, "end": { "anyOf": [{ "$ref": "common.json#/definitions/date" }, { "const": "ongoing" }] }, "note": { "$ref": "common.json#/definitions/text" } } }
     },
     "amplifiers": { "$ref": "#/definitions/influences" },
     "dampeners": { "$ref": "#/definitions/influences" }

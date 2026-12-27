@@ -636,6 +636,7 @@ Replaces Macro Conditions; private dashboard only (approved 2026-12-27: once the
 - Percentile thresholds are resolved per date from data available then, so replays have no lookahead. All thresholds are provisional until Phase 5.
 - **Never** add probabilities, composite or bull/bear scores, or trade signals. Low-confidence series cannot be key indicators.
 - **Store primary-source data only, never FRED** (its terms prohibit storing content in a database). `status: unverified` in series files = endpoint not proven yet.
+- **EIA API** (`EIA_API_KEY`, in local `.env`; not on Vercel yet): rejects Node's default client name with an HTML 403, so send a `User-Agent`. Returns at most 5,000 rows per request.
 
 ## Known Limitations & Gotchas
 - **Finnhub free tier**: No CBOE indices (`^VIX`), no MOVE index. Use ETF proxies.
