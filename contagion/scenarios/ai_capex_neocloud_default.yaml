@@ -1,0 +1,55 @@
+id: ai_capex_neocloud_default
+title: AI capex cut and neocloud default
+thesis: >-
+  AI revenue disappoints or big tech companies cut spending, so rents for AI chips fall and the chips backing neocloud debt lose value.
+  Companies such as CoreWeave struggle to refinance, and losses reach the private-credit funds that financed data centers.
+  Life insurers holding that credit come under pressure, and wider credit follows.
+status: watching
+created: "2026-12-27"
+my_notes: ""
+
+chain:
+  nodes: [ai_demand_doubts, ai_refinancing_stress, private_credit_discounts, alt_manager_stress, life_insurer_stress, credit_spreads_widening]
+  edges:
+    - from: ai_demand_doubts
+      to: ai_refinancing_stress
+      mechanism: Lower expected AI spending cuts chip rents and customer contracts, which are what neoclouds borrow against.
+      lag_days: [0, 45]
+      confirms_if: { indicator: gpu_h100_change_13w, op: lte, value: -10 }
+    - from: ai_refinancing_stress
+      to: private_credit_discounts
+      mechanism: Private-credit funds lent to data-center companies, often through special-purpose vehicles whose accounts are not public, so listed lenders are the first visible sign.
+      lag_days: [0, 60]
+    - from: private_credit_discounts
+      to: alt_manager_stress
+      mechanism: Doubts about loan values slow new money and fees at the firms that manage these funds.
+      lag_days: [0, 30]
+    - from: alt_manager_stress
+      to: life_insurer_stress
+      mechanism: Several managers own or run money for life insurers that hold large amounts of private credit.
+      lag_days: [0, 60]
+    - from: life_insurer_stress
+      to: credit_spreads_widening
+      mechanism: Insurers are major buyers of corporate bonds, so when they pull back, all companies pay more to borrow.
+      lag_days: [0, 60]
+
+forks: [ai_stress_reach]
+
+falsifiers:
+  - text: Capex guidance is still growing, so demand for AI computing is holding. Needs the quarterly figure entered by hand.
+    when: { indicator: capex_guidance_change, op: gt, value: 0 }
+  - text: H100 rental prices are stable or rising, so the chips backing the debt keep their value.
+    when: { indicator: gpu_h100_change_13w, op: gte, value: 0 }
+  - text: CoreWeave refinances a large maturity at a similar or lower rate.
+
+analogs:
+  - name: DeepSeek selloff
+    start: "2025-01-27"
+    end: "2025-02-28"
+    note: A cheaper Chinese model made investors question AI spending. Credit barely reacted, so it tests for false alarms.
+
+amplifiers:
+  - { note: "Short-lived collateral: AI chips lose value quickly as new models arrive." }
+  - { note: "Customer concentration: a few large buyers account for most neocloud revenue." }
+dampeners:
+  - { note: "Large tech companies fund most spending from cash flow, not debt." }

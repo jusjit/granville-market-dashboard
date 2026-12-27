@@ -1,0 +1,62 @@
+id: private_credit_insurer_stress
+title: Private credit and insurer stress
+thesis: >-
+  Private-credit borrowers fall behind, more interest is paid in kind, and investors mark down or leave the funds.
+  Life insurers owned by private-equity firms hold much of this credit, so their asset quality comes into doubt.
+  Downgrades could then trigger policyholder withdrawals and forced asset sales.
+status: watching
+created: "2026-12-27"
+my_notes: ""
+
+chain:
+  nodes: [private_credit_discounts, alt_manager_stress, life_insurer_stress, insurer_downgrades, credit_spreads_widening, fed_liquidity_support]
+  edges:
+    - from: private_credit_discounts
+      to: alt_manager_stress
+      mechanism: Withdrawals and lower loan values cut fees and slow fundraising at the managers.
+      lag_days: [0, 30]
+    - from: alt_manager_stress
+      to: life_insurer_stress
+      mechanism: Managers place private credit with insurers they own or advise, some of it through offshore reinsurance that discloses less.
+      lag_days: [0, 60]
+    - from: life_insurer_stress
+      to: insurer_downgrades
+      mechanism: Weaker assets and thinner capital lead agencies to cut ratings, usually well after share prices move.
+      lag_days: [0, 180]
+    - from: insurer_downgrades
+      to: credit_spreads_widening
+      mechanism: A downgrade can start policyholder withdrawals. Insurers then sell bonds to raise cash, and state guaranty funds cover each policy only up to a limit.
+      lag_days: [0, 90]
+    - from: credit_spreads_widening
+      to: fed_liquidity_support
+      mechanism: The Fed cannot easily lend to insurers directly, so support would come through wider bond-market programs.
+      lag_days: [0, 120]
+
+forks: [private_credit_reach]
+
+falsifiers:
+  - text: Private lenders are beating the S&P 500, so investors are not doubting their loans.
+    when: { indicator: bizd_vs_spx_60d, op: gt, value: 0 }
+  - text: Fund withdrawals stay within normal quarterly limits and no large fund restricts them.
+  - text: The share of income paid in kind falls for two quarters in a row.
+
+analogs:
+  - name: Private real estate fund withdrawal limits
+    start: "2022-11-30"
+    end: "2023-01-31"
+    note: Blackstone limited withdrawals from its BREIT property fund and its shares fell 16% in a month. Other managers fell less, so this tests whether one firm's trouble is mistaken for a wider problem.
+  - name: Tricolor and First Brands failures
+    start: "2025-09-10"
+    end: "2025-10-31"
+    note: Two bankruptcies raised doubts about lending standards in private and asset-backed credit.
+  - name: Dash for cash
+    start: "2020-02-20"
+    end: "2020-04-10"
+    note: Private lenders fell much more than the market before the Fed supported corporate bonds.
+
+amplifiers:
+  - { note: "Slow loan marks, which hide losses until they arrive together." }
+  - { note: "Annuities that customers can cash in after paying a small penalty." }
+dampeners:
+  - { note: "Surrender charges and long contracts, which make insurer runs much slower than bank runs." }
+  - { node: fed_easing, note: Lower rates cut interest costs for floating-rate borrowers. }

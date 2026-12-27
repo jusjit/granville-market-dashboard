@@ -192,3 +192,11 @@ export function mapLayout({ nodes, edges }, width, { rowHeight = 92, nodeHeight 
     }),
   }
 }
+
+// The layout at this width, or at the smallest wider one that keeps boxes readable (the map then scrolls sideways).
+export const MIN_BOX = 86
+export function readableLayout(graph, width) {
+  let layout = mapLayout(graph, width)
+  for (let w = width + 40; layout.nodeWidth < MIN_BOX && w < 4000; w += 40) layout = mapLayout(graph, w)
+  return layout
+}

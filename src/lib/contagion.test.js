@@ -1,18 +1,19 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import registry from '../../lib/contagion/registry.mjs'
-import { conditionLines, episodes, eventText, linkText, mapGraph, mapLayout, niceTicks, scenarioEvents, stalledLinks, withUnits } from './contagion.js'
+import { conditionLines, episodes, eventText, linkText, mapGraph, mapLayout, MIN_BOX, niceTicks, readableLayout, scenarioEvents, stalledLinks, withUnits } from './contagion.js'
 
 const overlaps = ({ nodes, nodeWidth, nodeHeight }) => nodes.some((a, i) => nodes.slice(i + 1).some(b => Math.abs(a.x - b.x) < nodeWidth && Math.abs(a.y - b.y) < nodeHeight))
 
-test('map: every scenario fits a phone and a desktop with no overlapping boxes', () => {
+test('map: every scenario fits a phone and a desktop, and the combined map only scrolls sideways', () => {
   for (const id of ['all', ...Object.keys(registry.scenarios)]) for (const width of [320, 700]) {
-    const graph = mapGraph(registry, id), layout = mapLayout(graph, width)
+    const graph = mapGraph(registry, id), layout = readableLayout(graph, width)
+    if (id !== 'all') assert.equal(layout.width, width)
     assert.equal(layout.nodes.length, graph.nodes.length)
     assert.ok(!overlaps(layout), `${id} at ${width}`)
-    assert.ok(layout.nodeWidth >= 85, `${id} at ${width}: boxes are ${layout.nodeWidth}px`)
-    for (const n of layout.nodes) assert.ok(n.x - layout.nodeWidth / 2 >= -0.5 && n.x + layout.nodeWidth / 2 <= width + 0.5)
-    for (const e of layout.edges) assert.ok(!e.reversed && !e.d.includes('NaN'))
+    assert.ok(layout.nodeWidth >= MIN_BOX, `${id} at ${width}: boxes are ${layout.nodeWidth}px`)
+    for (const n of layout.nodes) assert.ok(n.x - layout.nodeWidth / 2 >= -0.5 && n.x + layout.nodeWidth / 2 <= layout.width + 0.5)
+    for (const e of layout.edges) assert.ok((id === 'all' || !e.reversed) && !e.d.includes('NaN')) // only the combined map can hold a loop
   }
 })
 

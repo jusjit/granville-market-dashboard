@@ -449,30 +449,117 @@
   name: "Banks tightening business loan standards"
   units: "net %"
   source: "Federal Reserve Senior Loan Officer Opinion Survey"
-  adapter: manual
+  adapter: fed_ddp
+  params: { release: SLOOS, package: e64f07187815f0e7ed89237d8cb91eeb, columns: [SUBLPDCILS_N.Q] }
   frequency: quarterly
-  expected_lag_days: 35
+  expected_lag_days: 40
   stale_after_days: 140
-  revised: true
-  status: manual
-  quality_notes: "Large and middle-market firms."
+  revised: false
+  status: verified
+  quality_notes: "Large and middle-market firms. Dated to the first day of the survey quarter. The Fed's download file can trail the published survey: the fourth quarter of 2026 was still missing on 2026-12-27."
 - id: card_delinquency_transition
   name: "Credit card balances becoming seriously delinquent"
   units: "% a year"
-  source: "New York Fed Household Debt and Credit Report"
-  adapter: manual
+  source: "New York Fed Consumer Credit Panel / Equifax"
+  adapter: nyfed_hhdc
+  params: { sheet: Page 14 Data, column: CC }
   frequency: quarterly
-  expected_lag_days: 40
+  expected_lag_days: 45
   stale_after_days: 150
   revised: true
-  status: manual
+  status: verified
+  quality_notes: "90 or more days late. Dated to the last day of the quarter and published about six weeks later."
+  license_note: "New York Fed Consumer Credit Panel / Equifax. © Federal Reserve Bank of New York. Content from the New York Fed subject to the Terms of Use at newyorkfed.org."
 - id: auto_delinquency_transition
   name: "Auto loan balances becoming seriously delinquent"
   units: "% a year"
-  source: "New York Fed Household Debt and Credit Report"
-  adapter: manual
+  source: "New York Fed Consumer Credit Panel / Equifax"
+  adapter: nyfed_hhdc
+  params: { sheet: Page 14 Data, column: AUTO }
   frequency: quarterly
-  expected_lag_days: 40
+  expected_lag_days: 45
   stale_after_days: 150
   revised: true
-  status: manual
+  status: verified
+  quality_notes: "90 or more days late. Dated to the last day of the quarter and published about six weeks later."
+  license_note: "New York Fed Consumer Credit Panel / Equifax. © Federal Reserve Bank of New York. Content from the New York Fed subject to the Terms of Use at newyorkfed.org."
+# --- Added for the AI, private credit, household and geopolitical scenarios ---
+- id: nvda
+  name: "Nvidia share price"
+  units: "$"
+  source: "Tradier"
+  adapter: tradier
+  params: { symbol: NVDA }
+  frequency: daily
+  expected_lag_days: 0
+  stale_after_days: 5
+  revised: false
+  status: verified
+- id: avgo
+  name: "Broadcom share price"
+  units: "$"
+  source: "Tradier"
+  adapter: tradier
+  params: { symbol: AVGO }
+  frequency: daily
+  expected_lag_days: 0
+  stale_after_days: 5
+  revised: false
+  status: verified
+- id: cof
+  name: "Capital One share price"
+  units: "$"
+  source: "Tradier"
+  adapter: tradier
+  params: { symbol: COF }
+  frequency: daily
+  expected_lag_days: 0
+  stale_after_days: 5
+  revised: false
+  status: verified
+- id: syf
+  name: "Synchrony share price"
+  units: "$"
+  source: "Tradier"
+  adapter: tradier
+  params: { symbol: SYF }
+  frequency: daily
+  expected_lag_days: 0
+  stale_after_days: 5
+  revised: false
+  status: verified
+- id: ally
+  name: "Ally Financial share price"
+  units: "$"
+  source: "Tradier"
+  adapter: tradier
+  params: { symbol: ALLY }
+  frequency: daily
+  expected_lag_days: 0
+  stale_after_days: 5
+  revised: false
+  status: verified
+- id: bno
+  name: "Brent oil ETF (BNO)"
+  units: "$"
+  source: "Tradier"
+  adapter: tradier
+  params: { symbol: BNO, start: "2013-08-29" }
+  frequency: daily
+  expected_lag_days: 0
+  stale_after_days: 5
+  revised: false
+  status: verified
+  quality_notes: "Holds Brent futures, so it is current while the official spot price is up to a week late. Not a price level: rolling futures makes it drift. Starts after an unadjusted 2-for-1 split on 2013-08-29."
+- id: real_consumer_spending
+  name: "Real consumer spending"
+  units: "index"
+  source: "US Bureau of Economic Analysis"
+  adapter: bea
+  params: { table: T20803, line: 1 }
+  frequency: monthly
+  expected_lag_days: 62
+  stale_after_days: 100
+  revised: true
+  status: verified
+  quality_notes: "Dated to the first of the month it covers. Revised, so replays use revised data."

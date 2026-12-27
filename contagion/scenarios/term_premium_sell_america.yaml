@@ -1,0 +1,71 @@
+id: term_premium_sell_america
+title: Term premium and "sell America"
+thesis: >-
+  Investors lose confidence in long-term US debt, so long-dated auctions go badly and they demand more pay to hold it.
+  The dollar falls while yields rise, which is unusual, and gold climbs.
+  Foreign governments then cut their Treasury holdings.
+status: watching
+created: "2026-12-27"
+my_notes: ""
+
+chain:
+  nodes: [weak_long_auctions, term_premium_rising, long_end_selloff, dollar_falling, gold_rising, foreign_custody_falling, treasury_volatility]
+  edges:
+    - from: weak_long_auctions
+      to: term_premium_rising
+      mechanism: Thin demand for new long bonds means buyers want a higher yield to take them.
+      lag_days: [0, 45]
+    - from: term_premium_rising
+      to: long_end_selloff
+      mechanism: Term premium is part of long yields, so a quick rise shows up in 10-year and 30-year yields.
+      lag_days: [0, 30]
+    - from: term_premium_rising
+      to: dollar_falling
+      mechanism: Higher yields normally lift the dollar. If it falls instead, foreign money is leaving.
+      lag_days: [0, 45]
+      confirms_if: { indicator: us_10y_change_10d, op: gte, value: 0.1 }
+    - from: dollar_falling
+      to: gold_rising
+      mechanism: Investors and central banks move from dollar assets into gold.
+      lag_days: [0, 60]
+    - from: dollar_falling
+      to: foreign_custody_falling
+      mechanism: Foreign governments hold fewer Treasuries, by choice or to defend their own currencies.
+      lag_days: [0, 90]
+    - from: long_end_selloff
+      to: treasury_volatility
+      mechanism: Fast moves in long yields raise the expected swings in bond prices.
+      lag_days: [0, 30]
+
+forks: [sell_america, treasury_shock_cause, treasury_selloff_driver]
+
+falsifiers:
+  - text: The dollar is rising with US yields, so money is coming in and not leaving.
+    when:
+      all:
+        - { indicator: dollar_change_10d, op: gte, value: 0.9 }
+        - { indicator: us_10y_change_10d, op: gte, value: 0.1 }
+  - text: The dollar and US yields are falling together, which is an ordinary response to expected Fed cuts.
+    when:
+      all:
+        - { indicator: dollar_change_10d, op: lte, value: -0.9 }
+        - { indicator: us_10y_change_10d, op: lte, value: -0.1 }
+  - text: Foreign official Treasury holdings are higher than 13 weeks ago.
+    when: { indicator: foreign_custody_change_13w, op: gt, value: 0 }
+
+analogs:
+  - name: Liberation Day
+    start: "2025-04-02"
+    end: "2025-05-12"
+    note: The closest match. The dollar and long Treasuries fell together after the tariff news.
+  - name: 2023 long-bond selloff
+    start: "2023-08-01"
+    end: "2023-10-31"
+    note: Heavy borrowing and a Fitch downgrade pushed the 10-year yield to about 5%, but the dollar rose, so the chain should stop there.
+
+amplifiers:
+  - { note: "Larger long-dated auctions than dealers expect." }
+  - { note: "Leveraged Treasury trades that must sell when prices fall quickly." }
+dampeners:
+  - { note: "The Treasury shifting borrowing to short-term bills, or buying back old bonds." }
+  - { node: fed_liquidity_support, note: Fed buying can calm the market quickly. }

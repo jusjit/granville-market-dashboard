@@ -106,3 +106,123 @@
       meaning: Yields are up but term premium and swap spreads are calm, so the move is mostly about expected Fed policy.
   otherwise: Long yields are not rising much, or the signs are mixed.
   rationale: Heuristic cut-offs, each near the most extreme 20% to 30% of readings. Swap spread history starts in July 2024, so this test has little past behind it.
+
+- id: ai_stress_reach
+  title: AI borrowers vs all credit
+  question: Is stress at AI borrowers staying there or reaching other companies?
+  shows: [orcl_change_60d, crwv_change_60d, ofr_credit_change_20d]
+  branches:
+    - id: contained
+      label: Contained to AI
+      when:
+        all:
+          - { node: ai_refinancing_stress, at_least: watch }
+          - { indicator: ofr_credit_change_20d, op: lt, value: 0.1 }
+      meaning: AI borrowers are under pressure while wider credit is calm.
+    - id: spreading
+      label: Spreading to wider credit
+      when:
+        all:
+          - { node: ai_refinancing_stress, at_least: watch }
+          - { indicator: ofr_credit_change_20d, op: gte, value: 0.2 }
+      meaning: AI borrowers and wider credit are getting worse together.
+  otherwise: AI borrowers are not under pressure, or the credit signal is in between.
+  rationale: Heuristic cut-offs. A rise of 0.2 is about the watch level for the wider credit measure. AI borrower data starts in 2025, so this has little past behind it.
+
+- id: private_credit_reach
+  title: Private lenders vs all credit
+  question: Is this a private-credit problem or a general credit problem?
+  shows: [bizd_vs_spx_60d, ofr_credit_change_20d]
+  branches:
+    - id: private_only
+      label: Private credit only
+      when:
+        all:
+          - { node: private_credit_discounts, at_least: watch }
+          - { indicator: ofr_credit_change_20d, op: lt, value: 0.1 }
+      meaning: Private lenders are falling behind while public credit is calm, so investors doubt these loans in particular.
+    - id: all_credit
+      label: All credit
+      when:
+        all:
+          - { node: private_credit_discounts, at_least: watch }
+          - { indicator: ofr_credit_change_20d, op: gte, value: 0.2 }
+      meaning: Private and public credit are getting worse together.
+  otherwise: Private lenders are not under pressure, or the credit signal is in between.
+  rationale: Heuristic cut-offs. A rise of 0.2 is about the watch level for the wider credit measure.
+
+- id: household_stress_cause
+  title: Delinquencies vs unemployment
+  question: Are households falling behind because of lost jobs or because of debt costs?
+  shows: [card_delinquency_change_1y, auto_delinquency_change_1y, sahm_gap]
+  branches:
+    - id: labor_led
+      label: Job losses
+      when:
+        all:
+          - { node: household_delinquencies, at_least: watch }
+          - { indicator: sahm_gap, op: gte, value: 0.3 }
+      meaning: Delinquencies and unemployment are rising together, as in a recession.
+    - id: debt_led
+      label: Debt costs
+      when:
+        all:
+          - { node: household_delinquencies, at_least: watch }
+          - { indicator: sahm_gap, op: lt, value: 0.2 }
+      meaning: Delinquencies are rising while jobs hold up, which points to high rates and prices or loose earlier lending.
+  otherwise: Delinquencies are not rising much, or the jobs signal is in between.
+  rationale: Heuristic cut-offs. The 0.3 point level is the watch level for the labor market.
+
+- id: treasury_shock_cause
+  title: Term premium vs oil and gold
+  question: Is term premium rising because of US borrowing or because of a geopolitical shock?
+  shows: [term_premium_change_20d, oil_etf_change_20d, gold_change_10d]
+  branches:
+    - id: fiscal
+      label: Fiscal shock
+      when:
+        all:
+          - { indicator: term_premium_change_20d, op: gte, value: 0.1 }
+          - { indicator: oil_etf_change_20d, op: lt, value: 5 }
+      meaning: Investors want more pay for long bonds without an oil shock, which points to worries about US borrowing or policy.
+    - id: geopolitical
+      label: Geopolitical shock
+      when:
+        all:
+          - { indicator: term_premium_change_20d, op: gte, value: 0.1 }
+          - { indicator: oil_etf_change_20d, op: gte, value: 10 }
+          - { indicator: gold_change_10d, op: gt, value: 0 }
+      meaning: Term premium, oil and gold are rising together, which points to an outside shock.
+  otherwise: Term premium is not rising much, or oil gives no clear answer.
+  rationale: Heuristic cut-offs. Term premium can also rise for reasons unrelated to either branch, such as Fed bond sales.
+
+- id: geo_second_week
+  title: Oil persistence vs the VIX curve
+  question: After a sudden shock, is it escalating, fading or contained?
+  shows: [oil_etf_change_10d, oil_etf_change_20d, vix_vix3m_ratio, dollar_change_10d, us_10y_change_10d]
+  branches:
+    - id: escalation
+      label: Escalation
+      when:
+        all:
+          - { indicator: oil_etf_change_10d, op: gte, value: 8 }
+          - { indicator: vix_vix3m_ratio, op: gte, value: 1 }
+      meaning: Oil keeps rising and near-term volatility stays above longer-term, so the shock is still growing.
+    - id: de_escalation
+      label: De-escalation
+      when:
+        all:
+          - { indicator: oil_etf_change_10d, op: lte, value: -8 }
+          - { indicator: vix_vix3m_ratio, op: lt, value: 1 }
+      meaning: Oil is falling quickly and the VIX curve is normal, so the risk is being priced out.
+    - id: contained
+      label: Contained
+      when:
+        all:
+          - { indicator: oil_etf_change_20d, op: gte, value: 5 }
+          - { indicator: oil_etf_change_10d, op: gt, value: -8 }
+          - { indicator: oil_etf_change_10d, op: lt, value: 3 }
+          - { indicator: vix_vix3m_ratio, op: lt, value: 1 }
+      meaning: Oil jumped but has stopped rising, and the VIX curve is back to normal.
+  otherwise: There was no recent oil shock, or the signs conflict.
+  rationale: Heuristic cut-offs. Read this only after a known event, about a week in. If the dollar falls while the 10-year yield rises, the shock is also hurting trust in US assets; see the dollar, yields and gold test.
