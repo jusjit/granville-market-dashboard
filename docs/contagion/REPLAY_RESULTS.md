@@ -242,7 +242,7 @@ This tests conditions turning on. The size of move that marks a link as respondi
 
 ## Changes made after the scoring rules were committed
 
-- Link test: the effect must have been off the day *before* the cause came on. The first version ignored same-day responses. This raised most follow rates.
+- Link test: the effect must have been off the day *before* the cause came on. The first version ignored same-day responses. This raised four follow rates clearly (Fed cuts → yields, yields → yen, yen → volatility, volatility → credit) and barely moved the rest.
 - Added after seeing the first results: the list of S&P 500 falls and a stricter "early" (still on once the episode began). By the stricter test 23 of the 25 early results stand.
 - A scenario alarm also needs data for at least half of the scenario's conditions. This was in the code before scoring but not in the rules.
 - Episodes, expected conditions and alert levels were not changed.
