@@ -158,6 +158,7 @@ export default function TreasuryAuctionPanel({ data, loading, error }) {
             : 'Next coupon auction not yet announced'}
         </p>
       </div>
+      {data.warning && <p className="text-[11px] text-amber-400 mb-2">{data.warning}</p>}
       {flaggedCount > 0 && (
         <div className="flex gap-2 flex-wrap mb-2">
           {flaggedCount > 0 && <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold border text-amber-300 bg-amber-950/30 border-amber-900/50">{flaggedCount} row{flaggedCount > 1 ? 's' : ''} failed data checks — excluded from baselines</span>}

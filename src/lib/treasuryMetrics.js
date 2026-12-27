@@ -146,6 +146,18 @@ export function assess(metric, delta) {
   return (metric.better === 'higher') === higher ? 'better' : 'worse'
 }
 
+// Joins Fiscal Data history with recent TreasuryDirect rows, one row per auction.
+// A row with results beats one without; if both have results, Fiscal Data is kept.
+export function mergeAuctions(fiscalRows, recentRows) {
+  const hasResults = r => num(r.bid_to_cover_ratio) != null
+  const rows = new Map(fiscalRows.map(r => [rowKey(r.cusip, r.auction_date), r]))
+  for (const r of recentRows) {
+    const key = rowKey(r.cusip, r.auction_date)
+    if (!rows.has(key) || (hasResults(r) && !hasResults(rows.get(key)))) rows.set(key, r)
+  }
+  return [...rows.values()]
+}
+
 // rawRows: Fiscal Data records (any order, any security type).
 export function buildAuctionTable(rawRows, { today }) {
   const all = rawRows.map(normalizeAuction)

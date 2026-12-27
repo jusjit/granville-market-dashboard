@@ -2,10 +2,12 @@
 // POST /api/reference — Capture VIX futures + CME FedWatch snapshots
 // GET  /api/reference — Retrieve snapshot history for browsing
 // GET  /api/reference?type=overnight — live Overnight Context
+// GET  /api/reference?type=auctions — recent Treasury auctions from TreasuryDirect
 // POST /api/reference?type=overnight&phase=morning|close — log to overnight_context_log
 
 import { createClient } from '@supabase/supabase-js'
 import { computeOvernightContext, computeRthRow, toMorningRow, ctToday } from '../lib/overnightCore.mjs'
+import { fetchTreasuryDirect } from '../lib/treasuryDirect.mjs'
 
 // ─── Browser-like headers to bypass basic bot detection ───────────────────────
 const BROWSER_HEADERS = {
@@ -311,6 +313,16 @@ async function handleOvernightPost(req, res, supabase) {
 // ─── Main handler ─────────────────────────────────────────────────────────────
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate')
+
+  if (req.method === 'GET' && req.query?.type === 'auctions') {
+    try {
+      const rows = await fetchTreasuryDirect()
+      res.setHeader('Cache-Control', 's-maxage=900, stale-while-revalidate=600')
+      return res.status(200).json({ rows })
+    } catch (err) {
+      return res.status(502).json({ error: err.message })
+    }
+  }
 
   const url = process.env.SUPABASE_URL
   const sbKey = process.env.SUPABASE_SERVICE_ROLE_KEY

@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import {
   classify, normalizeAuction, dispersionBp, bucketShares, validateRow,
-  computeBaseline, buildAuctionTable, latestByTenor, assess, METRICS, summaryPayload,
+  computeBaseline, buildAuctionTable, latestByTenor, assess, METRICS, summaryPayload, mergeAuctions,
 } from './treasuryMetrics.js'
 
 // Real Fiscal Data rows (fields trimmed to what the module reads).
@@ -167,4 +167,12 @@ test('summaryPayload exposes only computed fields', () => {
   assert.equal(p.evidence[0].metrics.bidToCover.n, 0)
   assert.deepEqual(p.next, { date: '2026-10-07', tenor: '10Y', reopening: true, sizeBn: 39 })
   assert.ok(!JSON.stringify(p).includes('TIPS'))
+})
+
+test('mergeAuctions keeps one row per auction and fills in missing results', () => {
+  const a = { cusip: 'A', auction_date: '2026-10-07', bid_to_cover_ratio: '2.77', src: 'fiscal' }
+  const pending = { cusip: 'B', auction_date: '2026-10-21', bid_to_cover_ratio: 'null', src: 'fiscal' }
+  const recent = [{ ...a, src: 'td' }, { ...pending, bid_to_cover_ratio: '2.73', src: 'td' }, { cusip: 'C', auction_date: '2026-12-08', bid_to_cover_ratio: '2.64', src: 'td' }]
+  assert.deepEqual(mergeAuctions([a, pending], recent).map(r => r.cusip + r.src), ['Afiscal', 'Btd', 'Ctd'])
+  assert.equal(mergeAuctions([a, pending], [{ ...pending, src: 'td' }])[1].src, 'fiscal')
 })
