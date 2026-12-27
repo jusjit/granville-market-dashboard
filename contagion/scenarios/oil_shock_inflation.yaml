@@ -1,0 +1,114 @@
+id: oil_shock_inflation
+title: Oil shock, inflation-led cascade
+thesis: >-
+  A Hormuz-type supply loss lifts oil and diesel, then inflation expectations, so investors price Fed hikes.
+  Long Treasury yields rise, and Japan's defense of the yen adds to the selling.
+  Treasury volatility then squeezes leveraged holders and reaches credit and AI borrowers.
+status: active
+created: "2026-12-27"
+my_notes: ""
+
+chain:
+  nodes:
+    - oil_supply_shock
+    - refined_products_squeeze
+    - inflation_expectations_rising
+    - fed_hikes_priced
+    - long_end_selloff
+    - japan_pressure
+    - treasury_volatility
+    - basis_trade_stress
+    - credit_spreads_widening
+    - ai_refinancing_stress
+    - fed_liquidity_support
+    - stagflation
+  edges:
+    - from: oil_supply_shock
+      to: refined_products_squeeze
+      mechanism: Lost crude and damaged or blocked refining capacity hit diesel harder than crude.
+      lag_days: [0, 30]
+    - from: refined_products_squeeze
+      to: inflation_expectations_rising
+      mechanism: Diesel costs feed into freight, food and goods prices.
+      lag_days: [5, 60]
+    - from: inflation_expectations_rising
+      to: fed_hikes_priced
+      mechanism: Investors expect the Fed to respond to inflation instead of looking past it.
+      lag_days: [0, 45]
+      confirms_if: { indicator: us_2y_minus_fed_funds, op: gte, value: 0.5 }
+    - from: fed_hikes_priced
+      to: long_end_selloff
+      mechanism: Higher expected short rates and more inflation risk lift long yields.
+      lag_days: [0, 30]
+    - from: long_end_selloff
+      to: japan_pressure
+      mechanism: Higher US yields weaken the yen, so Tokyo may sell Treasuries to defend it while Japanese investors bring money home.
+      lag_days: [5, 60]
+    - from: japan_pressure
+      to: treasury_volatility
+      mechanism: Selling by a large foreign holder makes Treasury prices swing more.
+      lag_days: [0, 30]
+    - from: treasury_volatility
+      to: basis_trade_stress
+      mechanism: Higher volatility raises margin requirements and repo haircuts for leveraged Treasury holders.
+      lag_days: [0, 15]
+      confirms_if: { indicator: sofr_minus_iorb, op: gte, value: 5 }
+    - from: basis_trade_stress
+      to: credit_spreads_widening
+      mechanism: Forced selling and scarcer funding cut dealers' and funds' appetite for corporate risk.
+      lag_days: [0, 30]
+    - from: credit_spreads_widening
+      to: ai_refinancing_stress
+      mechanism: Heavily indebted AI infrastructure companies depend on open credit markets.
+      lag_days: [0, 90]
+    - from: basis_trade_stress
+      to: fed_liquidity_support
+      mechanism: The Fed steps in to keep Treasury and repo markets working.
+      lag_days: [0, 20]
+    - from: inflation_expectations_rising
+      to: stagflation
+      mechanism: Persistent energy costs keep inflation high while squeezing spending and jobs.
+      lag_days: [90, 365]
+    - from: credit_spreads_widening
+      to: stagflation
+      mechanism: Tighter credit slows hiring and investment while inflation is still high.
+      lag_days: [60, 270]
+
+forks: [oil_rates_driver, carry_unwind_origin]
+
+falsifiers:
+  - text: Brent falls more than 15% in 60 sessions, so the supply shock is fading.
+    when: { indicator: brent_change_60d, op: lte, value: -15 }
+  - text: Breakevens fall while oil is still in shock, so investors do not see lasting inflation.
+    when:
+      all:
+        - { node: oil_supply_shock, at_least: watch }
+        - { indicator: breakeven_10y_change_60d, op: lte, value: -0.1 }
+  - text: Investors price cuts instead of hikes, so the shock is being read as a growth problem.
+    when: { indicator: us_2y_minus_fed_funds, op: lte, value: -0.5 }
+  - text: Long yields jump but Treasury volatility and funding stay calm for a month, so the plumbing is absorbing the shock.
+
+analogs:
+  - name: UK gilt crisis
+    start: "2022-09-15"
+    end: "2022-10-31"
+    note: Rising yields forced leveraged holders to sell until the central bank stepped in.
+  - name: Dash for cash
+    start: "2020-02-20"
+    end: "2020-04-10"
+    note: Tests the volatility, basis trade and Fed links. Oil fell in this episode.
+  - name: Hormuz closure
+    start: "2026-02-28"
+    end: "2026-05-31"
+    note: The direct case for the first links. The end date is a guess to confirm.
+  - name: October 2026 oil peak
+    start: "2026-09-15"
+    end: "2026-11-15"
+    note: Tests whether a second oil peak travelled down the chain.
+
+amplifiers:
+  - { node: yen_carry_unwind, note: A sudden yen surge would add forced selling across markets. }
+  - { note: Heavy Treasury supply when foreign demand is weak. }
+dampeners:
+  - { note: Strategic reserve releases or a reopened Hormuz. }
+  - { node: fed_liquidity_support, note: Early Fed action can stop the chain at the funding stage. }

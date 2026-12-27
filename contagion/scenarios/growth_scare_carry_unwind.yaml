@@ -1,0 +1,78 @@
+id: growth_scare_carry_unwind
+title: Growth-scare carry unwind (US-led)
+thesis: >-
+  Weak US jobs data leads investors to price Fed cuts, and US yields fall.
+  The yen jumps as the rate gap narrows, forcing investors out of trades funded in yen.
+  Stock volatility and correlation snap higher until the Fed eases or positions are cleared.
+status: watching
+created: "2026-12-27"
+my_notes: ""
+
+chain:
+  nodes:
+    - labor_weakening
+    - fed_cuts_priced
+    - us_yields_falling
+    - yen_carry_unwind
+    - equity_vol_shock
+    - credit_spreads_widening
+    - fed_easing
+  edges:
+    - from: labor_weakening
+      to: fed_cuts_priced
+      mechanism: Rising unemployment makes investors expect the Fed to lower rates.
+      lag_days: [0, 30]
+    - from: fed_cuts_priced
+      to: us_yields_falling
+      mechanism: Lower expected short rates pull down Treasury yields.
+      lag_days: [0, 20]
+    - from: us_yields_falling
+      to: yen_carry_unwind
+      mechanism: A narrower US-Japan rate gap makes yen-funded trades less attractive, and the rising yen turns them into losses.
+      lag_days: [0, 20]
+      confirms_if: { indicator: usdjpy_change_10d, op: lte, value: -3 }
+    - from: yen_carry_unwind
+      to: equity_vol_shock
+      mechanism: Funds sell shares and close dispersion and short-volatility trades to cut risk.
+      lag_days: [0, 10]
+      confirms_if: { indicator: vix_vix3m_ratio, op: gte, value: 1 }
+    - from: equity_vol_shock
+      to: credit_spreads_widening
+      mechanism: Investors demand more pay for credit risk when volatility stays high.
+      lag_days: [0, 30]
+    - from: equity_vol_shock
+      to: fed_easing
+      mechanism: Tighter financial conditions on top of weak jobs data prompt rate cuts.
+      lag_days: [0, 60]
+
+forks: [carry_unwind_origin]
+
+falsifiers:
+  - text: The yen surges while US yields rise, so the shock is coming from Japan and not from US growth.
+    when:
+      all:
+        - { indicator: usdjpy_change_10d, op: lte, value: -1.5 }
+        - { indicator: us_10y_change_10d, op: gte, value: 0.05 }
+  - text: The labor market is firm and investors price hikes, so there is no growth scare.
+    when:
+      all:
+        - { indicator: sahm_gap, op: lt, value: 0.2 }
+        - { indicator: us_2y_minus_fed_funds, op: gte, value: 0.5 }
+  - text: The yen moves sharply but the VIX curve stays normal for two weeks, so forced selling is not spreading.
+
+analogs:
+  - name: August 2024 carry unwind
+    start: "2024-07-10"
+    end: "2024-08-30"
+    note: The closest match. USD/JPY fell 9.3% in 10 sessions and VIX/VIX3M reached 1.14.
+  - name: SVB
+    start: "2023-03-08"
+    end: "2023-03-31"
+    note: US yields collapsed on bank stress, so it tests whether the chain misreads another kind of shock.
+
+amplifiers:
+  - { note: "Large short yen positions, shown by the leveraged-fund yen indicator." }
+  - { note: "Low implied correlation beforehand, which means crowded dispersion trades." }
+dampeners:
+  - { note: "A Bank of Japan signal that it will not raise rates while markets are unstable, as in August 2024." }
+  - { node: fed_easing, note: Quick rate cuts can end the scare. }

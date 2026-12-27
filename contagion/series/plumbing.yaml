@@ -1,0 +1,58 @@
+- id: fed_repo_accepted
+  name: Fed repo operations, amount accepted
+  units: $bn
+  source: Federal Reserve Bank of New York
+  adapter: nyfed
+  params: { operation: repo, field: totalAmtAccepted, divide_by: 1000000000 }
+  frequency: daily
+  expected_lag_days: 0
+  stale_after_days: 5
+  revised: false
+  status: verified
+  quality_notes: The standing repo facility started in July 2021. Earlier values are ad hoc Fed repo operations.
+- id: soma_total
+  name: Fed securities portfolio (SOMA), total
+  units: $bn
+  source: Federal Reserve Bank of New York
+  adapter: nyfed
+  params: { operation: soma, field: total, divide_by: 1000000000 }
+  frequency: weekly
+  expected_lag_days: 1
+  stale_after_days: 10
+  revised: false
+  status: verified
+- id: foreign_custody_treasuries
+  name: Treasuries held in custody for foreign official accounts
+  units: $bn
+  source: Federal Reserve Board H.4.1
+  adapter: fed_ddp
+  params: { release: H41, item: foreign_custody_treasuries }
+  frequency: weekly
+  expected_lag_days: 1
+  stale_after_days: 10
+  revised: false
+  status: unverified
+- id: ust_leveraged_short
+  name: Leveraged-fund net short in Treasury futures
+  units: $bn face
+  source: CFTC Traders in Financial Futures
+  adapter: cftc_tff
+  params: { codes: ["042601", "044601", "043602", "043607", "020601", "020604"], group: lev_money, measure: net_short_face }
+  frequency: weekly
+  expected_lag_days: 3
+  stale_after_days: 12
+  revised: false
+  status: verified
+  quality_notes: Measures the size of the position, not stress in it. Not every short is a basis trade.
+- id: yen_leveraged_net
+  name: Leveraged-fund net position in yen futures
+  units: contracts
+  source: CFTC Traders in Financial Futures
+  adapter: cftc_tff
+  params: { codes: ["097741"], group: lev_money, measure: net_contracts }
+  frequency: weekly
+  expected_lag_days: 3
+  stale_after_days: 12
+  revised: false
+  status: verified
+  quality_notes: Futures only. Most carry positions sit in FX forwards and swaps, which this does not see.

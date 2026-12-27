@@ -629,6 +629,14 @@ REST API.
   current quotes, not historical — SPY/VIXY backfill not available via
   Finnhub.
 
+## Contagion Scenario Engine (branch `contagion-engine`, in progress)
+Replaces Macro Conditions; private dashboard only (approved 2026-12-27: once the engine UI exists, the Macro section goes from both sites). Plan and data findings: `docs/contagion/PHASE0_REPORT.md`. User checkpoints: after Phase 1, after Phase 5.
+- **Config, not code**: `contagion/{series,indicators,nodes,forks,scenarios}/*.yaml`, schemas in `contagion/schema/`. A new scenario = one YAML file. Edit YAML, then `npm run contagion` (validates, writes `lib/contagion/registry.mjs`; commit both). `npm run build` and CI fail on invalid or out-of-date config.
+- **series** = raw data, stored once (source, lag, licence). **indicators** = series + transform + thresholds, each with a rationale and basis. **nodes** use `key` (sets state) or `supporting` (context) indicators; no weights. **forks** are shared discriminator tests.
+- Percentile thresholds are resolved per date from data available then, so replays have no lookahead. All thresholds are provisional until Phase 5.
+- **Never** add probabilities, composite or bull/bear scores, or trade signals. Low-confidence series cannot be key indicators.
+- **Store primary-source data only, never FRED** (its terms prohibit storing content in a database). `status: unverified` in series files = endpoint not proven yet.
+
 ## Known Limitations & Gotchas
 - **Finnhub free tier**: No CBOE indices (`^VIX`), no MOVE index. Use ETF proxies.
 - **FRED CORS**: Cannot call from browser. Must go through `/api/fred` serverless.

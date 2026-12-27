@@ -1,0 +1,59 @@
+{
+  "$id": "indicator.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "units", "inputs", "transform"],
+  "properties": {
+    "id": { "$ref": "common.json#/definitions/id" },
+    "name": { "$ref": "common.json#/definitions/text" },
+    "units": { "type": "string", "minLength": 1 },
+    "inputs": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["series"],
+        "properties": { "series": { "$ref": "common.json#/definitions/id" }, "scale": { "type": "number", "default": 1 } }
+      }
+    },
+    "combine": {
+      "description": "How several inputs become one line. spread = scaled inputs added together (use scale -1 to subtract).",
+      "enum": ["spread", "ratio", "change_correlation"]
+    },
+    "transform": {
+      "oneOf": [
+        { "type": "object", "additionalProperties": false, "required": ["type"], "properties": { "type": { "enum": ["level", "sahm_gap"] } } },
+        { "type": "object", "additionalProperties": false, "required": ["type", "periods", "as"], "properties": { "type": { "const": "change" }, "periods": { "type": "integer", "minimum": 1, "description": "Observations back, not calendar days." }, "as": { "enum": ["difference", "percent"] } } },
+        { "type": "object", "additionalProperties": false, "required": ["type", "periods"], "properties": { "type": { "enum": ["zscore", "percentile", "rolling"] }, "periods": { "type": "integer", "minimum": 5 } } }
+      ]
+    },
+    "history": {
+      "type": "object", "additionalProperties": false, "required": ["lookback_years", "min_years"],
+      "properties": { "lookback_years": { "type": "number", "minimum": 1 }, "min_years": { "type": "number", "minimum": 1 } }
+    },
+    "thresholds": {
+      "type": "object", "additionalProperties": false, "minProperties": 1,
+      "properties": { "high": { "$ref": "#/definitions/ladder" }, "low": { "$ref": "#/definitions/ladder" } }
+    },
+    "quality_notes": { "type": "string" }
+  },
+  "definitions": {
+    "ladder": {
+      "type": "object", "additionalProperties": false, "required": ["watch", "stress", "break"],
+      "properties": { "watch": { "$ref": "#/definitions/level" }, "stress": { "$ref": "#/definitions/level" }, "break": { "$ref": "#/definitions/level" } }
+    },
+    "level": {
+      "type": "object", "additionalProperties": false, "required": ["basis", "rationale"],
+      "properties": {
+        "value": { "type": "number" },
+        "percentile": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 100 },
+        "basis": { "enum": ["historical_percentile", "episode_anchor", "heuristic"] },
+        "episode": { "$ref": "common.json#/definitions/text" },
+        "rationale": { "type": "string", "minLength": 10 }
+      },
+      "oneOf": [
+        { "properties": { "basis": { "const": "historical_percentile" } }, "required": ["percentile"], "not": { "required": ["value"] } },
+        { "properties": { "basis": { "const": "episode_anchor" } }, "required": ["value", "episode"], "not": { "required": ["percentile"] } },
+        { "properties": { "basis": { "const": "heuristic" } }, "required": ["value"], "not": { "required": ["percentile"] } }
+      ]
+    }
+  }
+}

@@ -1,0 +1,128 @@
+- id: brent_spot
+  name: Brent crude spot
+  units: $/bbl
+  source: US Energy Information Administration
+  adapter: eia
+  params: { series: RBRTE }
+  frequency: daily
+  expected_lag_days: 7
+  stale_after_days: 14
+  revised: false
+  status: unverified
+  quality_notes: Published with a lag of up to about a week.
+- id: diesel_nyh_spot
+  name: New York Harbor ultra-low-sulfur diesel spot
+  units: $/gal
+  source: US Energy Information Administration
+  adapter: eia
+  params: { series: EER_EPD2DXL0_PF4_Y35NY_DPG }
+  frequency: daily
+  expected_lag_days: 7
+  stale_after_days: 14
+  revised: false
+  status: unverified
+- id: distillate_stocks
+  name: US distillate stocks
+  units: million bbl
+  source: US Energy Information Administration
+  adapter: eia
+  params: { series: WDISTUS1, divide_by: 1000 }
+  frequency: weekly
+  expected_lag_days: 5
+  stale_after_days: 14
+  revised: false
+  status: unverified
+- id: crude_stocks
+  name: US commercial crude stocks, excluding the strategic reserve
+  units: million bbl
+  source: US Energy Information Administration
+  adapter: eia
+  params: { series: WCESTUS1, divide_by: 1000 }
+  frequency: weekly
+  expected_lag_days: 5
+  stale_after_days: 14
+  revised: false
+  status: unverified
+- id: usdjpy
+  name: US dollar in Japanese yen
+  units: yen
+  source: European Central Bank reference rates via frankfurter.app
+  adapter: ecb_fx
+  params: { base: USD, quote: JPY }
+  frequency: daily
+  expected_lag_days: 0
+  stale_after_days: 5
+  revised: false
+  status: verified
+  quality_notes: One fixing a day (about 9am New York), so it misses later moves.
+- id: vix
+  name: VIX close
+  units: points
+  source: Cboe Global Markets
+  adapter: cboe
+  params: { symbol: VIX }
+  frequency: daily
+  expected_lag_days: 0
+  stale_after_days: 5
+  revised: false
+  status: verified
+  license_note: Cboe data. Private use on this dashboard only; do not republish.
+- id: vix3m
+  name: VIX3M close
+  units: points
+  source: Cboe Global Markets
+  adapter: cboe
+  params: { symbol: VIX3M }
+  frequency: daily
+  expected_lag_days: 0
+  stale_after_days: 5
+  revised: false
+  status: verified
+  license_note: Cboe data. Private use on this dashboard only; do not republish.
+- id: vxtlt
+  name: 20+ year Treasury ETF volatility index (VXTLT)
+  units: points
+  source: Cboe Global Markets
+  adapter: cboe
+  params: { symbol: VXTLT }
+  frequency: daily
+  expected_lag_days: 0
+  stale_after_days: 5
+  revised: false
+  status: verified
+  license_note: Cboe data. Private use on this dashboard only; do not republish.
+- id: cor3m
+  name: 3-month implied correlation (COR3M)
+  units: points
+  source: Cboe Global Markets
+  adapter: cboe
+  params: { symbol: COR3M }
+  frequency: daily
+  expected_lag_days: 0
+  stale_after_days: 5
+  revised: false
+  status: verified
+  license_note: Cboe data. Private use on this dashboard only; do not republish.
+- id: orcl
+  name: Oracle share price
+  units: $
+  source: Tradier
+  adapter: tradier
+  params: { symbol: ORCL }
+  frequency: daily
+  expected_lag_days: 0
+  stale_after_days: 5
+  revised: false
+  status: verified
+- id: crwv
+  name: CoreWeave share price
+  units: $
+  source: Tradier
+  adapter: tradier
+  params: { symbol: CRWV }
+  frequency: daily
+  expected_lag_days: 0
+  stale_after_days: 5
+  revised: false
+  status: verified
+  quality_notes: Listed March 2025.
