@@ -640,6 +640,13 @@ Replaces Macro Conditions; private dashboard only (approved 2026-12-27: once the
 - Commands: `node scripts/contagion-ingest.mjs --dry-run` tests every live source without storing; without the flag it loads history from 2010; `--full` re-checks all of it.
 - `/api/contagion` is deliberately NOT in `OPEN_PATHS` (licensed data). Middleware lets Bearer requests through and the function checks the secret; without `DASHBOARD_PASSWORD` it always answers 401.
 - Schedule: `.github/workflows/contagion-ingest.yml`, weekdays 14:00 and 23:15 UTC.
+- **Engine (Phase 3)**: `lib/contagion/engine.mjs` (pure, no clock or network) and `lib/contagion/states.mjs` (loads, stores, logs changes; runs after each ingest). Print readings with `node scripts/contagion-states.mjs`, `--as-of=YYYY-MM-DD` for a past date, `--save` to store.
+  - Past dates only see values whose usual publication lag had passed; a test proves later data never changes an earlier reading. Values revised since then are still today's figures.
+  - Stale or missing data gives `no_data`, never `normal`. Combined series use only dates every input has.
+  - Links: `inactive` (upstream normal), `waiting`, `overdue` (past the longest expected lag), `active` (downstream at watch or worse, or its key readings moved toward stress by at least 1 typical 28-day move), `confirmed` (`confirms_if` met).
+  - `contagion_events` logs node, link, fork, scenario and falsifier changes, not indicator changes.
+  - Test fixtures hold public data only. Never commit Cboe, Tradier or irates values.
+  - Seen, not tuned: `basis_trade_stress` flickered to normal on 2020-03-16, because SOFR equalled the Fed's rate that day and the rule needs two readings.
 - **Source quirks**: Fed Data Download answers with an empty file for several seconds while it builds one (retried). Fiscal Data `auctions_query` stopped updating about 2026-10-20, so recent auctions come from TreasuryDirect (`/TA_WS/securities/auctioned`); the Treasury Auctions panel merges both through `/api/reference?type=auctions` (`lib/treasuryDirect.mjs`, needed because TreasuryDirect blocks browser requests). TIC needs the history file plus `slt_table5.txt`. Term premium is Kim-Wright, not ACM.
 - **EIA API** (`EIA_API_KEY`, in local `.env`; not on Vercel yet): rejects Node's default client name with an HTML 403, so send a `User-Agent`. Returns at most 5,000 rows per request, and `/v2/seriesid/` ignores `start`, so page with `offset` (newest first).
 
