@@ -31,13 +31,13 @@ Open **http://localhost:5173**. Vite proxies `/api/*` to port 3001 via `vite.con
 `VITE_FINNHUB_KEY`, `VITE_FRED_KEY`, `VITE_1MIN_KEY` (VITE_* mapped to plain names by local-api-server), `VITE_SHOW_ALMA=true`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `TRADIER_KEY`, `INGEST_SECRET`
 
 ### Vercel (TWO projects from the same repo/branch)
-- **granville-market-dashboard** — PUBLIC. Shows Synthesis + Granville + Macro + Vol Surface.
+- **granville-market-dashboard** — PUBLIC. Shows Overnight, Vol Surface, Synthesis, Treasury Auctions and VIX futures.
 - **private-market-dashboard** — PRIVATE (Vercel Authentication enabled). Same + Alma panels via `VITE_SHOW_ALMA=true`.
 
 Env vars on BOTH (no VITE_ prefix — server-side only): `FINNHUB_KEY`, `FRED_KEY`, `ONEMIN_KEY`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `TRADIER_KEY`, `INGEST_SECRET`, `GNEWS_KEY`.
 Private project ONLY: `VITE_SHOW_ALMA=true` (its absence hides Alma on public).
 
-Private project ONLY (in addition to `VITE_SHOW_ALMA`): `VITE_SHOW_GEO_REGIME=true` — enables the collapsible Geo Regime panel. Same on/off pattern as Alma.
+Private project ONLY (in addition to `VITE_SHOW_ALMA`): `VITE_SHOW_GEO_REGIME=true` — enables the collapsible Geo Regime panel. Same on/off pattern as Alma. The contagion engine also needs `VITE_SHOW_CONTAGION=true`, `EIA_API_KEY` and `BEA_API_KEY` there.
 
 ## Supabase (project "LalliChaths", https://oteatsbkdamvczdceion.supabase.co)
 Tables: `intraday_posts` (Alma daily levels), `weekly_posts`, `market_data` (SPX/VIX OHLC + gaps), `rules` (14 rules, **schema v2** — see below), `dashboard_snapshots` (twice-daily Granville+macro), `synthesis_cache` (id=1 main AI synthesis 2h cache, id=2 treasury auction summary hash-only cache), `overnight_context_log`, `vol_surface_snapshots` (2-hourly vol term structure for history slider), `vix_futures_snapshots` (4-hourly VX monthly futures prices), `fed_watch_snapshots` (4-hourly CME FedWatch probabilities), `noah_sanity_check_log` (weekly Noah Predict sanity check — see below).
@@ -186,7 +186,7 @@ Tables: `intraday_posts` (Alma daily levels), `weekly_posts`, `market_data` (SPX
 4. **Granville Composite** (hidden) — Recharts half-circle gauge (0–100)
 5. **7 Granville Signal Cards** — green/yellow/red
 6. **Granville Signal Log** — plain-English bullet log
-7. **Macro Conditions** — slate cards, descriptive only (not scored)
+7. **Contagion Scenarios** — private dashboard only; replaced Macro Conditions 2026-12-27 (see Contagion Scenario Engine)
 8. **Treasury Auctions** — nominal coupon auctions (2Y 3Y 5Y 7Y 10Y 20Y 30Y, **including reopenings**) from Fiscal Data `auctions_query`, fetched from the browser (no key) and cached 30 min in localStorage (`treasury_auctions_v2`, 330-day lookback, 90-day display). All computation in `src/lib/treasuryMetrics.js` (pure, tested: `npm test`).
    - **Two sources (2026-12-27)**: Fiscal Data's `auctions_query` stopped updating about 2026-10-20, so recent auctions come from TreasuryDirect through `/api/reference?type=auctions` (`lib/treasuryDirect.mjs`; TreasuryDirect blocks browser requests) and are merged in `mergeAuctions`. The panel shows a warning if one source fails.
    - **Classification**: by `original_security_term` (reopenings are published as e.g. "9-Year 11-Month" — the old `security_term` filter silently dropped every 10Y/20Y/30Y reopening). TIPS (`inflation_index_security=Yes`) and FRNs (`floating_rate=Yes`) are Note/Bond rows too — they go to a separate collapsible table and never into baselines (the old "07/23 10Y 2.438%" was the 10Y TIPS; the "07/29 2Y 3.37x 0% direct" was a new FRN).
@@ -230,21 +230,8 @@ Current count: **11 JS + 1 Python = 12 total** (at the limit).
 - ≤33: Bear Phase 1/2/3
 - 33–67: Transitional
 
-## Macro Signals (`src/lib/macro.js`)
-Fetches: `VIXY, VIXM, UUP, IWM, SPY` from Finnhub + FRED data
-
-| Signal | Source | Notes |
-|--------|--------|-------|
-| Vol Level | VIXY | <15 Complacent, <20 Calm, <28 Elevated, ≥28 Fear |
-| Vol Term Structure | VIXY/VIXM ratio | >1.02 Backwardation, <0.98 Contango |
-| Vol Skew | VIXY Δ vs VIXM Δ | >1% diff = Front-loaded Fear |
-| MOVE Index | Static tile | Manual check — Finnhub free tier blocks it |
-| Dollar Strength | UUP | ±0.3% threshold |
-| Small vs Large Cap | IWM/SPY | ±0.3% threshold |
-| HY Spread | FRED: BAMLH0A0HYM2 | |
-| Real Yield | FRED: DFII10 | |
-| Inflation Fwd | FRED: T5YIE | |
-| Breakeven | FRED: DGS10 − DFII10 | |
+## Macro Signals (removed 2026-12-27)
+`src/lib/macro.js`, `src/lib/fred.js` and `MacroCard.jsx` were deleted when the contagion engine replaced the section. `api/snapshot.js` still computes its own macro states for `dashboard_snapshots`.
 
 **Note**: Finnhub free tier blocks `^VIX`, `CBOE:VIX`. Use ETF proxies: VIXY ≈ VIX, VIXM ≈ VIX3M.
 
@@ -254,16 +241,13 @@ src/
   App.jsx                  # orchestrates fetches, renders all sections
   lib/
     finnhub.js             # prefetchQuotes() / getQuote() — client-side cache
-    fred.js                # fetches FRED via /api/fred, computes spreads
     signals.js             # SIGNAL_DEFS, fetchAllSignals(), scoring logic
-    macro.js               # fetchAllMacroSignals()
     synthesis.js           # fetchSynthesis() — POST to /api/synthesis
     referencedata.js       # fetchReferenceLatest() (latest snapshot for panel),
                            # fetchReferenceHistory(limit) (history for slider)
   components/
     ScoreGauge.jsx         # Recharts half-circle, divergence warning banner
     SignalCard.jsx         # green/yellow/red, "2× weight" badge for breadth
-    MacroCard.jsx          # slate cards, dashed border for staticTile
     SynthesisPanel.jsx     # indigo panel, loading/error/paragraph states
     SignalLog.jsx          # plain-English bullet log, direction arrows
     ReferenceDataPanel.jsx # collapsible VX futures + FedWatch charts + snapshot slider
@@ -278,14 +262,10 @@ local-api-server.mjs       # local dev only — runs api/* as HTTP server on :30
 
 ## Data Flow
 ```
-App.jsx
-  └─ Promise.all([fetchAllSignals(), fetchAllMacroSignals()])
-       ├─ fetchAllSignals()
-       │    └─ prefetchQuotes([...all ETF symbols]) → /api/finnhub
-       └─ fetchAllMacroSignals()
-            ├─ prefetchQuotes([VIXY,VIXM,UUP,IWM,SPY]) → /api/finnhub
-            └─ fetchFredSignals() → /api/fred
-  └─ fetchSynthesis(granvilleData, macroData) → /api/synthesis (non-blocking)
+App.jsx refresh()
+  ├─ vol surface, overnight, reference, auctions, Alma, geo: each fetched on its own
+  └─ after vol surface + overnight: scorecard + contagion board (private only) → /api/synthesis
+ContagionSection fetches its own data from /api/contagion
 ```
 
 ### `api/aggregate-geo-regime.js` (Ben Kim Geo Monitor aggregator)
@@ -631,13 +611,13 @@ REST API.
   Finnhub.
 
 ## Contagion Scenario Engine (branch `contagion-engine`, in progress)
-Replaces Macro Conditions; private dashboard only (approved 2026-12-27: once the engine UI exists, the Macro section goes from both sites). Plan and data findings: `docs/contagion/PHASE0_REPORT.md`. User checkpoints: after Phase 1, after Phase 5.
+Replaced Macro Conditions, which is gone from both sites; private dashboard only (approved 2026-12-27). Plan and data findings: `docs/contagion/PHASE0_REPORT.md`. User checkpoints: after Phase 1, after Phase 5.
 - **Config, not code**: `contagion/{series,indicators,nodes,forks,scenarios}/*.yaml`, schemas in `contagion/schema/`. A new scenario = one YAML file. Edit YAML, then `npm run contagion` (validates, writes `lib/contagion/registry.mjs`; commit both). `npm run build` and CI fail on invalid or out-of-date config.
 - **series** = raw data, stored once (source, lag, licence). **indicators** = series + transform + thresholds, each with a rationale and basis. **nodes** use `key` (sets state) or `supporting` (context) indicators; no weights. **forks** are shared discriminator tests.
 - Percentile thresholds are resolved per date from data available then, so replays have no lookahead. All thresholds are provisional until Phase 5.
 - **Never** add probabilities, composite or bull/bear scores, or trade signals. Low-confidence series cannot be key indicators.
 - **Store primary-source data only, never FRED** (its terms prohibit storing content in a database). `status: unverified` in series files = endpoint not proven yet.
-- **Data layer (Phase 2)**: `lib/contagion/adapters.mjs` (one adapter per provider), `lib/contagion/ingest.mjs`, `api/contagion.js`, tables in `contagion/schema.sql` (run by hand in Supabase), panel `ContagionDataPanel.jsx` behind `VITE_SHOW_CONTAGION=true` (private only). Observations are keyed by series id and append-only: a revision is a new row and the highest id wins. `released_at` is estimated from `expected_lag_days` on first load, and is the day seen after that.
+- **Data layer (Phase 2)**: `lib/contagion/adapters.mjs` (one adapter per provider), `lib/contagion/ingest.mjs`, `api/contagion.js`, tables in `contagion/schema.sql` (run by hand in Supabase), shown behind `VITE_SHOW_CONTAGION=true` (private only). Observations are keyed by series id and append-only: a revision is a new row and the highest id wins. `released_at` is estimated from `expected_lag_days` on first load, and is the day seen after that.
 - Commands: `node scripts/contagion-ingest.mjs --dry-run` tests every live source without storing; without the flag it loads history from 2010; `--full` re-checks all of it.
 - `/api/contagion` is deliberately NOT in `OPEN_PATHS` (licensed data). Middleware lets Bearer requests through and the function checks the secret; without `DASHBOARD_PASSWORD` it always answers 401.
 - Schedule: `.github/workflows/contagion-ingest.yml`, weekdays 14:00 and 23:15 UTC.
@@ -648,6 +628,13 @@ Replaces Macro Conditions; private dashboard only (approved 2026-12-27: once the
   - `contagion_events` logs node, link, fork, scenario and falsifier changes, not indicator changes.
   - Test fixtures hold public data only. Never commit Cboe, Tradier or irates values.
   - Seen, not tuned: `basis_trade_stress` flickered to normal on 2020-03-16, because SOFR equalled the Fed's rate that day and the rule needs two readings.
+- **UI (Phase 4)**: `src/components/contagion/` (loaded only when `VITE_SHOW_CONTAGION=true`), tabs Scenarios, Map, Forks, Charts, Data. Pure helpers, all wording and the map layout are in `src/lib/contagion.js` (tested). Everything renders from config, so a new scenario, condition or fork needs no UI code.
+  - `GET /api/contagion?view=board` returns config, the latest stored states, changes and notes. `?view=lines&ids=a,series:b&from=` returns chart lines. Both live in `lib/contagion/views.mjs`.
+  - After changing config, run `node scripts/contagion-states.mjs --save`, or the new items show "No data" until the next scheduled run.
+  - Shaded episodes on charts come from the scenarios' `analogs`. Level lines are today's levels, not the ones in force at the time.
+  - Notes are hidden, never deleted (`?action=hide-note`).
+  - Fork tests use the broad dollar index, not UUP: UUP drops each December when it pays its dividend, which would look like dollar weakness.
+- **AI Synthesis** gets elevated conditions and clear fork readings from the board (`boardConditions` in `src/lib/synthesis.js`; skipped when states are over 3 days old). The private site caches in `synthesis_cache` id=3 and the public site in id=1, so engine data never reaches the public site.
 - **Source quirks**: Fed Data Download answers with an empty file for several seconds while it builds one (retried). Fiscal Data `auctions_query` stopped updating about 2026-10-20, so recent auctions come from TreasuryDirect (`/TA_WS/securities/auctioned`); the Treasury Auctions panel merges both through `/api/reference?type=auctions` (`lib/treasuryDirect.mjs`, needed because TreasuryDirect blocks browser requests). TIC needs the history file plus `slt_table5.txt`. Term premium is Kim-Wright, not ACM.
 - **EIA API** (`EIA_API_KEY`, in local `.env`; not on Vercel yet): rejects Node's default client name with an HTML 403, so send a `User-Agent`. Returns at most 5,000 rows per request, and `/v2/seriesid/` ignores `start`, so page with `offset` (newest first).
 

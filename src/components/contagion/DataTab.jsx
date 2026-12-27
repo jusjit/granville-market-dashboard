@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
+import { contagionApi, contagionPost } from '../../lib/contagion'
+import { INPUT } from './styles'
 
 // Data health and manual entry for the contagion engine (private dashboard only).
 
@@ -7,16 +9,8 @@ const STATUS = {
   stale: { label: 'Stale', cls: 'text-amber-400' },
   no_data: { label: 'No data', cls: 'text-slate-500' },
 }
-const INPUT = 'w-full rounded border border-slate-700 bg-slate-950 px-2 py-2 text-sm text-slate-200'
 
 const fmtValue = v => (v == null ? '—' : Number(v.toPrecision(6)).toLocaleString('en-US', { maximumFractionDigits: 4 }))
-
-async function api(path = '', options) {
-  const r = await fetch(`/api/contagion${path}`, options)
-  const j = await r.json().catch(() => ({}))
-  if (!r.ok) throw new Error(j.error ?? `Request failed (${r.status})`)
-  return j
-}
 
 function SeriesRow({ s }) {
   const status = STATUS[s.status]
@@ -53,7 +47,7 @@ function ManualEntry({ series, today, onSaved }) {
     setSaving(true)
     setMessage(null)
     try {
-      await api('?action=manual', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form) })
+      await contagionPost('manual', form)
       setForm({ ...blank, series_id: form.series_id })
       setMessage({ ok: true, text: `Saved ${selected.name}.` })
       onSaved()
@@ -94,44 +88,50 @@ function ManualEntry({ series, today, onSaved }) {
   )
 }
 
-export default function ContagionDataPanel() {
+export default function DataTab() {
   const [data, setData] = useState(null)
   const [error, setError] = useState(null)
-  const load = useCallback(() => api().then(d => { setData(d); setError(null) }, e => setError(e.message)), [])
+  const load = useCallback(() => contagionApi().then(d => { setData(d); setError(null) }, e => setError(e.message)), [])
   useEffect(() => { load() }, [load])
 
   const series = data?.series ?? []
   const problem = s => s.lastError || (s.status !== 'fresh' && !s.manual)
   const problems = series.filter(problem)
   const manual = series.filter(s => s.manual)
+  const due = manual.filter(s => s.status !== 'fresh')
   const automatic = series.length - manual.length
 
   return (
-    <section>
-      <h2 className="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-3">Contagion Engine · Data</h2>
-      <div className="rounded-xl border border-slate-800 bg-slate-900 p-4 space-y-4">
-        {error && <p className="text-sm text-red-400">Data health could not be loaded: {error}</p>}
-        {!data && !error && <p className="text-sm text-slate-500 animate-pulse">Loading data health…</p>}
-        {data && (
-          <>
-            <p className="text-sm text-slate-200">
-              {problems.length === 0
-                ? `All ${automatic} automatic series are up to date.`
-                : `${problems.length} of ${automatic} automatic series need attention.`}
-              <span className="text-slate-500"> {manual.filter(s => s.status === 'fresh').length} of {manual.length} hand-entered series are current.</span>
-            </p>
-            {problems.length > 0 && <ul className="divide-y divide-slate-800">{problems.map(s => <SeriesRow key={s.id} s={s} />)}</ul>}
-            <details>
-              <summary className="cursor-pointer text-xs text-slate-400 py-1">Enter a value by hand</summary>
-              <div className="mt-3"><ManualEntry series={manual} today={data.today} onSaved={load} /></div>
-            </details>
-            <details>
-              <summary className="cursor-pointer text-xs text-slate-400 py-1">All {series.length} series</summary>
-              <ul className="mt-2 divide-y divide-slate-800">{series.map(s => <SeriesRow key={s.id} s={s} />)}</ul>
-            </details>
-          </>
-        )}
-      </div>
-    </section>
+    <div className="rounded-xl border border-slate-800 bg-slate-900 p-4 space-y-4">
+      {error && <p className="text-sm text-red-400">Data health could not be loaded: {error}</p>}
+      {!data && !error && <p className="text-sm text-slate-500 animate-pulse">Loading data health…</p>}
+      {data && (
+        <>
+          <p className="text-sm text-slate-200">
+            {problems.length === 0
+              ? `All ${automatic} automatic series are up to date.`
+              : `${problems.length} of ${automatic} automatic series need attention.`}
+            <span className="text-slate-500"> {manual.filter(s => s.status === 'fresh').length} of {manual.length} hand-entered series are current.</span>
+          </p>
+          {problems.length > 0 && <ul className="divide-y divide-slate-800">{problems.map(s => <SeriesRow key={s.id} s={s} />)}</ul>}
+          {due.length > 0 && (
+            <div>
+              <h3 className="text-xs font-semibold text-slate-400">Hand-entered values due</h3>
+              <ul className="mt-1 space-y-1 text-sm text-slate-300">
+                {due.map(s => <li key={s.id}>{s.name} <span className="text-[11px] text-slate-500">{s.latestDate ? `last entered for ${s.latestDate}` : 'never entered'} · {s.frequency}</span></li>)}
+              </ul>
+            </div>
+          )}
+          <details>
+            <summary className="cursor-pointer text-xs text-slate-400 py-1">Enter a value by hand</summary>
+            <div className="mt-3"><ManualEntry series={manual} today={data.today} onSaved={load} /></div>
+          </details>
+          <details>
+            <summary className="cursor-pointer text-xs text-slate-400 py-1">All {series.length} series</summary>
+            <ul className="mt-2 divide-y divide-slate-800">{series.map(s => <SeriesRow key={s.id} s={s} />)}</ul>
+          </details>
+        </>
+      )}
+    </div>
   )
 }

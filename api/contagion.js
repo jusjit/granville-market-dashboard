@@ -1,14 +1,18 @@
 // Contagion Scenario Engine API (private dashboard only).
 //   GET                      data health
+//   GET ?view=board          config, latest states, recent changes and notes
+//   GET ?view=lines&ids=a,b  chart lines for indicators, or raw series as series:<id> (optional &from=YYYY-MM-DD)
 //   POST ?action=ingest      fetch all series, then update states (cron, Bearer SNAPSHOT_SECRET; optional &only=id,id)
 //   POST ?action=manual      store a hand-entered value (signed-in browser)
 //   POST ?action=annotate    store a dated note (signed-in browser)
+//   POST ?action=hide-note   retire a note without deleting it (signed-in browser)
 // The data includes licensed series, so this checks access itself: the public project, which
 // shares this code but has no DASHBOARD_PASSWORD, always gets 401.
 import { createHash, timingSafeEqual } from 'node:crypto'
 import registry from '../lib/contagion/registry.mjs'
-import { annotationRow, createDb, healthReport, manualRow, nyToday, runIngest } from '../lib/contagion/ingest.mjs'
+import { annotationRow, createDb, healthReport, isDate, manualRow, nyToday, runIngest } from '../lib/contagion/ingest.mjs'
 import { runStates } from '../lib/contagion/states.mjs'
+import { boardView, linesView } from '../lib/contagion/views.mjs'
 
 const equal = (a, b) => {
   const [x, y] = [a, b].map(v => createHash('sha256').update(String(v)).digest())
@@ -35,6 +39,13 @@ export default async function handler(req, res) {
   try {
     const db = createDb({ url: process.env.SUPABASE_URL, key: process.env.SUPABASE_SERVICE_ROLE_KEY })
     if (req.method === 'GET') {
+      const { view, ids, from } = req.query
+      if (view === 'board') return res.status(200).json(await boardView({ registry, db, today }))
+      if (view === 'lines') {
+        if (from !== undefined && !isDate(from)) return res.status(400).json({ error: 'Bad start date.' })
+        const result = await linesView({ registry, db, ids: String(ids ?? '').split(',').filter(Boolean), from })
+        return res.status(result.error ? 400 : 200).json(result)
+      }
       return res.status(200).json({ today, series: healthReport(registry, await db.rpc('contagion_health'), today) })
     }
     if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })
@@ -55,6 +66,12 @@ export default async function handler(req, res) {
       if (error) return res.status(400).json({ error })
       await db.insert(action === 'manual' ? 'contagion_observations' : 'contagion_annotations', [row])
       return res.status(201).json({ saved: row })
+    }
+    if (action === 'hide-note') {
+      const id = Number(req.body?.id)
+      if (!Number.isSafeInteger(id) || id < 1) return res.status(400).json({ error: 'Unknown note.' })
+      await db.update('contagion_annotations', `id=eq.${id}`, { hidden: true })
+      return res.status(200).json({ hidden: id })
     }
     return res.status(400).json({ error: 'Unknown action' })
   } catch (e) {

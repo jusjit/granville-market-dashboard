@@ -392,3 +392,20 @@
   inputs: [{ series: brent_spot }, { series: us_10y }]
   combine: change_correlation
   transform: { type: rolling, periods: 30 }
+- id: dollar_change_10d
+  name: Broad dollar, 10-session change
+  units: "%"
+  inputs: [{ series: broad_dollar }]
+  transform: { type: change, periods: 10, as: percent }
+  quality_notes: The Fed publishes this index once a week, so it can be a week behind. The UUP fund is fresher but drops each December when it pays its dividend.
+- id: gold_change_10d
+  name: Gold (GLD), 10-session change
+  units: "%"
+  inputs: [{ series: gld }]
+  transform: { type: change, periods: 10, as: percent }
+- id: term_premium_change_20d
+  name: 10-year term premium, 20-session change
+  units: pp
+  inputs: [{ series: term_premium_10y }]
+  transform: { type: change, periods: 20, as: difference }
+  quality_notes: A model estimate from the Fed, published about a week late.
