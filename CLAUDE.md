@@ -610,11 +610,11 @@ REST API.
   current quotes, not historical — SPY/VIXY backfill not available via
   Finnhub.
 
-## Contagion Scenario Engine (branch `contagion-engine`, in progress)
+## Contagion Scenario Engine (Phases 0-5 live)
 Replaced Macro Conditions, which is gone from both sites; private dashboard only (approved 2026-12-27). Plan and data findings: `docs/contagion/PHASE0_REPORT.md`. User checkpoints: after Phase 1, after Phase 5.
 - **Config, not code**: `contagion/{series,indicators,nodes,forks,scenarios}/*.yaml`, schemas in `contagion/schema/`. A new scenario = one YAML file. Edit YAML, then `npm run contagion` (validates, writes `lib/contagion/registry.mjs`; commit both). `npm run build` and CI fail on invalid or out-of-date config.
 - **series** = raw data, stored once (source, lag, licence). **indicators** = series + transform + thresholds, each with a rationale and basis. **nodes** use `key` (sets state) or `supporting` (context) indicators; no weights. **forks** are shared discriminator tests.
-- Percentile thresholds are resolved per date from data available then, so replays have no lookahead. All thresholds are provisional until Phase 5.
+- Percentile thresholds are resolved per date from data available then, so replays have no lookahead. Percentile levels were set by the user after Phase 5.
 - **Never** add probabilities, composite or bull/bear scores, or trade signals. Low-confidence series cannot be key indicators.
 - **Store primary-source data only, never FRED** (its terms prohibit storing content in a database). `status: unverified` in series files = endpoint not proven yet.
 - **Data layer (Phase 2)**: `lib/contagion/adapters.mjs` (one adapter per provider), `lib/contagion/ingest.mjs`, `api/contagion.js`, tables in `contagion/schema.sql` (run by hand in Supabase), shown behind `VITE_SHOW_CONTAGION=true` (private only). Observations are keyed by series id and append-only: a revision is a new row and the highest id wins. `released_at` is estimated from `expected_lag_days` on first load, and is the day seen after that.
@@ -628,12 +628,15 @@ Replaced Macro Conditions, which is gone from both sites; private dashboard only
   - `contagion_events` logs node, link, fork, scenario and falsifier changes, not indicator changes.
   - Test fixtures hold public data only. Never commit Cboe, Tradier or irates values.
   - Seen, not tuned: `basis_trade_stress` flickered to normal on 2020-03-16, because SOFR equalled the Fed's rate that day and the rule needs two readings.
-- **UI (Phase 4)**: `src/components/contagion/` (loaded only when `VITE_SHOW_CONTAGION=true`), tabs Scenarios, Map, Forks, Charts, Data. Pure helpers, all wording and the map layout are in `src/lib/contagion.js` (tested). Everything renders from config, so a new scenario, condition or fork needs no UI code.
+- **UI (Phase 4)**: `src/components/contagion/` (loaded only when `VITE_SHOW_CONTAGION=true`), tabs Scenarios, Map, Forks, Charts, Replay, Data. Pure helpers, all wording and the map layout are in `src/lib/contagion.js` (tested). Everything renders from config, so a new scenario, condition or fork needs no UI code.
   - `GET /api/contagion?view=board` returns config, the latest stored states, changes and notes. `?view=lines&ids=a,series:b&from=` returns chart lines. Both live in `lib/contagion/views.mjs`.
   - After changing config, run `node scripts/contagion-states.mjs --save`, or the new items show "No data" until the next scheduled run.
-  - Shaded episodes on charts come from the scenarios' `analogs`. Level lines are today's levels, not the ones in force at the time.
+  - Shaded episodes on charts come from `contagion/episodes/core.yaml`. Level lines are today's levels, not the ones in force at the time.
   - Notes are hidden, never deleted (`?action=hide-note`).
   - Fork tests use the broad dollar index, not UUP: UUP drops each December when it pays its dividend, which would look like dollar weakness.
+- **Replays (Phase 5)**: `lib/contagion/replay.mjs` (pure scoring), `contagion/episodes/core.yaml` (seven episodes and what should have lit), `node scripts/contagion-replay.mjs` (rescores every weekday since 2013 into `docs/contagion/replay-results.json`, stores nothing in the database). Rules: `docs/contagion/REPLAY_RULES.md`; findings: `docs/contagion/REPLAY_RESULTS.md`. The user chose watch/stress/break at the 90th/97th/99.5th percentile on 2026-12-27 (was 85/95/99; roughly halves false alarms). Hand-set levels are unchanged.
+  - UI: `?view=board&as_of=YYYY-MM-DD` (from 2013-04-01) redraws the whole section for a past date; `?view=episode&id=` gives daily states through an episode.
+  - Do not trim `expected` lists or edit episodes to improve the score.
 - **AI Synthesis** gets elevated conditions and clear fork readings from the board (`boardConditions` in `src/lib/synthesis.js`; skipped when states are over 3 days old). The private site caches in `synthesis_cache` id=3 and the public site in id=1, so engine data never reaches the public site.
 - **Source quirks**: Fed Data Download answers with an empty file for several seconds while it builds one (retried). Fiscal Data `auctions_query` stopped updating about 2026-10-20, so recent auctions come from TreasuryDirect (`/TA_WS/securities/auctioned`); the Treasury Auctions panel merges both through `/api/reference?type=auctions` (`lib/treasuryDirect.mjs`, needed because TreasuryDirect blocks browser requests). TIC needs the history file plus `slt_table5.txt`. Term premium is Kim-Wright, not ACM.
 - **EIA API** (`EIA_API_KEY`, in local `.env`; not on Vercel yet): rejects Node's default client name with an HTML 403, so send a `User-Agent`. Returns at most 5,000 rows per request, and `/v2/seriesid/` ignores `start`, so page with `offset` (newest first).

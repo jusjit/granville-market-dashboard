@@ -11,9 +11,9 @@
   history: { lookback_years: 10, min_years: 3 }
   thresholds:
     high: &pct_high
-      watch: { percentile: 85, basis: historical_percentile, rationale: Higher than about 85% of readings in the lookback window. }
-      stress: { percentile: 95, basis: historical_percentile, rationale: Higher than about 95% of readings in the lookback window. }
-      break: { percentile: 99, basis: historical_percentile, rationale: Higher than about 99% of readings in the lookback window. }
+      watch: { percentile: 90, basis: historical_percentile, rationale: Higher than about 90% of readings in the lookback window. }
+      stress: { percentile: 97, basis: historical_percentile, rationale: Higher than about 97% of readings in the lookback window. }
+      break: { percentile: 99.5, basis: historical_percentile, rationale: Higher than about 99.5% of readings in the lookback window. }
 - id: brent_level
   name: Brent price level
   units: $/bbl
@@ -39,9 +39,9 @@
   history: { lookback_years: 10, min_years: 3 }
   thresholds:
     low: &pct_low
-      watch: { percentile: 15, basis: historical_percentile, rationale: Lower than about 85% of readings in the lookback window. }
-      stress: { percentile: 5, basis: historical_percentile, rationale: Lower than about 95% of readings in the lookback window. }
-      break: { percentile: 1, basis: historical_percentile, rationale: Lower than about 99% of readings in the lookback window. }
+      watch: { percentile: 10, basis: historical_percentile, rationale: Lower than about 90% of readings in the lookback window. }
+      stress: { percentile: 3, basis: historical_percentile, rationale: Lower than about 97% of readings in the lookback window. }
+      break: { percentile: 0.5, basis: historical_percentile, rationale: Lower than about 99.5% of readings in the lookback window. }
 - id: crude_stocks_52w
   name: US crude stocks, change on the year
   units: "%"
