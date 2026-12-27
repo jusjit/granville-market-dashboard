@@ -2,6 +2,8 @@
 
 2013-04-01 to 2026-12-25, every weekday (13.7 years). Rules: `REPLAY_RULES.md`. Full output: `replay-results.json`. Rebuild with `node scripts/contagion-replay.mjs`. The tables below were made from the run on 2026-12-27.
 
+**Decision, 2026-12-27:** the watch level was raised to the 90th percentile (stress 97th, break 99.5th). Below, "current" means the settings before that change: 85th, 95th and 99th.
+
 ## What the replays show
 
 - **Single conditions carry information.** At current settings 25 of the 35 expected conditions that could be scored came on early. Random dates would give about 10.4. Another 6 were late, 4 were missed, and 9 were already on, which proves nothing.

@@ -19,11 +19,12 @@ const dates = weekdays(REPLAY_START, today), years = dates.length / 261
 const episodes = Object.values(registry.episodes), windows = episodes.map(e => ({ id: e.id, ...episodeWindow(e, today) }))
 const round = (v, d = 3) => (v == null ? null : Number(v.toFixed(d)))
 
+const live = registry.indicators.brent_level.thresholds.high.watch.percentile // must be one of the settings below
 const base = { 80: [80, 92, 98], 85: [85, 95, 99], 90: [90, 97, 99.5], 95: [95, 98, 99.7] }
 const tracks = Object.fromEntries(Object.entries(base).map(([k, p]) => [k, replay(withPercentiles(registry, p), history, dates)]))
 const settings = [
   ...['80', '85', '90', '95'].flatMap(p => [1, 3].map(hold => ({ id: `p${p}_hold${hold}`, track: p, hold, level: 'watch' }))),
-  ...[1, 3].map(hold => ({ id: `stress_hold${hold}`, track: '85', hold, level: 'stress' })),
+  ...[1, 3].map(hold => ({ id: `stress_hold${hold}`, track: String(live), hold, level: 'stress' })),
 ]
 
 const close = d => history.spx.vals[history.spx.dates.findLastIndex(x => x <= d)]
@@ -52,7 +53,7 @@ const results = {}
 for (const s of settings) {
   const { on, ...r } = score(s)
   results[s.id] = { ...s, ...r }
-  if (s.id === 'p85_hold1') results.current = on
+  if (s.id === `p${live}_hold1`) results.current = on
 }
 const on = results.current
 delete results.current
@@ -60,7 +61,7 @@ const names = { ...registry.nodes }
 const links = Object.values(registry.scenarios).flatMap(s => s.chain.edges.map(e => ({ scenario: s.id, from: e.from, to: e.to, lag: e.lag_days, ...linkRecord(dates, on[e.from], on[e.to], e.lag_days) }))).map(l => ({ ...l, usual: round(l.usual) }))
 
 const w = i => dates.map((d, k) => [d, k]).filter(([d]) => d >= windows[i].runUp && d <= windows[i].end)
-const forks = Object.entries(tracks[85].forks).map(([id, states]) => ({
+const forks = Object.entries(tracks[live].forks).map(([id, states]) => ({
   id, days: Object.fromEntries([...new Set(states)].map(s => [s, states.filter(x => x === s).length])),
   episodes: Object.fromEntries(episodes.map((e, i) => {
     const seen = {}
@@ -69,7 +70,7 @@ const forks = Object.entries(tracks[85].forks).map(([id, states]) => ({
   })),
 }))
 const extra = Object.fromEntries(episodes.map((e, i) => [e.id, Object.keys(on).filter(n => !e.expected.includes(n)).map(n => ({ node: n, ...scoreCondition(dates, on[n], windows[i]) })).filter(x => ['early', 'late'].includes(x.result))]))
-const edgeFirst = Object.fromEntries(episodes.map((e, i) => [e.id, Object.fromEntries(Object.entries(tracks[85].edges).map(([id, st]) => [id, w(i).find(([, k]) => ['active', 'confirmed'].includes(st[k]))?.[0] ?? null]).filter(([, d]) => d))]))
+const edgeFirst = Object.fromEntries(episodes.map((e, i) => [e.id, Object.fromEntries(Object.entries(tracks[live].edges).map(([id, st]) => [id, w(i).find(([, k]) => ['active', 'confirmed'].includes(st[k]))?.[0] ?? null]).filter(([, d]) => d))]))
 
 const out = { computed: today, from: REPLAY_START, to: dates.at(-1), years: round(years, 1), windows, results, links, forks, extra, edgeFirst }
 fs.writeFileSync(new URL('../docs/contagion/replay-results.json', import.meta.url), JSON.stringify(out, null, 1) + '\n')
@@ -79,7 +80,7 @@ for (const [id, r] of Object.entries(results)) {
   const a = Object.entries(r.scenarios).map(([s, l]) => `${s.slice(0, 6)} ${l.length} alarms (${['episode', 'other_stress', 'false'].map(k => l.filter(x => x.kind === k).length).join('/')})`).join('; ')
   console.log(id.padEnd(13), JSON.stringify(r.summary), a)
 }
-const cur = results.p85_hold1
+const cur = results[`p${live}_hold1`]
 console.log('\nFALLS'); for (const id of ['p85_hold1', 'p90_hold1']) for (const f of results[id].falls) console.log(id, f.peak, f.low, f.drop, JSON.stringify(f.alarms))
 console.log('\nCONDITIONS')
 for (const c of cur.conditions) console.log(c.episode.padEnd(24), names[c.node].name.padEnd(36), c.result.padEnd(11), c.first ?? '', c.lead ?? '', 'chance', c.chance)
