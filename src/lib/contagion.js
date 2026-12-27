@@ -118,11 +118,9 @@ export function stalledLinks(scenario, states) {
     .filter(({ edge, link }) => reached(edge.from) && (link?.state === 'waiting' || link?.state === 'overdue'))
 }
 
-// Past episodes named by any scenario, oldest first, once each.
+// Past episodes, oldest first.
 export function episodes(registry, today) {
-  const seen = new Map()
-  for (const s of Object.values(registry.scenarios)) for (const a of s.analogs) if (!seen.has(a.name)) seen.set(a.name, { ...a, end: a.end === 'ongoing' ? today : a.end, ongoing: a.end === 'ongoing' })
-  return [...seen.values()].sort((a, b) => a.start.localeCompare(b.start))
+  return Object.values(registry.episodes).map(e => ({ ...e, end: e.end === 'ongoing' ? today : e.end, ongoing: e.end === 'ongoing' })).sort((a, b) => a.start.localeCompare(b.start))
 }
 
 // ── Map ─────────────────────────────────────────────────────────────────────

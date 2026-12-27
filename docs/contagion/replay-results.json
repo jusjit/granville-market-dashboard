@@ -1,0 +1,7566 @@
+{
+ "computed": "2026-12-27",
+ "from": "2013-04-01",
+ "to": "2026-12-25",
+ "years": 13.7,
+ "windows": [
+  {
+   "id": "dash_for_cash",
+   "runUp": "2020-01-21",
+   "start": "2020-02-20",
+   "acute": "2020-03-16",
+   "end": "2020-04-10"
+  },
+  {
+   "id": "uk_gilt_crisis",
+   "runUp": "2022-08-16",
+   "start": "2022-09-15",
+   "acute": "2022-09-28",
+   "end": "2022-10-31"
+  },
+  {
+   "id": "svb",
+   "runUp": "2023-02-06",
+   "start": "2023-03-08",
+   "acute": "2023-03-13",
+   "end": "2023-03-31"
+  },
+  {
+   "id": "yen_carry_2024",
+   "runUp": "2024-06-10",
+   "start": "2024-07-10",
+   "acute": "2024-08-05",
+   "end": "2024-08-30"
+  },
+  {
+   "id": "liberation_day",
+   "runUp": "2025-03-03",
+   "start": "2025-04-02",
+   "acute": "2025-04-08",
+   "end": "2025-05-12"
+  },
+  {
+   "id": "hormuz_closure",
+   "runUp": "2026-01-29",
+   "start": "2026-02-28",
+   "acute": "2026-04-07",
+   "end": "2026-06-06"
+  },
+  {
+   "id": "october_2026_oil_peak",
+   "runUp": "2026-08-16",
+   "start": "2026-09-15",
+   "acute": "2026-10-02",
+   "end": "2026-11-15"
+  }
+ ],
+ "results": {
+  "p80_hold1": {
+   "id": "p80_hold1",
+   "track": "80",
+   "hold": 1,
+   "level": "watch",
+   "conditions": [
+    {
+     "episode": "dash_for_cash",
+     "node": "us_yields_falling",
+     "result": "early",
+     "first": "2020-01-24",
+     "lead": 52,
+     "strict": true,
+     "chance": 0.449
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "fed_cuts_priced",
+     "result": "early",
+     "first": "2020-03-02",
+     "lead": 14,
+     "strict": true,
+     "chance": 0.107
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "yen_carry_unwind",
+     "result": "early",
+     "first": "2020-02-03",
+     "lead": 42,
+     "strict": true,
+     "chance": 0.723
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "equity_vol_shock",
+     "result": "early",
+     "first": "2020-01-27",
+     "lead": 49,
+     "strict": true,
+     "chance": 0.542
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "treasury_volatility",
+     "result": "early",
+     "first": "2020-02-24",
+     "lead": 21,
+     "strict": true,
+     "chance": 0.308
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "basis_trade_stress",
+     "result": "early",
+     "first": "2020-03-05",
+     "lead": 11,
+     "strict": true,
+     "chance": 0.102
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "credit_spreads_widening",
+     "result": "early",
+     "first": "2020-02-28",
+     "lead": 17,
+     "strict": true,
+     "chance": 0.365
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "fed_easing",
+     "result": "early",
+     "first": "2020-03-05",
+     "lead": 11,
+     "strict": true,
+     "chance": 0.045
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "fed_liquidity_support",
+     "result": "early",
+     "first": "2020-01-30",
+     "lead": 46,
+     "strict": true,
+     "chance": 0.049
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "fed_hikes_priced",
+     "result": "already_on",
+     "first": "2021-11-23",
+     "strict": false,
+     "chance": 0.115
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "long_end_selloff",
+     "result": "early",
+     "first": "2022-08-22",
+     "lead": 37,
+     "strict": true,
+     "chance": 0.44
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "japan_pressure",
+     "result": "early",
+     "first": "2022-08-30",
+     "lead": 29,
+     "strict": true,
+     "chance": 0.389
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "treasury_volatility",
+     "result": "already_on",
+     "first": "2021-10-18",
+     "strict": false,
+     "chance": 0.255
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "credit_spreads_widening",
+     "result": "already_on",
+     "first": "2022-06-13",
+     "strict": false,
+     "chance": 0.299
+    },
+    {
+     "episode": "svb",
+     "node": "us_yields_falling",
+     "result": "late",
+     "first": "2023-03-14",
+     "lead": -1,
+     "strict": false,
+     "chance": 0.312
+    },
+    {
+     "episode": "svb",
+     "node": "fed_cuts_priced",
+     "result": "late",
+     "first": "2023-03-14",
+     "lead": -1,
+     "strict": false,
+     "chance": 0.075
+    },
+    {
+     "episode": "svb",
+     "node": "treasury_volatility",
+     "result": "already_on",
+     "first": "2021-10-18",
+     "strict": false,
+     "chance": 0.213
+    },
+    {
+     "episode": "svb",
+     "node": "equity_vol_shock",
+     "result": "late",
+     "first": "2023-03-13",
+     "lead": 0,
+     "strict": false,
+     "chance": 0.399
+    },
+    {
+     "episode": "svb",
+     "node": "credit_spreads_widening",
+     "result": "late",
+     "first": "2023-03-13",
+     "lead": 0,
+     "strict": false,
+     "chance": 0.244
+    },
+    {
+     "episode": "svb",
+     "node": "fed_liquidity_support",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.033
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "labor_weakening",
+     "result": "already_on",
+     "first": "2024-04-10",
+     "strict": false,
+     "chance": 0.034
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "fed_cuts_priced",
+     "result": "already_on",
+     "first": "2024-06-04",
+     "strict": false,
+     "chance": 0.109
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "us_yields_falling",
+     "result": "early",
+     "first": "2024-06-17",
+     "lead": 49,
+     "strict": true,
+     "chance": 0.456
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "yen_carry_unwind",
+     "result": "early",
+     "first": "2024-07-12",
+     "lead": 24,
+     "strict": true,
+     "chance": 0.732
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "equity_vol_shock",
+     "result": "early",
+     "first": "2024-08-02",
+     "lead": 3,
+     "strict": true,
+     "chance": 0.549
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "credit_spreads_widening",
+     "result": "early",
+     "first": "2024-06-17",
+     "lead": 49,
+     "strict": false,
+     "chance": 0.371
+    },
+    {
+     "episode": "liberation_day",
+     "node": "yen_carry_unwind",
+     "result": "early",
+     "first": "2025-04-03",
+     "lead": 5,
+     "strict": true,
+     "chance": 0.546
+    },
+    {
+     "episode": "liberation_day",
+     "node": "equity_vol_shock",
+     "result": "early",
+     "first": "2025-03-03",
+     "lead": 36,
+     "strict": true,
+     "chance": 0.41
+    },
+    {
+     "episode": "liberation_day",
+     "node": "long_end_selloff",
+     "result": "late",
+     "first": "2025-05-05",
+     "lead": -27,
+     "strict": false,
+     "chance": 0.382
+    },
+    {
+     "episode": "liberation_day",
+     "node": "treasury_volatility",
+     "result": "early",
+     "first": "2025-04-04",
+     "lead": 4,
+     "strict": true,
+     "chance": 0.221
+    },
+    {
+     "episode": "liberation_day",
+     "node": "basis_trade_stress",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.081
+    },
+    {
+     "episode": "liberation_day",
+     "node": "credit_spreads_widening",
+     "result": "early",
+     "first": "2025-03-14",
+     "lead": 25,
+     "strict": true,
+     "chance": 0.253
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "oil_supply_shock",
+     "result": "early",
+     "first": "2026-03-09",
+     "lead": 29,
+     "strict": true,
+     "chance": 0.409
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "refined_products_squeeze",
+     "result": "early",
+     "first": "2026-02-20",
+     "lead": 46,
+     "strict": true,
+     "chance": 0.324
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "inflation_expectations_rising",
+     "result": "early",
+     "first": "2026-01-29",
+     "lead": 68,
+     "strict": true,
+     "chance": 0.363
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "fed_hikes_priced",
+     "result": "late",
+     "first": "2026-05-20",
+     "lead": -43,
+     "strict": false,
+     "chance": 0.168
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "long_end_selloff",
+     "result": "early",
+     "first": "2026-03-16",
+     "lead": 22,
+     "strict": true,
+     "chance": 0.609
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "treasury_volatility",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.36
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "oil_supply_shock",
+     "result": "already_on",
+     "first": "2026-07-21",
+     "strict": false,
+     "chance": 0.294
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "refined_products_squeeze",
+     "result": "already_on",
+     "first": "2026-02-20",
+     "strict": false,
+     "chance": 0.248
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "inflation_expectations_rising",
+     "result": "early",
+     "first": "2026-09-09",
+     "lead": 23,
+     "strict": true,
+     "chance": 0.277
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "fed_hikes_priced",
+     "result": "already_on",
+     "first": "2026-06-08",
+     "strict": false,
+     "chance": 0.123
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "long_end_selloff",
+     "result": "early",
+     "first": "2026-09-24",
+     "lead": 8,
+     "strict": true,
+     "chance": 0.468
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "treasury_volatility",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.273
+    }
+   ],
+   "nodes": {
+    "oil_supply_shock": {
+     "usableDays": 3585,
+     "shareOn": 0.283,
+     "runs": 33,
+     "runsPerYear": 2.4,
+     "oneDay": 3
+    },
+    "refined_products_squeeze": {
+     "usableDays": 3585,
+     "shareOn": 0.378,
+     "runs": 33,
+     "runsPerYear": 2.4,
+     "oneDay": 8
+    },
+    "inflation_expectations_rising": {
+     "usableDays": 3585,
+     "shareOn": 0.355,
+     "runs": 38,
+     "runsPerYear": 2.8,
+     "oneDay": 5
+    },
+    "fed_hikes_priced": {
+     "usableDays": 3585,
+     "shareOn": 0.284,
+     "runs": 16,
+     "runsPerYear": 1.2,
+     "oneDay": 3
+    },
+    "fed_cuts_priced": {
+     "usableDays": 3585,
+     "shareOn": 0.125,
+     "runs": 13,
+     "runsPerYear": 0.9,
+     "oneDay": 2
+    },
+    "long_end_selloff": {
+     "usableDays": 3585,
+     "shareOn": 0.194,
+     "runs": 61,
+     "runsPerYear": 4.4,
+     "oneDay": 8
+    },
+    "us_yields_falling": {
+     "usableDays": 3585,
+     "shareOn": 0.138,
+     "runs": 51,
+     "runsPerYear": 3.7,
+     "oneDay": 9
+    },
+    "japan_pressure": {
+     "usableDays": 3585,
+     "shareOn": 0.435,
+     "runs": 51,
+     "runsPerYear": 3.7,
+     "oneDay": 6
+    },
+    "yen_carry_unwind": {
+     "usableDays": 3585,
+     "shareOn": 0.18,
+     "runs": 83,
+     "runsPerYear": 6,
+     "oneDay": 15
+    },
+    "treasury_volatility": {
+     "usableDays": 3585,
+     "shareOn": 0.221,
+     "runs": 35,
+     "runsPerYear": 2.5,
+     "oneDay": 9
+    },
+    "basis_trade_stress": {
+     "usableDays": 1923,
+     "shareOn": 0.025,
+     "runs": 8,
+     "runsPerYear": 1.1,
+     "oneDay": 1
+    },
+    "credit_spreads_widening": {
+     "usableDays": 3585,
+     "shareOn": 0.247,
+     "runs": 37,
+     "runsPerYear": 2.7,
+     "oneDay": 3
+    },
+    "ai_refinancing_stress": {
+     "usableDays": 393,
+     "shareOn": 0.17,
+     "runs": 3,
+     "runsPerYear": 2,
+     "oneDay": 0
+    },
+    "equity_vol_shock": {
+     "usableDays": 3585,
+     "shareOn": 0.109,
+     "runs": 63,
+     "runsPerYear": 4.6,
+     "oneDay": 11
+    },
+    "labor_weakening": {
+     "usableDays": 3528,
+     "shareOn": 0.173,
+     "runs": 3,
+     "runsPerYear": 0.2,
+     "oneDay": 0
+    },
+    "fed_liquidity_support": {
+     "usableDays": 3585,
+     "shareOn": 0.233,
+     "runs": 6,
+     "runsPerYear": 0.4,
+     "oneDay": 0
+    },
+    "fed_easing": {
+     "usableDays": 3585,
+     "shareOn": 0.129,
+     "runs": 4,
+     "runsPerYear": 0.3,
+     "oneDay": 0
+    },
+    "stagflation": {
+     "usableDays": 3528,
+     "shareOn": 0.023,
+     "runs": 2,
+     "runsPerYear": 0.1,
+     "oneDay": 0
+    }
+   },
+   "scenarios": {
+    "growth_scare_carry_unwind": [
+     {
+      "start": "2014-10-13",
+      "end": "2014-10-17",
+      "drop": -0.7,
+      "kind": "false",
+      "before": -4.1
+     },
+     {
+      "start": "2015-08-25",
+      "end": "2015-08-25",
+      "drop": 0,
+      "kind": "false",
+      "before": -11.1
+     },
+     {
+      "start": "2016-01-18",
+      "end": "2016-02-16",
+      "drop": -2.7,
+      "kind": "false",
+      "before": -9.7
+     },
+     {
+      "start": "2018-12-21",
+      "end": "2019-01-03",
+      "drop": -2.7,
+      "kind": "false",
+      "before": -12.3
+     },
+     {
+      "start": "2019-06-04",
+      "end": "2019-06-06",
+      "drop": 0,
+      "kind": "false",
+      "before": -3.1
+     },
+     {
+      "start": "2019-08-05",
+      "end": "2019-09-04",
+      "drop": -0.1,
+      "kind": "false",
+      "before": 0
+     },
+     {
+      "start": "2020-03-02",
+      "end": "2020-06-22",
+      "drop": -27.6,
+      "kind": "episode",
+      "episode": "dash_for_cash",
+      "before": -5.1
+     },
+     {
+      "start": "2023-03-14",
+      "end": "2023-03-28",
+      "drop": -0.7,
+      "kind": "episode",
+      "episode": "svb",
+      "before": -2
+     },
+     {
+      "start": "2024-06-17",
+      "end": "2024-09-18",
+      "drop": -5.2,
+      "kind": "episode",
+      "episode": "yen_carry_2024",
+      "before": 9.2
+     },
+     {
+      "start": "2024-10-31",
+      "end": "2024-11-04",
+      "drop": 0,
+      "kind": "false",
+      "before": 1
+     },
+     {
+      "start": "2024-12-09",
+      "end": "2024-12-09",
+      "drop": -3.7,
+      "kind": "false",
+      "before": 4.7
+     },
+     {
+      "start": "2025-02-06",
+      "end": "2025-04-28",
+      "drop": -16.8,
+      "kind": "episode",
+      "episode": "liberation_day",
+      "before": -0.1
+     },
+     {
+      "start": "2025-07-01",
+      "end": "2025-07-01",
+      "drop": 0,
+      "kind": "false",
+      "before": 9
+     },
+     {
+      "start": "2025-10-16",
+      "end": "2025-10-22",
+      "drop": -1.4,
+      "kind": "false",
+      "before": 2.8
+     }
+    ],
+    "oil_shock_inflation": [
+     {
+      "start": "2013-06-20",
+      "end": "2013-07-03",
+      "drop": -1,
+      "kind": "false",
+      "before": 2.1
+     },
+     {
+      "start": "2015-02-18",
+      "end": "2015-02-23",
+      "drop": -2.8,
+      "kind": "false",
+      "before": 1.4
+     },
+     {
+      "start": "2015-05-06",
+      "end": "2015-05-12",
+      "drop": -1.1,
+      "kind": "false",
+      "before": 0.4
+     },
+     {
+      "start": "2015-06-24",
+      "end": "2015-06-24",
+      "drop": -6.5,
+      "kind": "other_stress",
+      "before": -0.4
+     },
+     {
+      "start": "2016-11-01",
+      "end": "2016-12-28",
+      "drop": -1.3,
+      "kind": "false",
+      "before": -3.1
+     },
+     {
+      "start": "2018-01-29",
+      "end": "2018-02-02",
+      "drop": -9.6,
+      "kind": "other_stress",
+      "before": 7.8
+     },
+     {
+      "start": "2020-06-08",
+      "end": "2020-06-09",
+      "drop": -7.1,
+      "kind": "other_stress",
+      "before": 15.9
+     },
+     {
+      "start": "2021-10-18",
+      "end": "2021-10-22",
+      "drop": 0,
+      "kind": "false",
+      "before": 1.8
+     },
+     {
+      "start": "2021-11-23",
+      "end": "2023-01-03",
+      "drop": -6.2,
+      "kind": "episode",
+      "episode": "uk_gilt_crisis",
+      "before": 5.3
+     },
+     {
+      "start": "2023-08-11",
+      "end": "2023-08-18",
+      "drop": -5.3,
+      "kind": "other_stress",
+      "before": 2.9
+     },
+     {
+      "start": "2023-09-25",
+      "end": "2023-11-01",
+      "drop": -5.1,
+      "kind": "other_stress",
+      "before": -4.4
+     },
+     {
+      "start": "2026-03-16",
+      "end": "2026-03-23",
+      "drop": -5.3,
+      "kind": "episode",
+      "episode": "hormuz_closure",
+      "before": -3.5
+     },
+     {
+      "start": "2026-05-20",
+      "end": "2026-05-20",
+      "drop": -2.2,
+      "kind": "episode",
+      "episode": "hormuz_closure",
+      "before": 14.2
+     },
+     {
+      "start": "2026-07-27",
+      "end": "2026-08-03",
+      "drop": -1.3,
+      "kind": "false",
+      "before": -2
+     },
+     {
+      "start": "2026-09-30",
+      "end": "2026-12-17",
+      "drop": -9.7,
+      "kind": "episode",
+      "episode": "october_2026_oil_peak",
+      "before": 2.2
+     }
+    ]
+   },
+   "falls": [
+    {
+     "peak": "2015-05-21",
+     "low": "2016-02-11",
+     "drop": -14.2,
+     "alarms": [
+      {
+       "scenario": "growth_scare_carry_unwind",
+       "start": "2015-08-25",
+       "alreadyDown": -12.4
+      },
+      {
+       "scenario": "growth_scare_carry_unwind",
+       "start": "2016-01-18",
+       "alreadyDown": -11.8
+      },
+      {
+       "scenario": "oil_shock_inflation",
+       "start": "2015-06-24",
+       "alreadyDown": -1
+      }
+     ]
+    },
+    {
+     "peak": "2018-01-26",
+     "low": "2018-02-08",
+     "drop": -10.2,
+     "alarms": [
+      {
+       "scenario": "oil_shock_inflation",
+       "start": "2018-01-29",
+       "alreadyDown": -0.7
+      }
+     ]
+    },
+    {
+     "peak": "2018-09-20",
+     "low": "2018-12-24",
+     "drop": -19.8,
+     "alarms": [
+      {
+       "scenario": "growth_scare_carry_unwind",
+       "start": "2018-12-21",
+       "alreadyDown": -17.5
+      }
+     ]
+    },
+    {
+     "peak": "2020-02-19",
+     "low": "2020-03-23",
+     "drop": -33.9,
+     "alarms": [
+      {
+       "scenario": "growth_scare_carry_unwind",
+       "start": "2020-03-02",
+       "alreadyDown": -8.7
+      }
+     ]
+    },
+    {
+     "peak": "2022-01-03",
+     "low": "2022-10-12",
+     "drop": -25.4,
+     "alarms": [
+      {
+       "scenario": "oil_shock_inflation",
+       "start": "2021-11-23",
+       "alreadyDown": 0
+      }
+     ]
+    },
+    {
+     "peak": "2025-02-19",
+     "low": "2025-04-08",
+     "drop": -18.9,
+     "alarms": [
+      {
+       "scenario": "growth_scare_carry_unwind",
+       "start": "2025-02-06",
+       "alreadyDown": 0
+      }
+     ]
+    },
+    {
+     "peak": "2026-10-06",
+     "low": "2026-12-15",
+     "drop": -11.8,
+     "alarms": [
+      {
+       "scenario": "oil_shock_inflation",
+       "start": "2026-09-30",
+       "alreadyDown": 0
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "early": 25,
+    "strict": 24,
+    "medianLead": 25,
+    "shareOn": 0.206,
+    "oneDay": 83,
+    "today": [
+     "oil_supply_shock",
+     "refined_products_squeeze",
+     "fed_hikes_priced",
+     "long_end_selloff",
+     "japan_pressure"
+    ],
+    "late": 6,
+    "missed": 4,
+    "already_on": 9,
+    "no_data": 0,
+    "scored": 35,
+    "earlyByChance": 11.8
+   }
+  },
+  "p80_hold3": {
+   "id": "p80_hold3",
+   "track": "80",
+   "hold": 3,
+   "level": "watch",
+   "conditions": [
+    {
+     "episode": "dash_for_cash",
+     "node": "us_yields_falling",
+     "result": "early",
+     "first": "2020-01-28",
+     "lead": 48,
+     "strict": true,
+     "chance": 0.34
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "fed_cuts_priced",
+     "result": "early",
+     "first": "2020-03-04",
+     "lead": 12,
+     "strict": true,
+     "chance": 0.131
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "yen_carry_unwind",
+     "result": "early",
+     "first": "2020-03-04",
+     "lead": 12,
+     "strict": true,
+     "chance": 0.588
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "equity_vol_shock",
+     "result": "early",
+     "first": "2020-02-26",
+     "lead": 19,
+     "strict": true,
+     "chance": 0.317
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "treasury_volatility",
+     "result": "early",
+     "first": "2020-02-26",
+     "lead": 19,
+     "strict": true,
+     "chance": 0.243
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "basis_trade_stress",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.045
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "credit_spreads_widening",
+     "result": "early",
+     "first": "2020-03-03",
+     "lead": 13,
+     "strict": true,
+     "chance": 0.324
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "fed_easing",
+     "result": "early",
+     "first": "2020-03-09",
+     "lead": 7,
+     "strict": true,
+     "chance": 0.044
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "fed_liquidity_support",
+     "result": "early",
+     "first": "2020-02-03",
+     "lead": 42,
+     "strict": true,
+     "chance": 0.127
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "fed_hikes_priced",
+     "result": "already_on",
+     "first": "2021-12-07",
+     "strict": false,
+     "chance": 0.126
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "long_end_selloff",
+     "result": "early",
+     "first": "2022-08-24",
+     "lead": 35,
+     "strict": true,
+     "chance": 0.366
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "japan_pressure",
+     "result": "early",
+     "first": "2022-09-01",
+     "lead": 27,
+     "strict": true,
+     "chance": 0.397
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "treasury_volatility",
+     "result": "already_on",
+     "first": "2021-11-09",
+     "strict": false,
+     "chance": 0.203
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "credit_spreads_widening",
+     "result": "already_on",
+     "first": "2022-06-15",
+     "strict": false,
+     "chance": 0.266
+    },
+    {
+     "episode": "svb",
+     "node": "us_yields_falling",
+     "result": "late",
+     "first": "2023-03-20",
+     "lead": -7,
+     "strict": false,
+     "chance": 0.231
+    },
+    {
+     "episode": "svb",
+     "node": "fed_cuts_priced",
+     "result": "late",
+     "first": "2023-03-27",
+     "lead": -14,
+     "strict": false,
+     "chance": 0.09
+    },
+    {
+     "episode": "svb",
+     "node": "treasury_volatility",
+     "result": "already_on",
+     "first": "2021-11-09",
+     "strict": false,
+     "chance": 0.169
+    },
+    {
+     "episode": "svb",
+     "node": "equity_vol_shock",
+     "result": "late",
+     "first": "2023-03-15",
+     "lead": -2,
+     "strict": false,
+     "chance": 0.217
+    },
+    {
+     "episode": "svb",
+     "node": "credit_spreads_widening",
+     "result": "late",
+     "first": "2023-03-15",
+     "lead": -2,
+     "strict": false,
+     "chance": 0.22
+    },
+    {
+     "episode": "svb",
+     "node": "fed_liquidity_support",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.092
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "labor_weakening",
+     "result": "already_on",
+     "first": "2024-04-12",
+     "strict": false,
+     "chance": 0.034
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "fed_cuts_priced",
+     "result": "already_on",
+     "first": "2024-06-06",
+     "strict": false,
+     "chance": 0.133
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "us_yields_falling",
+     "result": "early",
+     "first": "2024-06-21",
+     "lead": 45,
+     "strict": true,
+     "chance": 0.345
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "yen_carry_unwind",
+     "result": "early",
+     "first": "2024-07-16",
+     "lead": 20,
+     "strict": true,
+     "chance": 0.597
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "equity_vol_shock",
+     "result": "late",
+     "first": "2024-08-06",
+     "lead": -1,
+     "strict": false,
+     "chance": 0.323
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "credit_spreads_widening",
+     "result": "early",
+     "first": "2024-06-19",
+     "lead": 47,
+     "strict": false,
+     "chance": 0.33
+    },
+    {
+     "episode": "liberation_day",
+     "node": "yen_carry_unwind",
+     "result": "early",
+     "first": "2025-04-07",
+     "lead": 1,
+     "strict": true,
+     "chance": 0.429
+    },
+    {
+     "episode": "liberation_day",
+     "node": "equity_vol_shock",
+     "result": "early",
+     "first": "2025-03-05",
+     "lead": 34,
+     "strict": true,
+     "chance": 0.225
+    },
+    {
+     "episode": "liberation_day",
+     "node": "long_end_selloff",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.315
+    },
+    {
+     "episode": "liberation_day",
+     "node": "treasury_volatility",
+     "result": "late",
+     "first": "2025-04-08",
+     "lead": 0,
+     "strict": false,
+     "chance": 0.174
+    },
+    {
+     "episode": "liberation_day",
+     "node": "basis_trade_stress",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.038
+    },
+    {
+     "episode": "liberation_day",
+     "node": "credit_spreads_widening",
+     "result": "early",
+     "first": "2025-03-18",
+     "lead": 21,
+     "strict": true,
+     "chance": 0.228
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "oil_supply_shock",
+     "result": "early",
+     "first": "2026-03-11",
+     "lead": 27,
+     "strict": true,
+     "chance": 0.41
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "refined_products_squeeze",
+     "result": "early",
+     "first": "2026-02-24",
+     "lead": 42,
+     "strict": true,
+     "chance": 0.241
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "inflation_expectations_rising",
+     "result": "early",
+     "first": "2026-02-02",
+     "lead": 64,
+     "strict": true,
+     "chance": 0.336
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "fed_hikes_priced",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.179
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "long_end_selloff",
+     "result": "early",
+     "first": "2026-03-25",
+     "lead": 13,
+     "strict": true,
+     "chance": 0.507
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "treasury_volatility",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.283
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "oil_supply_shock",
+     "result": "already_on",
+     "first": "2026-07-28",
+     "strict": false,
+     "chance": 0.297
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "refined_products_squeeze",
+     "result": "already_on",
+     "first": "2026-02-24",
+     "strict": false,
+     "chance": 0.182
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "inflation_expectations_rising",
+     "result": "early",
+     "first": "2026-09-11",
+     "lead": 21,
+     "strict": false,
+     "chance": 0.259
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "fed_hikes_priced",
+     "result": "already_on",
+     "first": "2026-07-03",
+     "strict": false,
+     "chance": 0.134
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "long_end_selloff",
+     "result": "early",
+     "first": "2026-09-28",
+     "lead": 4,
+     "strict": true,
+     "chance": 0.388
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "treasury_volatility",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.216
+    }
+   ],
+   "nodes": {
+    "oil_supply_shock": {
+     "usableDays": 3585,
+     "shareOn": 0.251,
+     "runs": 34,
+     "runsPerYear": 2.5,
+     "oneDay": 3
+    },
+    "refined_products_squeeze": {
+     "usableDays": 3585,
+     "shareOn": 0.346,
+     "runs": 23,
+     "runsPerYear": 1.7,
+     "oneDay": 2
+    },
+    "inflation_expectations_rising": {
+     "usableDays": 3585,
+     "shareOn": 0.313,
+     "runs": 34,
+     "runsPerYear": 2.5,
+     "oneDay": 4
+    },
+    "fed_hikes_priced": {
+     "usableDays": 3585,
+     "shareOn": 0.263,
+     "runs": 18,
+     "runsPerYear": 1.3,
+     "oneDay": 2
+    },
+    "fed_cuts_priced": {
+     "usableDays": 3585,
+     "shareOn": 0.109,
+     "runs": 16,
+     "runsPerYear": 1.2,
+     "oneDay": 3
+    },
+    "long_end_selloff": {
+     "usableDays": 3585,
+     "shareOn": 0.144,
+     "runs": 47,
+     "runsPerYear": 3.4,
+     "oneDay": 4
+    },
+    "us_yields_falling": {
+     "usableDays": 3585,
+     "shareOn": 0.099,
+     "runs": 35,
+     "runsPerYear": 2.5,
+     "oneDay": 7
+    },
+    "japan_pressure": {
+     "usableDays": 3585,
+     "shareOn": 0.382,
+     "runs": 56,
+     "runsPerYear": 4.1,
+     "oneDay": 8
+    },
+    "yen_carry_unwind": {
+     "usableDays": 3585,
+     "shareOn": 0.11,
+     "runs": 65,
+     "runsPerYear": 4.7,
+     "oneDay": 6
+    },
+    "treasury_volatility": {
+     "usableDays": 3585,
+     "shareOn": 0.189,
+     "runs": 26,
+     "runsPerYear": 1.9,
+     "oneDay": 3
+    },
+    "basis_trade_stress": {
+     "usableDays": 1923,
+     "shareOn": 0.013,
+     "runs": 4,
+     "runsPerYear": 0.5,
+     "oneDay": 2
+    },
+    "credit_spreads_widening": {
+     "usableDays": 3585,
+     "shareOn": 0.216,
+     "runs": 34,
+     "runsPerYear": 2.5,
+     "oneDay": 4
+    },
+    "ai_refinancing_stress": {
+     "usableDays": 393,
+     "shareOn": 0.14,
+     "runs": 4,
+     "runsPerYear": 2.7,
+     "oneDay": 1
+    },
+    "equity_vol_shock": {
+     "usableDays": 3585,
+     "shareOn": 0.06,
+     "runs": 33,
+     "runsPerYear": 2.4,
+     "oneDay": 6
+    },
+    "labor_weakening": {
+     "usableDays": 3528,
+     "shareOn": 0.171,
+     "runs": 3,
+     "runsPerYear": 0.2,
+     "oneDay": 0
+    },
+    "fed_liquidity_support": {
+     "usableDays": 3585,
+     "shareOn": 0.225,
+     "runs": 15,
+     "runsPerYear": 1.1,
+     "oneDay": 0
+    },
+    "fed_easing": {
+     "usableDays": 3585,
+     "shareOn": 0.127,
+     "runs": 4,
+     "runsPerYear": 0.3,
+     "oneDay": 0
+    },
+    "stagflation": {
+     "usableDays": 3528,
+     "shareOn": 0.022,
+     "runs": 2,
+     "runsPerYear": 0.1,
+     "oneDay": 0
+    }
+   },
+   "scenarios": {
+    "growth_scare_carry_unwind": [
+     {
+      "start": "2014-10-15",
+      "end": "2014-10-17",
+      "drop": 0,
+      "kind": "false",
+      "before": -4.7
+     },
+     {
+      "start": "2018-12-25",
+      "end": "2019-01-03",
+      "drop": 0,
+      "kind": "false",
+      "before": -11.6
+     },
+     {
+      "start": "2019-06-06",
+      "end": "2019-06-06",
+      "drop": 0,
+      "kind": "false",
+      "before": -1.7
+     },
+     {
+      "start": "2019-08-08",
+      "end": "2019-09-04",
+      "drop": -3.3,
+      "kind": "false",
+      "before": 2.3
+     },
+     {
+      "start": "2020-03-04",
+      "end": "2020-04-21",
+      "drop": -28.5,
+      "kind": "episode",
+      "episode": "dash_for_cash",
+      "before": -3.2
+     },
+     {
+      "start": "2020-06-22",
+      "end": "2020-06-22",
+      "drop": -3.5,
+      "kind": "false",
+      "before": 11.4
+     },
+     {
+      "start": "2024-06-21",
+      "end": "2024-07-01",
+      "drop": -5.1,
+      "kind": "episode",
+      "episode": "yen_carry_2024",
+      "before": 9.1
+     },
+     {
+      "start": "2024-08-01",
+      "end": "2024-09-18",
+      "drop": -4.8,
+      "kind": "episode",
+      "episode": "yen_carry_2024",
+      "before": 3.2
+     },
+     {
+      "start": "2025-02-26",
+      "end": "2025-04-24",
+      "drop": -16.3,
+      "kind": "episode",
+      "episode": "liberation_day",
+      "before": -0.2
+     }
+    ],
+    "oil_shock_inflation": [
+     {
+      "start": "2015-02-20",
+      "end": "2015-02-23",
+      "drop": -3.3,
+      "kind": "false",
+      "before": 1.5
+     },
+     {
+      "start": "2016-12-16",
+      "end": "2016-12-19",
+      "drop": -0.9,
+      "kind": "false",
+      "before": 6.2
+     },
+     {
+      "start": "2018-01-31",
+      "end": "2018-01-31",
+      "drop": -8.6,
+      "kind": "other_stress",
+      "before": 6.9
+     },
+     {
+      "start": "2021-10-21",
+      "end": "2021-10-22",
+      "drop": -0.8,
+      "kind": "false",
+      "before": 2.4
+     },
+     {
+      "start": "2021-12-27",
+      "end": "2022-11-28",
+      "drop": -11.8,
+      "kind": "episode",
+      "episode": "uk_gilt_crisis",
+      "before": 4.2
+     },
+     {
+      "start": "2023-09-27",
+      "end": "2023-11-01",
+      "drop": -3.7,
+      "kind": "false",
+      "before": -6.7
+     },
+     {
+      "start": "2026-07-29",
+      "end": "2026-08-03",
+      "drop": 0,
+      "kind": "false",
+      "before": -3.5
+     },
+     {
+      "start": "2026-10-02",
+      "end": "2026-12-17",
+      "drop": -10.5,
+      "kind": "episode",
+      "episode": "october_2026_oil_peak",
+      "before": 1.6
+     }
+    ]
+   },
+   "falls": [
+    {
+     "peak": "2015-05-21",
+     "low": "2016-02-11",
+     "drop": -14.2,
+     "alarms": []
+    },
+    {
+     "peak": "2018-01-26",
+     "low": "2018-02-08",
+     "drop": -10.2,
+     "alarms": [
+      {
+       "scenario": "oil_shock_inflation",
+       "start": "2018-01-31",
+       "alreadyDown": -1.7
+      }
+     ]
+    },
+    {
+     "peak": "2018-09-20",
+     "low": "2018-12-24",
+     "drop": -19.8,
+     "alarms": []
+    },
+    {
+     "peak": "2020-02-19",
+     "low": "2020-03-23",
+     "drop": -33.9,
+     "alarms": [
+      {
+       "scenario": "growth_scare_carry_unwind",
+       "start": "2020-03-04",
+       "alreadyDown": -7.6
+      }
+     ]
+    },
+    {
+     "peak": "2022-01-03",
+     "low": "2022-10-12",
+     "drop": -25.4,
+     "alarms": [
+      {
+       "scenario": "oil_shock_inflation",
+       "start": "2021-12-27",
+       "alreadyDown": 0
+      }
+     ]
+    },
+    {
+     "peak": "2025-02-19",
+     "low": "2025-04-08",
+     "drop": -18.9,
+     "alarms": [
+      {
+       "scenario": "growth_scare_carry_unwind",
+       "start": "2025-02-26",
+       "alreadyDown": -3.1
+      }
+     ]
+    },
+    {
+     "peak": "2026-10-06",
+     "low": "2026-12-15",
+     "drop": -11.8,
+     "alarms": [
+      {
+       "scenario": "oil_shock_inflation",
+       "start": "2026-10-02",
+       "alreadyDown": 0
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "early": 22,
+    "strict": 20,
+    "medianLead": 21,
+    "shareOn": 0.177,
+    "oneDay": 55,
+    "today": [
+     "refined_products_squeeze",
+     "fed_hikes_priced",
+     "japan_pressure"
+    ],
+    "late": 6,
+    "missed": 7,
+    "already_on": 9,
+    "no_data": 0,
+    "scored": 35,
+    "earlyByChance": 9.6
+   }
+  },
+  "p85_hold1": {
+   "id": "p85_hold1",
+   "track": "85",
+   "hold": 1,
+   "level": "watch",
+   "conditions": [
+    {
+     "episode": "dash_for_cash",
+     "node": "us_yields_falling",
+     "result": "early",
+     "first": "2020-01-28",
+     "lead": 48,
+     "strict": true,
+     "chance": 0.353
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "fed_cuts_priced",
+     "result": "early",
+     "first": "2020-03-02",
+     "lead": 14,
+     "strict": true,
+     "chance": 0.107
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "yen_carry_unwind",
+     "result": "early",
+     "first": "2020-03-02",
+     "lead": 14,
+     "strict": true,
+     "chance": 0.628
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "equity_vol_shock",
+     "result": "early",
+     "first": "2020-01-27",
+     "lead": 49,
+     "strict": true,
+     "chance": 0.488
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "treasury_volatility",
+     "result": "early",
+     "first": "2020-02-27",
+     "lead": 18,
+     "strict": true,
+     "chance": 0.259
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "basis_trade_stress",
+     "result": "early",
+     "first": "2020-03-05",
+     "lead": 11,
+     "strict": true,
+     "chance": 0.102
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "credit_spreads_widening",
+     "result": "early",
+     "first": "2020-03-02",
+     "lead": 14,
+     "strict": true,
+     "chance": 0.294
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "fed_easing",
+     "result": "early",
+     "first": "2020-03-05",
+     "lead": 11,
+     "strict": true,
+     "chance": 0.045
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "fed_liquidity_support",
+     "result": "early",
+     "first": "2020-01-30",
+     "lead": 46,
+     "strict": true,
+     "chance": 0.049
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "fed_hikes_priced",
+     "result": "already_on",
+     "first": "2021-11-23",
+     "strict": false,
+     "chance": 0.115
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "long_end_selloff",
+     "result": "early",
+     "first": "2022-08-22",
+     "lead": 37,
+     "strict": true,
+     "chance": 0.403
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "japan_pressure",
+     "result": "early",
+     "first": "2022-08-30",
+     "lead": 29,
+     "strict": true,
+     "chance": 0.363
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "treasury_volatility",
+     "result": "already_on",
+     "first": "2021-11-01",
+     "strict": false,
+     "chance": 0.217
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "credit_spreads_widening",
+     "result": "already_on",
+     "first": "2022-06-15",
+     "strict": false,
+     "chance": 0.244
+    },
+    {
+     "episode": "svb",
+     "node": "us_yields_falling",
+     "result": "late",
+     "first": "2023-03-14",
+     "lead": -1,
+     "strict": false,
+     "chance": 0.24
+    },
+    {
+     "episode": "svb",
+     "node": "fed_cuts_priced",
+     "result": "late",
+     "first": "2023-03-14",
+     "lead": -1,
+     "strict": false,
+     "chance": 0.075
+    },
+    {
+     "episode": "svb",
+     "node": "treasury_volatility",
+     "result": "already_on",
+     "first": "2021-11-01",
+     "strict": false,
+     "chance": 0.183
+    },
+    {
+     "episode": "svb",
+     "node": "equity_vol_shock",
+     "result": "late",
+     "first": "2023-03-13",
+     "lead": 0,
+     "strict": false,
+     "chance": 0.351
+    },
+    {
+     "episode": "svb",
+     "node": "credit_spreads_widening",
+     "result": "late",
+     "first": "2023-03-13",
+     "lead": 0,
+     "strict": false,
+     "chance": 0.205
+    },
+    {
+     "episode": "svb",
+     "node": "fed_liquidity_support",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.033
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "labor_weakening",
+     "result": "already_on",
+     "first": "2024-04-10",
+     "strict": false,
+     "chance": 0.034
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "fed_cuts_priced",
+     "result": "already_on",
+     "first": "2024-06-04",
+     "strict": false,
+     "chance": 0.109
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "us_yields_falling",
+     "result": "early",
+     "first": "2024-06-19",
+     "lead": 47,
+     "strict": true,
+     "chance": 0.36
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "yen_carry_unwind",
+     "result": "early",
+     "first": "2024-07-15",
+     "lead": 21,
+     "strict": true,
+     "chance": 0.636
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "equity_vol_shock",
+     "result": "early",
+     "first": "2024-08-02",
+     "lead": 3,
+     "strict": true,
+     "chance": 0.494
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "credit_spreads_widening",
+     "result": "early",
+     "first": "2024-06-19",
+     "lead": 47,
+     "strict": false,
+     "chance": 0.299
+    },
+    {
+     "episode": "liberation_day",
+     "node": "yen_carry_unwind",
+     "result": "early",
+     "first": "2025-04-04",
+     "lead": 4,
+     "strict": true,
+     "chance": 0.461
+    },
+    {
+     "episode": "liberation_day",
+     "node": "equity_vol_shock",
+     "result": "early",
+     "first": "2025-03-03",
+     "lead": 36,
+     "strict": true,
+     "chance": 0.362
+    },
+    {
+     "episode": "liberation_day",
+     "node": "long_end_selloff",
+     "result": "late",
+     "first": "2025-05-05",
+     "lead": -27,
+     "strict": false,
+     "chance": 0.35
+    },
+    {
+     "episode": "liberation_day",
+     "node": "treasury_volatility",
+     "result": "early",
+     "first": "2025-04-04",
+     "lead": 4,
+     "strict": true,
+     "chance": 0.189
+    },
+    {
+     "episode": "liberation_day",
+     "node": "basis_trade_stress",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.081
+    },
+    {
+     "episode": "liberation_day",
+     "node": "credit_spreads_widening",
+     "result": "early",
+     "first": "2025-03-17",
+     "lead": 22,
+     "strict": true,
+     "chance": 0.212
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "oil_supply_shock",
+     "result": "early",
+     "first": "2026-03-09",
+     "lead": 29,
+     "strict": true,
+     "chance": 0.354
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "refined_products_squeeze",
+     "result": "early",
+     "first": "2026-02-25",
+     "lead": 41,
+     "strict": true,
+     "chance": 0.28
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "inflation_expectations_rising",
+     "result": "early",
+     "first": "2026-03-19",
+     "lead": 19,
+     "strict": true,
+     "chance": 0.373
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "fed_hikes_priced",
+     "result": "late",
+     "first": "2026-05-20",
+     "lead": -43,
+     "strict": false,
+     "chance": 0.168
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "long_end_selloff",
+     "result": "early",
+     "first": "2026-03-23",
+     "lead": 15,
+     "strict": true,
+     "chance": 0.563
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "treasury_volatility",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.306
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "oil_supply_shock",
+     "result": "already_on",
+     "first": "2026-07-27",
+     "strict": false,
+     "chance": 0.255
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "refined_products_squeeze",
+     "result": "already_on",
+     "first": "2026-02-25",
+     "strict": false,
+     "chance": 0.212
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "inflation_expectations_rising",
+     "result": "early",
+     "first": "2026-09-11",
+     "lead": 21,
+     "strict": false,
+     "chance": 0.283
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "fed_hikes_priced",
+     "result": "already_on",
+     "first": "2026-06-08",
+     "strict": false,
+     "chance": 0.123
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "long_end_selloff",
+     "result": "early",
+     "first": "2026-09-24",
+     "lead": 8,
+     "strict": true,
+     "chance": 0.428
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "treasury_volatility",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.231
+    }
+   ],
+   "nodes": {
+    "oil_supply_shock": {
+     "usableDays": 3585,
+     "shareOn": 0.218,
+     "runs": 28,
+     "runsPerYear": 2,
+     "oneDay": 1
+    },
+    "refined_products_squeeze": {
+     "usableDays": 3585,
+     "shareOn": 0.298,
+     "runs": 28,
+     "runsPerYear": 2,
+     "oneDay": 7
+    },
+    "inflation_expectations_rising": {
+     "usableDays": 3585,
+     "shareOn": 0.256,
+     "runs": 34,
+     "runsPerYear": 2.5,
+     "oneDay": 8
+    },
+    "fed_hikes_priced": {
+     "usableDays": 3585,
+     "shareOn": 0.284,
+     "runs": 16,
+     "runsPerYear": 1.2,
+     "oneDay": 3
+    },
+    "fed_cuts_priced": {
+     "usableDays": 3585,
+     "shareOn": 0.125,
+     "runs": 13,
+     "runsPerYear": 0.9,
+     "oneDay": 2
+    },
+    "long_end_selloff": {
+     "usableDays": 3585,
+     "shareOn": 0.15,
+     "runs": 54,
+     "runsPerYear": 3.9,
+     "oneDay": 11
+    },
+    "us_yields_falling": {
+     "usableDays": 3585,
+     "shareOn": 0.104,
+     "runs": 38,
+     "runsPerYear": 2.8,
+     "oneDay": 6
+    },
+    "japan_pressure": {
+     "usableDays": 3585,
+     "shareOn": 0.335,
+     "runs": 49,
+     "runsPerYear": 3.6,
+     "oneDay": 4
+    },
+    "yen_carry_unwind": {
+     "usableDays": 3585,
+     "shareOn": 0.139,
+     "runs": 69,
+     "runsPerYear": 5,
+     "oneDay": 7
+    },
+    "treasury_volatility": {
+     "usableDays": 3585,
+     "shareOn": 0.171,
+     "runs": 30,
+     "runsPerYear": 2.2,
+     "oneDay": 10
+    },
+    "basis_trade_stress": {
+     "usableDays": 1923,
+     "shareOn": 0.025,
+     "runs": 8,
+     "runsPerYear": 1.1,
+     "oneDay": 1
+    },
+    "credit_spreads_widening": {
+     "usableDays": 3585,
+     "shareOn": 0.179,
+     "runs": 34,
+     "runsPerYear": 2.5,
+     "oneDay": 5
+    },
+    "ai_refinancing_stress": {
+     "usableDays": 393,
+     "shareOn": 0.17,
+     "runs": 3,
+     "runsPerYear": 2,
+     "oneDay": 0
+    },
+    "equity_vol_shock": {
+     "usableDays": 3585,
+     "shareOn": 0.09,
+     "runs": 55,
+     "runsPerYear": 4,
+     "oneDay": 13
+    },
+    "labor_weakening": {
+     "usableDays": 3528,
+     "shareOn": 0.173,
+     "runs": 3,
+     "runsPerYear": 0.2,
+     "oneDay": 0
+    },
+    "fed_liquidity_support": {
+     "usableDays": 3585,
+     "shareOn": 0.233,
+     "runs": 6,
+     "runsPerYear": 0.4,
+     "oneDay": 0
+    },
+    "fed_easing": {
+     "usableDays": 3585,
+     "shareOn": 0.129,
+     "runs": 4,
+     "runsPerYear": 0.3,
+     "oneDay": 0
+    },
+    "stagflation": {
+     "usableDays": 3528,
+     "shareOn": 0.023,
+     "runs": 2,
+     "runsPerYear": 0.1,
+     "oneDay": 0
+    }
+   },
+   "scenarios": {
+    "growth_scare_carry_unwind": [
+     {
+      "start": "2014-10-16",
+      "end": "2014-10-17",
+      "drop": 0,
+      "kind": "false",
+      "before": -4.7
+     },
+     {
+      "start": "2016-02-08",
+      "end": "2016-02-11",
+      "drop": -1.3,
+      "kind": "false",
+      "before": -9.7
+     },
+     {
+      "start": "2018-12-24",
+      "end": "2019-01-03",
+      "drop": 0,
+      "kind": "false",
+      "before": -13.1
+     },
+     {
+      "start": "2019-06-04",
+      "end": "2019-06-06",
+      "drop": 0,
+      "kind": "false",
+      "before": -3.1
+     },
+     {
+      "start": "2019-08-06",
+      "end": "2019-08-30",
+      "drop": -1.4,
+      "kind": "false",
+      "before": 0.3
+     },
+     {
+      "start": "2020-03-02",
+      "end": "2020-05-13",
+      "drop": -27.6,
+      "kind": "episode",
+      "episode": "dash_for_cash",
+      "before": -5.1
+     },
+     {
+      "start": "2023-03-14",
+      "end": "2023-03-28",
+      "drop": -0.7,
+      "kind": "episode",
+      "episode": "svb",
+      "before": -2
+     },
+     {
+      "start": "2024-06-19",
+      "end": "2024-06-28",
+      "drop": -5.5,
+      "kind": "episode",
+      "episode": "yen_carry_2024",
+      "before": 10.5
+     },
+     {
+      "start": "2024-07-31",
+      "end": "2024-09-18",
+      "drop": -6.1,
+      "kind": "episode",
+      "episode": "yen_carry_2024",
+      "before": 4.6
+     },
+     {
+      "start": "2024-11-04",
+      "end": "2024-11-04",
+      "drop": 0,
+      "kind": "false",
+      "before": 3.8
+     },
+     {
+      "start": "2024-12-09",
+      "end": "2024-12-09",
+      "drop": -3.7,
+      "kind": "false",
+      "before": 4.7
+     },
+     {
+      "start": "2025-02-27",
+      "end": "2025-04-24",
+      "drop": -15,
+      "kind": "episode",
+      "episode": "liberation_day",
+      "before": -1.8
+     }
+    ],
+    "oil_shock_inflation": [
+     {
+      "start": "2016-11-18",
+      "end": "2016-11-18",
+      "drop": 0,
+      "kind": "false",
+      "before": 2
+     },
+     {
+      "start": "2021-10-21",
+      "end": "2021-10-21",
+      "drop": -0.8,
+      "kind": "false",
+      "before": 2.4
+     },
+     {
+      "start": "2021-12-23",
+      "end": "2022-12-06",
+      "drop": -8.4,
+      "kind": "episode",
+      "episode": "uk_gilt_crisis",
+      "before": 4
+     },
+     {
+      "start": "2023-09-26",
+      "end": "2023-10-31",
+      "drop": -3.7,
+      "kind": "false",
+      "before": -6.7
+     },
+     {
+      "start": "2026-05-20",
+      "end": "2026-05-20",
+      "drop": -2.2,
+      "kind": "episode",
+      "episode": "hormuz_closure",
+      "before": 14.2
+     },
+     {
+      "start": "2026-07-27",
+      "end": "2026-08-03",
+      "drop": -1.3,
+      "kind": "false",
+      "before": -2
+     },
+     {
+      "start": "2026-10-02",
+      "end": "2026-12-17",
+      "drop": -10.5,
+      "kind": "episode",
+      "episode": "october_2026_oil_peak",
+      "before": 1.6
+     }
+    ]
+   },
+   "falls": [
+    {
+     "peak": "2015-05-21",
+     "low": "2016-02-11",
+     "drop": -14.2,
+     "alarms": [
+      {
+       "scenario": "growth_scare_carry_unwind",
+       "start": "2016-02-08",
+       "alreadyDown": -13
+      }
+     ]
+    },
+    {
+     "peak": "2018-01-26",
+     "low": "2018-02-08",
+     "drop": -10.2,
+     "alarms": []
+    },
+    {
+     "peak": "2018-09-20",
+     "low": "2018-12-24",
+     "drop": -19.8,
+     "alarms": [
+      {
+       "scenario": "growth_scare_carry_unwind",
+       "start": "2018-12-24",
+       "alreadyDown": -19.8
+      }
+     ]
+    },
+    {
+     "peak": "2020-02-19",
+     "low": "2020-03-23",
+     "drop": -33.9,
+     "alarms": [
+      {
+       "scenario": "growth_scare_carry_unwind",
+       "start": "2020-03-02",
+       "alreadyDown": -8.7
+      }
+     ]
+    },
+    {
+     "peak": "2022-01-03",
+     "low": "2022-10-12",
+     "drop": -25.4,
+     "alarms": [
+      {
+       "scenario": "oil_shock_inflation",
+       "start": "2021-12-23",
+       "alreadyDown": 0
+      }
+     ]
+    },
+    {
+     "peak": "2025-02-19",
+     "low": "2025-04-08",
+     "drop": -18.9,
+     "alarms": [
+      {
+       "scenario": "growth_scare_carry_unwind",
+       "start": "2025-02-27",
+       "alreadyDown": -4.6
+      }
+     ]
+    },
+    {
+     "peak": "2026-10-06",
+     "low": "2026-12-15",
+     "drop": -11.8,
+     "alarms": [
+      {
+       "scenario": "oil_shock_inflation",
+       "start": "2026-10-02",
+       "alreadyDown": 0
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "early": 25,
+    "strict": 23,
+    "medianLead": 21,
+    "shareOn": 0.172,
+    "oneDay": 78,
+    "today": [
+     "refined_products_squeeze",
+     "fed_hikes_priced",
+     "japan_pressure"
+    ],
+    "late": 6,
+    "missed": 4,
+    "already_on": 9,
+    "no_data": 0,
+    "scored": 35,
+    "earlyByChance": 10.4
+   }
+  },
+  "p85_hold3": {
+   "id": "p85_hold3",
+   "track": "85",
+   "hold": 3,
+   "level": "watch",
+   "conditions": [
+    {
+     "episode": "dash_for_cash",
+     "node": "us_yields_falling",
+     "result": "early",
+     "first": "2020-01-30",
+     "lead": 46,
+     "strict": true,
+     "chance": 0.258
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "fed_cuts_priced",
+     "result": "early",
+     "first": "2020-03-04",
+     "lead": 12,
+     "strict": true,
+     "chance": 0.131
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "yen_carry_unwind",
+     "result": "early",
+     "first": "2020-03-04",
+     "lead": 12,
+     "strict": true,
+     "chance": 0.493
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "equity_vol_shock",
+     "result": "early",
+     "first": "2020-02-26",
+     "lead": 19,
+     "strict": true,
+     "chance": 0.297
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "treasury_volatility",
+     "result": "early",
+     "first": "2020-03-02",
+     "lead": 14,
+     "strict": true,
+     "chance": 0.169
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "basis_trade_stress",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.045
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "credit_spreads_widening",
+     "result": "early",
+     "first": "2020-03-04",
+     "lead": 12,
+     "strict": true,
+     "chance": 0.267
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "fed_easing",
+     "result": "early",
+     "first": "2020-03-09",
+     "lead": 7,
+     "strict": true,
+     "chance": 0.044
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "fed_liquidity_support",
+     "result": "early",
+     "first": "2020-02-03",
+     "lead": 42,
+     "strict": true,
+     "chance": 0.127
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "fed_hikes_priced",
+     "result": "already_on",
+     "first": "2021-12-07",
+     "strict": false,
+     "chance": 0.126
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "long_end_selloff",
+     "result": "early",
+     "first": "2022-08-24",
+     "lead": 35,
+     "strict": true,
+     "chance": 0.294
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "japan_pressure",
+     "result": "early",
+     "first": "2022-09-01",
+     "lead": 27,
+     "strict": true,
+     "chance": 0.369
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "treasury_volatility",
+     "result": "already_on",
+     "first": "2022-01-18",
+     "strict": false,
+     "chance": 0.139
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "credit_spreads_widening",
+     "result": "already_on",
+     "first": "2022-06-17",
+     "strict": false,
+     "chance": 0.221
+    },
+    {
+     "episode": "svb",
+     "node": "us_yields_falling",
+     "result": "late",
+     "first": "2023-03-20",
+     "lead": -7,
+     "strict": false,
+     "chance": 0.172
+    },
+    {
+     "episode": "svb",
+     "node": "fed_cuts_priced",
+     "result": "late",
+     "first": "2023-03-27",
+     "lead": -14,
+     "strict": false,
+     "chance": 0.09
+    },
+    {
+     "episode": "svb",
+     "node": "treasury_volatility",
+     "result": "early",
+     "first": "2023-02-23",
+     "lead": 18,
+     "strict": true,
+     "chance": 0.116
+    },
+    {
+     "episode": "svb",
+     "node": "equity_vol_shock",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.201
+    },
+    {
+     "episode": "svb",
+     "node": "credit_spreads_widening",
+     "result": "late",
+     "first": "2023-03-15",
+     "lead": -2,
+     "strict": false,
+     "chance": 0.182
+    },
+    {
+     "episode": "svb",
+     "node": "fed_liquidity_support",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.092
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "labor_weakening",
+     "result": "already_on",
+     "first": "2024-04-12",
+     "strict": false,
+     "chance": 0.034
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "fed_cuts_priced",
+     "result": "already_on",
+     "first": "2024-06-06",
+     "strict": false,
+     "chance": 0.133
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "us_yields_falling",
+     "result": "early",
+     "first": "2024-06-27",
+     "lead": 39,
+     "strict": true,
+     "chance": 0.262
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "yen_carry_unwind",
+     "result": "early",
+     "first": "2024-07-17",
+     "lead": 19,
+     "strict": true,
+     "chance": 0.501
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "equity_vol_shock",
+     "result": "late",
+     "first": "2024-08-06",
+     "lead": -1,
+     "strict": false,
+     "chance": 0.302
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "credit_spreads_widening",
+     "result": "late",
+     "first": "2024-08-07",
+     "lead": -2,
+     "strict": false,
+     "chance": 0.272
+    },
+    {
+     "episode": "liberation_day",
+     "node": "yen_carry_unwind",
+     "result": "early",
+     "first": "2025-03-10",
+     "lead": 29,
+     "strict": false,
+     "chance": 0.361
+    },
+    {
+     "episode": "liberation_day",
+     "node": "equity_vol_shock",
+     "result": "early",
+     "first": "2025-03-05",
+     "lead": 34,
+     "strict": true,
+     "chance": 0.208
+    },
+    {
+     "episode": "liberation_day",
+     "node": "long_end_selloff",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.251
+    },
+    {
+     "episode": "liberation_day",
+     "node": "treasury_volatility",
+     "result": "late",
+     "first": "2025-04-08",
+     "lead": 0,
+     "strict": false,
+     "chance": 0.12
+    },
+    {
+     "episode": "liberation_day",
+     "node": "basis_trade_stress",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.038
+    },
+    {
+     "episode": "liberation_day",
+     "node": "credit_spreads_widening",
+     "result": "early",
+     "first": "2025-03-19",
+     "lead": 20,
+     "strict": true,
+     "chance": 0.189
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "oil_supply_shock",
+     "result": "early",
+     "first": "2026-03-11",
+     "lead": 27,
+     "strict": true,
+     "chance": 0.365
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "refined_products_squeeze",
+     "result": "early",
+     "first": "2026-02-27",
+     "lead": 39,
+     "strict": true,
+     "chance": 0.236
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "inflation_expectations_rising",
+     "result": "late",
+     "first": "2026-04-28",
+     "lead": -21,
+     "strict": false,
+     "chance": 0.265
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "fed_hikes_priced",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.179
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "long_end_selloff",
+     "result": "late",
+     "first": "2026-05-20",
+     "lead": -43,
+     "strict": false,
+     "chance": 0.415
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "treasury_volatility",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.202
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "oil_supply_shock",
+     "result": "already_on",
+     "first": "2026-07-29",
+     "strict": false,
+     "chance": 0.268
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "refined_products_squeeze",
+     "result": "already_on",
+     "first": "2026-02-27",
+     "strict": false,
+     "chance": 0.176
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "inflation_expectations_rising",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.195
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "fed_hikes_priced",
+     "result": "already_on",
+     "first": "2026-07-03",
+     "strict": false,
+     "chance": 0.134
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "long_end_selloff",
+     "result": "early",
+     "first": "2026-09-28",
+     "lead": 4,
+     "strict": true,
+     "chance": 0.314
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "treasury_volatility",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.148
+    }
+   ],
+   "nodes": {
+    "oil_supply_shock": {
+     "usableDays": 3585,
+     "shareOn": 0.186,
+     "runs": 30,
+     "runsPerYear": 2.2,
+     "oneDay": 5
+    },
+    "refined_products_squeeze": {
+     "usableDays": 3585,
+     "shareOn": 0.269,
+     "runs": 21,
+     "runsPerYear": 1.5,
+     "oneDay": 1
+    },
+    "inflation_expectations_rising": {
+     "usableDays": 3585,
+     "shareOn": 0.225,
+     "runs": 24,
+     "runsPerYear": 1.7,
+     "oneDay": 3
+    },
+    "fed_hikes_priced": {
+     "usableDays": 3585,
+     "shareOn": 0.263,
+     "runs": 18,
+     "runsPerYear": 1.3,
+     "oneDay": 2
+    },
+    "fed_cuts_priced": {
+     "usableDays": 3585,
+     "shareOn": 0.109,
+     "runs": 16,
+     "runsPerYear": 1.2,
+     "oneDay": 3
+    },
+    "long_end_selloff": {
+     "usableDays": 3585,
+     "shareOn": 0.108,
+     "runs": 36,
+     "runsPerYear": 2.6,
+     "oneDay": 5
+    },
+    "us_yields_falling": {
+     "usableDays": 3585,
+     "shareOn": 0.073,
+     "runs": 25,
+     "runsPerYear": 1.8,
+     "oneDay": 2
+    },
+    "japan_pressure": {
+     "usableDays": 3585,
+     "shareOn": 0.289,
+     "runs": 49,
+     "runsPerYear": 3.6,
+     "oneDay": 3
+    },
+    "yen_carry_unwind": {
+     "usableDays": 3585,
+     "shareOn": 0.081,
+     "runs": 55,
+     "runsPerYear": 4,
+     "oneDay": 10
+    },
+    "treasury_volatility": {
+     "usableDays": 3585,
+     "shareOn": 0.146,
+     "runs": 18,
+     "runsPerYear": 1.3,
+     "oneDay": 4
+    },
+    "basis_trade_stress": {
+     "usableDays": 1923,
+     "shareOn": 0.013,
+     "runs": 4,
+     "runsPerYear": 0.5,
+     "oneDay": 2
+    },
+    "credit_spreads_widening": {
+     "usableDays": 3585,
+     "shareOn": 0.155,
+     "runs": 28,
+     "runsPerYear": 2,
+     "oneDay": 3
+    },
+    "ai_refinancing_stress": {
+     "usableDays": 393,
+     "shareOn": 0.14,
+     "runs": 4,
+     "runsPerYear": 2.7,
+     "oneDay": 1
+    },
+    "equity_vol_shock": {
+     "usableDays": 3585,
+     "shareOn": 0.05,
+     "runs": 30,
+     "runsPerYear": 2.2,
+     "oneDay": 7
+    },
+    "labor_weakening": {
+     "usableDays": 3528,
+     "shareOn": 0.171,
+     "runs": 3,
+     "runsPerYear": 0.2,
+     "oneDay": 0
+    },
+    "fed_liquidity_support": {
+     "usableDays": 3585,
+     "shareOn": 0.225,
+     "runs": 15,
+     "runsPerYear": 1.1,
+     "oneDay": 0
+    },
+    "fed_easing": {
+     "usableDays": 3585,
+     "shareOn": 0.127,
+     "runs": 4,
+     "runsPerYear": 0.3,
+     "oneDay": 0
+    },
+    "stagflation": {
+     "usableDays": 3528,
+     "shareOn": 0.022,
+     "runs": 2,
+     "runsPerYear": 0.1,
+     "oneDay": 0
+    }
+   },
+   "scenarios": {
+    "growth_scare_carry_unwind": [
+     {
+      "start": "2018-12-26",
+      "end": "2019-01-03",
+      "drop": -0.8,
+      "kind": "false",
+      "before": -7.2
+     },
+     {
+      "start": "2019-06-06",
+      "end": "2019-06-06",
+      "drop": 0,
+      "kind": "false",
+      "before": -1.7
+     },
+     {
+      "start": "2019-08-09",
+      "end": "2019-08-30",
+      "drop": -2.7,
+      "kind": "false",
+      "before": 1.1
+     },
+     {
+      "start": "2020-03-04",
+      "end": "2020-04-21",
+      "drop": -28.5,
+      "kind": "episode",
+      "episode": "dash_for_cash",
+      "before": -3.2
+     },
+     {
+      "start": "2024-08-02",
+      "end": "2024-09-18",
+      "drop": -3,
+      "kind": "episode",
+      "episode": "yen_carry_2024",
+      "before": 1.2
+     },
+     {
+      "start": "2025-03-05",
+      "end": "2025-04-24",
+      "drop": -14.7,
+      "kind": "episode",
+      "episode": "liberation_day",
+      "before": -1.7
+     }
+    ],
+    "oil_shock_inflation": [
+     {
+      "start": "2021-12-27",
+      "end": "2022-11-14",
+      "drop": -11.8,
+      "kind": "episode",
+      "episode": "uk_gilt_crisis",
+      "before": 4.2
+     },
+     {
+      "start": "2023-10-02",
+      "end": "2023-10-26",
+      "drop": -4,
+      "kind": "false",
+      "before": -4.7
+     },
+     {
+      "start": "2026-12-01",
+      "end": "2026-12-01",
+      "drop": -6.9,
+      "kind": "other_stress",
+      "before": -4.1
+     }
+    ]
+   },
+   "falls": [
+    {
+     "peak": "2015-05-21",
+     "low": "2016-02-11",
+     "drop": -14.2,
+     "alarms": []
+    },
+    {
+     "peak": "2018-01-26",
+     "low": "2018-02-08",
+     "drop": -10.2,
+     "alarms": []
+    },
+    {
+     "peak": "2018-09-20",
+     "low": "2018-12-24",
+     "drop": -19.8,
+     "alarms": []
+    },
+    {
+     "peak": "2020-02-19",
+     "low": "2020-03-23",
+     "drop": -33.9,
+     "alarms": [
+      {
+       "scenario": "growth_scare_carry_unwind",
+       "start": "2020-03-04",
+       "alreadyDown": -7.6
+      }
+     ]
+    },
+    {
+     "peak": "2022-01-03",
+     "low": "2022-10-12",
+     "drop": -25.4,
+     "alarms": [
+      {
+       "scenario": "oil_shock_inflation",
+       "start": "2021-12-27",
+       "alreadyDown": 0
+      }
+     ]
+    },
+    {
+     "peak": "2025-02-19",
+     "low": "2025-04-08",
+     "drop": -18.9,
+     "alarms": [
+      {
+       "scenario": "growth_scare_carry_unwind",
+       "start": "2025-03-05",
+       "alreadyDown": -4.9
+      }
+     ]
+    },
+    {
+     "peak": "2026-10-06",
+     "low": "2026-12-15",
+     "drop": -11.8,
+     "alarms": [
+      {
+       "scenario": "oil_shock_inflation",
+       "start": "2026-12-01",
+       "alreadyDown": -5.3
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "early": 19,
+    "strict": 18,
+    "medianLead": 20,
+    "shareOn": 0.147,
+    "oneDay": 51,
+    "today": [
+     "fed_hikes_priced",
+     "japan_pressure"
+    ],
+    "late": 8,
+    "missed": 9,
+    "already_on": 8,
+    "no_data": 0,
+    "scored": 36,
+    "earlyByChance": 8.2
+   }
+  },
+  "p90_hold1": {
+   "id": "p90_hold1",
+   "track": "90",
+   "hold": 1,
+   "level": "watch",
+   "conditions": [
+    {
+     "episode": "dash_for_cash",
+     "node": "us_yields_falling",
+     "result": "early",
+     "first": "2020-01-28",
+     "lead": 48,
+     "strict": true,
+     "chance": 0.28
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "fed_cuts_priced",
+     "result": "early",
+     "first": "2020-03-02",
+     "lead": 14,
+     "strict": true,
+     "chance": 0.107
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "yen_carry_unwind",
+     "result": "early",
+     "first": "2020-03-04",
+     "lead": 12,
+     "strict": true,
+     "chance": 0.547
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "equity_vol_shock",
+     "result": "early",
+     "first": "2020-01-27",
+     "lead": 49,
+     "strict": true,
+     "chance": 0.424
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "treasury_volatility",
+     "result": "early",
+     "first": "2020-02-27",
+     "lead": 18,
+     "strict": true,
+     "chance": 0.225
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "basis_trade_stress",
+     "result": "early",
+     "first": "2020-03-05",
+     "lead": 11,
+     "strict": true,
+     "chance": 0.102
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "credit_spreads_widening",
+     "result": "early",
+     "first": "2020-03-02",
+     "lead": 14,
+     "strict": true,
+     "chance": 0.254
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "fed_easing",
+     "result": "early",
+     "first": "2020-03-05",
+     "lead": 11,
+     "strict": true,
+     "chance": 0.045
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "fed_liquidity_support",
+     "result": "early",
+     "first": "2020-01-30",
+     "lead": 46,
+     "strict": true,
+     "chance": 0.049
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "fed_hikes_priced",
+     "result": "already_on",
+     "first": "2021-11-23",
+     "strict": false,
+     "chance": 0.115
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "long_end_selloff",
+     "result": "early",
+     "first": "2022-08-25",
+     "lead": 34,
+     "strict": true,
+     "chance": 0.328
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "japan_pressure",
+     "result": "early",
+     "first": "2022-08-30",
+     "lead": 29,
+     "strict": true,
+     "chance": 0.304
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "treasury_volatility",
+     "result": "already_on",
+     "first": "2022-02-07",
+     "strict": false,
+     "chance": 0.183
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "credit_spreads_widening",
+     "result": "already_on",
+     "first": "2022-06-16",
+     "strict": false,
+     "chance": 0.21
+    },
+    {
+     "episode": "svb",
+     "node": "us_yields_falling",
+     "result": "late",
+     "first": "2023-03-16",
+     "lead": -3,
+     "strict": false,
+     "chance": 0.187
+    },
+    {
+     "episode": "svb",
+     "node": "fed_cuts_priced",
+     "result": "late",
+     "first": "2023-03-14",
+     "lead": -1,
+     "strict": false,
+     "chance": 0.075
+    },
+    {
+     "episode": "svb",
+     "node": "treasury_volatility",
+     "result": "early",
+     "first": "2023-03-06",
+     "lead": 7,
+     "strict": true,
+     "chance": 0.152
+    },
+    {
+     "episode": "svb",
+     "node": "equity_vol_shock",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.294
+    },
+    {
+     "episode": "svb",
+     "node": "credit_spreads_widening",
+     "result": "late",
+     "first": "2023-03-15",
+     "lead": -2,
+     "strict": false,
+     "chance": 0.174
+    },
+    {
+     "episode": "svb",
+     "node": "fed_liquidity_support",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.033
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "labor_weakening",
+     "result": "already_on",
+     "first": "2024-04-10",
+     "strict": false,
+     "chance": 0.034
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "fed_cuts_priced",
+     "result": "already_on",
+     "first": "2024-06-04",
+     "strict": false,
+     "chance": 0.109
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "us_yields_falling",
+     "result": "early",
+     "first": "2024-06-28",
+     "lead": 38,
+     "strict": true,
+     "chance": 0.284
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "yen_carry_unwind",
+     "result": "early",
+     "first": "2024-07-15",
+     "lead": 21,
+     "strict": true,
+     "chance": 0.554
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "equity_vol_shock",
+     "result": "early",
+     "first": "2024-08-02",
+     "lead": 3,
+     "strict": true,
+     "chance": 0.43
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "credit_spreads_widening",
+     "result": "late",
+     "first": "2024-08-05",
+     "lead": 0,
+     "strict": false,
+     "chance": 0.258
+    },
+    {
+     "episode": "liberation_day",
+     "node": "yen_carry_unwind",
+     "result": "early",
+     "first": "2025-04-04",
+     "lead": 4,
+     "strict": true,
+     "chance": 0.398
+    },
+    {
+     "episode": "liberation_day",
+     "node": "equity_vol_shock",
+     "result": "early",
+     "first": "2025-03-03",
+     "lead": 36,
+     "strict": true,
+     "chance": 0.304
+    },
+    {
+     "episode": "liberation_day",
+     "node": "long_end_selloff",
+     "result": "late",
+     "first": "2025-05-06",
+     "lead": -28,
+     "strict": false,
+     "chance": 0.28
+    },
+    {
+     "episode": "liberation_day",
+     "node": "treasury_volatility",
+     "result": "early",
+     "first": "2025-04-07",
+     "lead": 1,
+     "strict": true,
+     "chance": 0.158
+    },
+    {
+     "episode": "liberation_day",
+     "node": "basis_trade_stress",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.081
+    },
+    {
+     "episode": "liberation_day",
+     "node": "credit_spreads_widening",
+     "result": "early",
+     "first": "2025-03-20",
+     "lead": 19,
+     "strict": true,
+     "chance": 0.18
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "oil_supply_shock",
+     "result": "early",
+     "first": "2026-03-10",
+     "lead": 28,
+     "strict": true,
+     "chance": 0.311
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "refined_products_squeeze",
+     "result": "early",
+     "first": "2026-03-02",
+     "lead": 36,
+     "strict": true,
+     "chance": 0.184
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "inflation_expectations_rising",
+     "result": "late",
+     "first": "2026-04-28",
+     "lead": -21,
+     "strict": false,
+     "chance": 0.257
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "fed_hikes_priced",
+     "result": "late",
+     "first": "2026-05-20",
+     "lead": -43,
+     "strict": false,
+     "chance": 0.168
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "long_end_selloff",
+     "result": "early",
+     "first": "2026-03-30",
+     "lead": 8,
+     "strict": true,
+     "chance": 0.465
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "treasury_volatility",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.268
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "oil_supply_shock",
+     "result": "early",
+     "first": "2026-08-18",
+     "lead": 45,
+     "strict": true,
+     "chance": 0.232
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "refined_products_squeeze",
+     "result": "already_on",
+     "first": "2026-03-02",
+     "strict": false,
+     "chance": 0.133
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "inflation_expectations_rising",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.184
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "fed_hikes_priced",
+     "result": "already_on",
+     "first": "2026-06-08",
+     "strict": false,
+     "chance": 0.123
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "long_end_selloff",
+     "result": "early",
+     "first": "2026-09-25",
+     "lead": 7,
+     "strict": true,
+     "chance": 0.349
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "treasury_volatility",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.197
+    }
+   ],
+   "nodes": {
+    "oil_supply_shock": {
+     "usableDays": 3585,
+     "shareOn": 0.153,
+     "runs": 29,
+     "runsPerYear": 2.1,
+     "oneDay": 5
+    },
+    "refined_products_squeeze": {
+     "usableDays": 3585,
+     "shareOn": 0.216,
+     "runs": 16,
+     "runsPerYear": 1.2,
+     "oneDay": 4
+    },
+    "inflation_expectations_rising": {
+     "usableDays": 3585,
+     "shareOn": 0.175,
+     "runs": 22,
+     "runsPerYear": 1.6,
+     "oneDay": 3
+    },
+    "fed_hikes_priced": {
+     "usableDays": 3585,
+     "shareOn": 0.284,
+     "runs": 16,
+     "runsPerYear": 1.2,
+     "oneDay": 3
+    },
+    "fed_cuts_priced": {
+     "usableDays": 3585,
+     "shareOn": 0.125,
+     "runs": 13,
+     "runsPerYear": 0.9,
+     "oneDay": 2
+    },
+    "long_end_selloff": {
+     "usableDays": 3585,
+     "shareOn": 0.105,
+     "runs": 41,
+     "runsPerYear": 3,
+     "oneDay": 9
+    },
+    "us_yields_falling": {
+     "usableDays": 3585,
+     "shareOn": 0.07,
+     "runs": 28,
+     "runsPerYear": 2,
+     "oneDay": 8
+    },
+    "japan_pressure": {
+     "usableDays": 3585,
+     "shareOn": 0.23,
+     "runs": 39,
+     "runsPerYear": 2.8,
+     "oneDay": 6
+    },
+    "yen_carry_unwind": {
+     "usableDays": 3585,
+     "shareOn": 0.098,
+     "runs": 60,
+     "runsPerYear": 4.4,
+     "oneDay": 15
+    },
+    "treasury_volatility": {
+     "usableDays": 3585,
+     "shareOn": 0.125,
+     "runs": 25,
+     "runsPerYear": 1.8,
+     "oneDay": 9
+    },
+    "basis_trade_stress": {
+     "usableDays": 1923,
+     "shareOn": 0.025,
+     "runs": 8,
+     "runsPerYear": 1.1,
+     "oneDay": 1
+    },
+    "credit_spreads_widening": {
+     "usableDays": 3585,
+     "shareOn": 0.119,
+     "runs": 27,
+     "runsPerYear": 2,
+     "oneDay": 5
+    },
+    "ai_refinancing_stress": {
+     "usableDays": 393,
+     "shareOn": 0.155,
+     "runs": 3,
+     "runsPerYear": 2,
+     "oneDay": 0
+    },
+    "equity_vol_shock": {
+     "usableDays": 3585,
+     "shareOn": 0.07,
+     "runs": 45,
+     "runsPerYear": 3.3,
+     "oneDay": 11
+    },
+    "labor_weakening": {
+     "usableDays": 3528,
+     "shareOn": 0.173,
+     "runs": 3,
+     "runsPerYear": 0.2,
+     "oneDay": 0
+    },
+    "fed_liquidity_support": {
+     "usableDays": 3585,
+     "shareOn": 0.233,
+     "runs": 6,
+     "runsPerYear": 0.4,
+     "oneDay": 0
+    },
+    "fed_easing": {
+     "usableDays": 3585,
+     "shareOn": 0.129,
+     "runs": 4,
+     "runsPerYear": 0.3,
+     "oneDay": 0
+    },
+    "stagflation": {
+     "usableDays": 3528,
+     "shareOn": 0.023,
+     "runs": 2,
+     "runsPerYear": 0.1,
+     "oneDay": 0
+    }
+   },
+   "scenarios": {
+    "growth_scare_carry_unwind": [
+     {
+      "start": "2016-02-11",
+      "end": "2016-02-11",
+      "drop": 0,
+      "kind": "false",
+      "before": -9.1
+     },
+     {
+      "start": "2018-12-28",
+      "end": "2019-01-03",
+      "drop": -1.5,
+      "kind": "false",
+      "before": -5.9
+     },
+     {
+      "start": "2019-06-04",
+      "end": "2019-06-04",
+      "drop": 0,
+      "kind": "false",
+      "before": -3.1
+     },
+     {
+      "start": "2019-08-06",
+      "end": "2019-08-28",
+      "drop": -1.4,
+      "kind": "false",
+      "before": 0.3
+     },
+     {
+      "start": "2020-03-02",
+      "end": "2020-04-21",
+      "drop": -27.6,
+      "kind": "episode",
+      "episode": "dash_for_cash",
+      "before": -5.1
+     },
+     {
+      "start": "2023-03-16",
+      "end": "2023-03-28",
+      "drop": -1.1,
+      "kind": "episode",
+      "episode": "svb",
+      "before": -1
+     },
+     {
+      "start": "2024-07-31",
+      "end": "2024-08-27",
+      "drop": -6.1,
+      "kind": "episode",
+      "episode": "yen_carry_2024",
+      "before": 4.6
+     },
+     {
+      "start": "2025-03-04",
+      "end": "2025-04-24",
+      "drop": -13.8,
+      "kind": "episode",
+      "episode": "liberation_day",
+      "before": -2.8
+     }
+    ],
+    "oil_shock_inflation": [
+     {
+      "start": "2022-01-04",
+      "end": "2022-11-09",
+      "drop": -11.9,
+      "kind": "episode",
+      "episode": "uk_gilt_crisis",
+      "before": 2
+     },
+     {
+      "start": "2023-10-20",
+      "end": "2023-10-26",
+      "drop": -2.5,
+      "kind": "false",
+      "before": -4
+     },
+     {
+      "start": "2026-05-20",
+      "end": "2026-05-20",
+      "drop": -2.2,
+      "kind": "episode",
+      "episode": "hormuz_closure",
+      "before": 14.2
+     }
+    ]
+   },
+   "falls": [
+    {
+     "peak": "2015-05-21",
+     "low": "2016-02-11",
+     "drop": -14.2,
+     "alarms": [
+      {
+       "scenario": "growth_scare_carry_unwind",
+       "start": "2016-02-11",
+       "alreadyDown": -14.2
+      }
+     ]
+    },
+    {
+     "peak": "2018-01-26",
+     "low": "2018-02-08",
+     "drop": -10.2,
+     "alarms": []
+    },
+    {
+     "peak": "2018-09-20",
+     "low": "2018-12-24",
+     "drop": -19.8,
+     "alarms": []
+    },
+    {
+     "peak": "2020-02-19",
+     "low": "2020-03-23",
+     "drop": -33.9,
+     "alarms": [
+      {
+       "scenario": "growth_scare_carry_unwind",
+       "start": "2020-03-02",
+       "alreadyDown": -8.7
+      }
+     ]
+    },
+    {
+     "peak": "2022-01-03",
+     "low": "2022-10-12",
+     "drop": -25.4,
+     "alarms": [
+      {
+       "scenario": "oil_shock_inflation",
+       "start": "2022-01-04",
+       "alreadyDown": -0.1
+      }
+     ]
+    },
+    {
+     "peak": "2025-02-19",
+     "low": "2025-04-08",
+     "drop": -18.9,
+     "alarms": [
+      {
+       "scenario": "growth_scare_carry_unwind",
+       "start": "2025-03-04",
+       "alreadyDown": -6
+      }
+     ]
+    },
+    {
+     "peak": "2026-10-06",
+     "low": "2026-12-15",
+     "drop": -11.8,
+     "alarms": []
+    }
+   ],
+   "summary": {
+    "early": 24,
+    "strict": 24,
+    "medianLead": 18,
+    "shareOn": 0.139,
+    "oneDay": 81,
+    "today": [
+     "fed_hikes_priced"
+    ],
+    "late": 7,
+    "missed": 6,
+    "already_on": 7,
+    "no_data": 0,
+    "scored": 37,
+    "earlyByChance": 9.1
+   }
+  },
+  "p90_hold3": {
+   "id": "p90_hold3",
+   "track": "90",
+   "hold": 3,
+   "level": "watch",
+   "conditions": [
+    {
+     "episode": "dash_for_cash",
+     "node": "us_yields_falling",
+     "result": "early",
+     "first": "2020-02-03",
+     "lead": 42,
+     "strict": true,
+     "chance": 0.182
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "fed_cuts_priced",
+     "result": "early",
+     "first": "2020-03-04",
+     "lead": 12,
+     "strict": true,
+     "chance": 0.131
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "yen_carry_unwind",
+     "result": "early",
+     "first": "2020-03-06",
+     "lead": 10,
+     "strict": true,
+     "chance": 0.335
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "equity_vol_shock",
+     "result": "early",
+     "first": "2020-02-26",
+     "lead": 19,
+     "strict": true,
+     "chance": 0.241
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "treasury_volatility",
+     "result": "early",
+     "first": "2020-03-02",
+     "lead": 14,
+     "strict": true,
+     "chance": 0.12
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "basis_trade_stress",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.045
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "credit_spreads_widening",
+     "result": "early",
+     "first": "2020-03-04",
+     "lead": 12,
+     "strict": true,
+     "chance": 0.205
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "fed_easing",
+     "result": "early",
+     "first": "2020-03-09",
+     "lead": 7,
+     "strict": true,
+     "chance": 0.044
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "fed_liquidity_support",
+     "result": "early",
+     "first": "2020-02-03",
+     "lead": 42,
+     "strict": true,
+     "chance": 0.127
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "fed_hikes_priced",
+     "result": "already_on",
+     "first": "2021-12-07",
+     "strict": false,
+     "chance": 0.126
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "long_end_selloff",
+     "result": "early",
+     "first": "2022-09-01",
+     "lead": 27,
+     "strict": true,
+     "chance": 0.23
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "japan_pressure",
+     "result": "early",
+     "first": "2022-09-07",
+     "lead": 21,
+     "strict": true,
+     "chance": 0.315
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "treasury_volatility",
+     "result": "already_on",
+     "first": "2022-02-14",
+     "strict": false,
+     "chance": 0.097
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "credit_spreads_widening",
+     "result": "already_on",
+     "first": "2022-06-20",
+     "strict": false,
+     "chance": 0.168
+    },
+    {
+     "episode": "svb",
+     "node": "us_yields_falling",
+     "result": "late",
+     "first": "2023-03-20",
+     "lead": -7,
+     "strict": false,
+     "chance": 0.12
+    },
+    {
+     "episode": "svb",
+     "node": "fed_cuts_priced",
+     "result": "late",
+     "first": "2023-03-27",
+     "lead": -14,
+     "strict": false,
+     "chance": 0.09
+    },
+    {
+     "episode": "svb",
+     "node": "treasury_volatility",
+     "result": "early",
+     "first": "2023-03-08",
+     "lead": 5,
+     "strict": true,
+     "chance": 0.08
+    },
+    {
+     "episode": "svb",
+     "node": "equity_vol_shock",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.161
+    },
+    {
+     "episode": "svb",
+     "node": "credit_spreads_widening",
+     "result": "late",
+     "first": "2023-03-17",
+     "lead": -4,
+     "strict": false,
+     "chance": 0.138
+    },
+    {
+     "episode": "svb",
+     "node": "fed_liquidity_support",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.092
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "labor_weakening",
+     "result": "already_on",
+     "first": "2024-04-12",
+     "strict": false,
+     "chance": 0.034
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "fed_cuts_priced",
+     "result": "already_on",
+     "first": "2024-06-06",
+     "strict": false,
+     "chance": 0.133
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "us_yields_falling",
+     "result": "early",
+     "first": "2024-08-02",
+     "lead": 3,
+     "strict": true,
+     "chance": 0.184
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "yen_carry_unwind",
+     "result": "early",
+     "first": "2024-07-17",
+     "lead": 19,
+     "strict": true,
+     "chance": 0.341
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "equity_vol_shock",
+     "result": "late",
+     "first": "2024-08-06",
+     "lead": -1,
+     "strict": false,
+     "chance": 0.246
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "credit_spreads_widening",
+     "result": "late",
+     "first": "2024-08-07",
+     "lead": -2,
+     "strict": false,
+     "chance": 0.209
+    },
+    {
+     "episode": "liberation_day",
+     "node": "yen_carry_unwind",
+     "result": "late",
+     "first": "2025-04-08",
+     "lead": 0,
+     "strict": false,
+     "chance": 0.234
+    },
+    {
+     "episode": "liberation_day",
+     "node": "equity_vol_shock",
+     "result": "early",
+     "first": "2025-03-05",
+     "lead": 34,
+     "strict": true,
+     "chance": 0.167
+    },
+    {
+     "episode": "liberation_day",
+     "node": "long_end_selloff",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.196
+    },
+    {
+     "episode": "liberation_day",
+     "node": "treasury_volatility",
+     "result": "late",
+     "first": "2025-04-09",
+     "lead": -1,
+     "strict": false,
+     "chance": 0.083
+    },
+    {
+     "episode": "liberation_day",
+     "node": "basis_trade_stress",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.038
+    },
+    {
+     "episode": "liberation_day",
+     "node": "credit_spreads_widening",
+     "result": "late",
+     "first": "2025-04-08",
+     "lead": 0,
+     "strict": false,
+     "chance": 0.143
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "oil_supply_shock",
+     "result": "early",
+     "first": "2026-03-12",
+     "lead": 26,
+     "strict": true,
+     "chance": 0.267
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "refined_products_squeeze",
+     "result": "early",
+     "first": "2026-03-04",
+     "lead": 34,
+     "strict": true,
+     "chance": 0.209
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "inflation_expectations_rising",
+     "result": "late",
+     "first": "2026-04-30",
+     "lead": -23,
+     "strict": false,
+     "chance": 0.238
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "fed_hikes_priced",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.179
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "long_end_selloff",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.332
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "treasury_volatility",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.144
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "oil_supply_shock",
+     "result": "early",
+     "first": "2026-09-10",
+     "lead": 22,
+     "strict": true,
+     "chance": 0.196
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "refined_products_squeeze",
+     "result": "already_on",
+     "first": "2026-04-24",
+     "strict": false,
+     "chance": 0.155
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "inflation_expectations_rising",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.175
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "fed_hikes_priced",
+     "result": "already_on",
+     "first": "2026-07-03",
+     "strict": false,
+     "chance": 0.134
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "long_end_selloff",
+     "result": "early",
+     "first": "2026-09-29",
+     "lead": 3,
+     "strict": true,
+     "chance": 0.246
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "treasury_volatility",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.105
+    }
+   ],
+   "nodes": {
+    "oil_supply_shock": {
+     "usableDays": 3585,
+     "shareOn": 0.125,
+     "runs": 23,
+     "runsPerYear": 1.7,
+     "oneDay": 4
+    },
+    "refined_products_squeeze": {
+     "usableDays": 3585,
+     "shareOn": 0.196,
+     "runs": 18,
+     "runsPerYear": 1.3,
+     "oneDay": 1
+    },
+    "inflation_expectations_rising": {
+     "usableDays": 3585,
+     "shareOn": 0.151,
+     "runs": 22,
+     "runsPerYear": 1.6,
+     "oneDay": 2
+    },
+    "fed_hikes_priced": {
+     "usableDays": 3585,
+     "shareOn": 0.263,
+     "runs": 18,
+     "runsPerYear": 1.3,
+     "oneDay": 2
+    },
+    "fed_cuts_priced": {
+     "usableDays": 3585,
+     "shareOn": 0.109,
+     "runs": 16,
+     "runsPerYear": 1.2,
+     "oneDay": 3
+    },
+    "long_end_selloff": {
+     "usableDays": 3585,
+     "shareOn": 0.07,
+     "runs": 30,
+     "runsPerYear": 2.2,
+     "oneDay": 8
+    },
+    "us_yields_falling": {
+     "usableDays": 3585,
+     "shareOn": 0.047,
+     "runs": 18,
+     "runsPerYear": 1.3,
+     "oneDay": 3
+    },
+    "japan_pressure": {
+     "usableDays": 3585,
+     "shareOn": 0.186,
+     "runs": 42,
+     "runsPerYear": 3.1,
+     "oneDay": 5
+    },
+    "yen_carry_unwind": {
+     "usableDays": 3585,
+     "shareOn": 0.056,
+     "runs": 34,
+     "runsPerYear": 2.5,
+     "oneDay": 2
+    },
+    "treasury_volatility": {
+     "usableDays": 3585,
+     "shareOn": 0.105,
+     "runs": 13,
+     "runsPerYear": 0.9,
+     "oneDay": 2
+    },
+    "basis_trade_stress": {
+     "usableDays": 1923,
+     "shareOn": 0.013,
+     "runs": 4,
+     "runsPerYear": 0.5,
+     "oneDay": 2
+    },
+    "credit_spreads_widening": {
+     "usableDays": 3585,
+     "shareOn": 0.101,
+     "runs": 21,
+     "runsPerYear": 1.5,
+     "oneDay": 3
+    },
+    "ai_refinancing_stress": {
+     "usableDays": 393,
+     "shareOn": 0.122,
+     "runs": 4,
+     "runsPerYear": 2.7,
+     "oneDay": 1
+    },
+    "equity_vol_shock": {
+     "usableDays": 3585,
+     "shareOn": 0.037,
+     "runs": 23,
+     "runsPerYear": 1.7,
+     "oneDay": 5
+    },
+    "labor_weakening": {
+     "usableDays": 3528,
+     "shareOn": 0.171,
+     "runs": 3,
+     "runsPerYear": 0.2,
+     "oneDay": 0
+    },
+    "fed_liquidity_support": {
+     "usableDays": 3585,
+     "shareOn": 0.225,
+     "runs": 15,
+     "runsPerYear": 1.1,
+     "oneDay": 0
+    },
+    "fed_easing": {
+     "usableDays": 3585,
+     "shareOn": 0.127,
+     "runs": 4,
+     "runsPerYear": 0.3,
+     "oneDay": 0
+    },
+    "stagflation": {
+     "usableDays": 3528,
+     "shareOn": 0.022,
+     "runs": 2,
+     "runsPerYear": 0.1,
+     "oneDay": 0
+    }
+   },
+   "scenarios": {
+    "growth_scare_carry_unwind": [
+     {
+      "start": "2019-01-01",
+      "end": "2019-01-01",
+      "drop": -2.4,
+      "kind": "false",
+      "before": -7.9
+     },
+     {
+      "start": "2020-03-04",
+      "end": "2020-04-21",
+      "drop": -28.5,
+      "kind": "episode",
+      "episode": "dash_for_cash",
+      "before": -3.2
+     },
+     {
+      "start": "2024-08-02",
+      "end": "2024-08-15",
+      "drop": -3,
+      "kind": "episode",
+      "episode": "yen_carry_2024",
+      "before": 1.2
+     },
+     {
+      "start": "2025-04-08",
+      "end": "2025-04-24",
+      "drop": 0,
+      "kind": "episode",
+      "episode": "liberation_day",
+      "before": -17.3
+     }
+    ],
+    "oil_shock_inflation": [
+     {
+      "start": "2022-02-14",
+      "end": "2022-11-09",
+      "drop": -5.2,
+      "kind": "episode",
+      "episode": "uk_gilt_crisis",
+      "before": -5.7
+     },
+     {
+      "start": "2023-10-24",
+      "end": "2023-10-24",
+      "drop": -3.1,
+      "kind": "false",
+      "before": -3.6
+     }
+    ]
+   },
+   "falls": [
+    {
+     "peak": "2015-05-21",
+     "low": "2016-02-11",
+     "drop": -14.2,
+     "alarms": []
+    },
+    {
+     "peak": "2018-01-26",
+     "low": "2018-02-08",
+     "drop": -10.2,
+     "alarms": []
+    },
+    {
+     "peak": "2018-09-20",
+     "low": "2018-12-24",
+     "drop": -19.8,
+     "alarms": []
+    },
+    {
+     "peak": "2020-02-19",
+     "low": "2020-03-23",
+     "drop": -33.9,
+     "alarms": [
+      {
+       "scenario": "growth_scare_carry_unwind",
+       "start": "2020-03-04",
+       "alreadyDown": -7.6
+      }
+     ]
+    },
+    {
+     "peak": "2022-01-03",
+     "low": "2022-10-12",
+     "drop": -25.4,
+     "alarms": [
+      {
+       "scenario": "oil_shock_inflation",
+       "start": "2022-02-14",
+       "alreadyDown": -8.2
+      }
+     ]
+    },
+    {
+     "peak": "2025-02-19",
+     "low": "2025-04-08",
+     "drop": -18.9,
+     "alarms": [
+      {
+       "scenario": "growth_scare_carry_unwind",
+       "start": "2025-04-08",
+       "alreadyDown": -18.9
+      }
+     ]
+    },
+    {
+     "peak": "2026-10-06",
+     "low": "2026-12-15",
+     "drop": -11.8,
+     "alarms": []
+    }
+   ],
+   "summary": {
+    "early": 18,
+    "strict": 18,
+    "medianLead": 19,
+    "shareOn": 0.118,
+    "oneDay": 43,
+    "today": [
+     "fed_hikes_priced"
+    ],
+    "late": 9,
+    "missed": 10,
+    "already_on": 7,
+    "no_data": 0,
+    "scored": 37,
+    "earlyByChance": 6.6
+   }
+  },
+  "p95_hold1": {
+   "id": "p95_hold1",
+   "track": "95",
+   "hold": 1,
+   "level": "watch",
+   "conditions": [
+    {
+     "episode": "dash_for_cash",
+     "node": "us_yields_falling",
+     "result": "early",
+     "first": "2020-02-03",
+     "lead": 42,
+     "strict": true,
+     "chance": 0.202
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "fed_cuts_priced",
+     "result": "early",
+     "first": "2020-03-02",
+     "lead": 14,
+     "strict": true,
+     "chance": 0.107
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "yen_carry_unwind",
+     "result": "early",
+     "first": "2020-03-04",
+     "lead": 12,
+     "strict": true,
+     "chance": 0.35
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "equity_vol_shock",
+     "result": "early",
+     "first": "2020-01-31",
+     "lead": 45,
+     "strict": true,
+     "chance": 0.339
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "treasury_volatility",
+     "result": "early",
+     "first": "2020-02-28",
+     "lead": 17,
+     "strict": true,
+     "chance": 0.141
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "basis_trade_stress",
+     "result": "early",
+     "first": "2020-03-05",
+     "lead": 11,
+     "strict": true,
+     "chance": 0.102
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "credit_spreads_widening",
+     "result": "early",
+     "first": "2020-03-04",
+     "lead": 12,
+     "strict": true,
+     "chance": 0.139
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "fed_easing",
+     "result": "early",
+     "first": "2020-03-05",
+     "lead": 11,
+     "strict": true,
+     "chance": 0.045
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "fed_liquidity_support",
+     "result": "early",
+     "first": "2020-01-30",
+     "lead": 46,
+     "strict": true,
+     "chance": 0.049
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "fed_hikes_priced",
+     "result": "already_on",
+     "first": "2021-11-23",
+     "strict": false,
+     "chance": 0.115
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "long_end_selloff",
+     "result": "early",
+     "first": "2022-08-30",
+     "lead": 29,
+     "strict": true,
+     "chance": 0.194
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "japan_pressure",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.235
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "treasury_volatility",
+     "result": "early",
+     "first": "2022-09-01",
+     "lead": 27,
+     "strict": true,
+     "chance": 0.113
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "credit_spreads_widening",
+     "result": "early",
+     "first": "2022-09-05",
+     "lead": 23,
+     "strict": true,
+     "chance": 0.112
+    },
+    {
+     "episode": "svb",
+     "node": "us_yields_falling",
+     "result": "late",
+     "first": "2023-03-20",
+     "lead": -7,
+     "strict": false,
+     "chance": 0.138
+    },
+    {
+     "episode": "svb",
+     "node": "fed_cuts_priced",
+     "result": "late",
+     "first": "2023-03-14",
+     "lead": -1,
+     "strict": false,
+     "chance": 0.075
+    },
+    {
+     "episode": "svb",
+     "node": "treasury_volatility",
+     "result": "late",
+     "first": "2023-03-13",
+     "lead": 0,
+     "strict": false,
+     "chance": 0.092
+    },
+    {
+     "episode": "svb",
+     "node": "equity_vol_shock",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.233
+    },
+    {
+     "episode": "svb",
+     "node": "credit_spreads_widening",
+     "result": "late",
+     "first": "2023-03-15",
+     "lead": -2,
+     "strict": false,
+     "chance": 0.091
+    },
+    {
+     "episode": "svb",
+     "node": "fed_liquidity_support",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.033
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "labor_weakening",
+     "result": "already_on",
+     "first": "2024-04-10",
+     "strict": false,
+     "chance": 0.034
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "fed_cuts_priced",
+     "result": "already_on",
+     "first": "2024-06-04",
+     "strict": false,
+     "chance": 0.109
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "us_yields_falling",
+     "result": "late",
+     "first": "2024-08-05",
+     "lead": 0,
+     "strict": false,
+     "chance": 0.206
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "yen_carry_unwind",
+     "result": "early",
+     "first": "2024-07-17",
+     "lead": 19,
+     "strict": true,
+     "chance": 0.355
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "equity_vol_shock",
+     "result": "late",
+     "first": "2024-08-05",
+     "lead": 0,
+     "strict": false,
+     "chance": 0.344
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "credit_spreads_widening",
+     "result": "late",
+     "first": "2024-08-07",
+     "lead": -2,
+     "strict": false,
+     "chance": 0.142
+    },
+    {
+     "episode": "liberation_day",
+     "node": "yen_carry_unwind",
+     "result": "late",
+     "first": "2025-04-09",
+     "lead": -1,
+     "strict": false,
+     "chance": 0.243
+    },
+    {
+     "episode": "liberation_day",
+     "node": "equity_vol_shock",
+     "result": "early",
+     "first": "2025-03-06",
+     "lead": 33,
+     "strict": true,
+     "chance": 0.241
+    },
+    {
+     "episode": "liberation_day",
+     "node": "long_end_selloff",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.164
+    },
+    {
+     "episode": "liberation_day",
+     "node": "treasury_volatility",
+     "result": "late",
+     "first": "2025-04-08",
+     "lead": 0,
+     "strict": false,
+     "chance": 0.096
+    },
+    {
+     "episode": "liberation_day",
+     "node": "basis_trade_stress",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.081
+    },
+    {
+     "episode": "liberation_day",
+     "node": "credit_spreads_widening",
+     "result": "early",
+     "first": "2025-04-07",
+     "lead": 1,
+     "strict": true,
+     "chance": 0.095
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "oil_supply_shock",
+     "result": "early",
+     "first": "2026-03-12",
+     "lead": 26,
+     "strict": true,
+     "chance": 0.19
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "refined_products_squeeze",
+     "result": "early",
+     "first": "2026-03-11",
+     "lead": 27,
+     "strict": true,
+     "chance": 0.189
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "inflation_expectations_rising",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.161
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "fed_hikes_priced",
+     "result": "late",
+     "first": "2026-05-20",
+     "lead": -43,
+     "strict": false,
+     "chance": 0.168
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "long_end_selloff",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.279
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "treasury_volatility",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.173
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "oil_supply_shock",
+     "result": "early",
+     "first": "2026-09-16",
+     "lead": 16,
+     "strict": true,
+     "chance": 0.134
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "refined_products_squeeze",
+     "result": "already_on",
+     "first": "2026-07-01",
+     "strict": false,
+     "chance": 0.144
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "inflation_expectations_rising",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.12
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "fed_hikes_priced",
+     "result": "already_on",
+     "first": "2026-06-08",
+     "strict": false,
+     "chance": 0.123
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "long_end_selloff",
+     "result": "late",
+     "first": "2026-10-05",
+     "lead": -3,
+     "strict": false,
+     "chance": 0.207
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "treasury_volatility",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.122
+    }
+   ],
+   "nodes": {
+    "oil_supply_shock": {
+     "usableDays": 3585,
+     "shareOn": 0.098,
+     "runs": 15,
+     "runsPerYear": 1.1,
+     "oneDay": 2
+    },
+    "refined_products_squeeze": {
+     "usableDays": 3585,
+     "shareOn": 0.128,
+     "runs": 19,
+     "runsPerYear": 1.4,
+     "oneDay": 3
+    },
+    "inflation_expectations_rising": {
+     "usableDays": 3585,
+     "shareOn": 0.079,
+     "runs": 14,
+     "runsPerYear": 1,
+     "oneDay": 3
+    },
+    "fed_hikes_priced": {
+     "usableDays": 3585,
+     "shareOn": 0.284,
+     "runs": 16,
+     "runsPerYear": 1.2,
+     "oneDay": 3
+    },
+    "fed_cuts_priced": {
+     "usableDays": 3585,
+     "shareOn": 0.125,
+     "runs": 13,
+     "runsPerYear": 0.9,
+     "oneDay": 2
+    },
+    "long_end_selloff": {
+     "usableDays": 3585,
+     "shareOn": 0.051,
+     "runs": 24,
+     "runsPerYear": 1.7,
+     "oneDay": 6
+    },
+    "us_yields_falling": {
+     "usableDays": 3585,
+     "shareOn": 0.038,
+     "runs": 22,
+     "runsPerYear": 1.6,
+     "oneDay": 3
+    },
+    "japan_pressure": {
+     "usableDays": 3585,
+     "shareOn": 0.1,
+     "runs": 31,
+     "runsPerYear": 2.3,
+     "oneDay": 6
+    },
+    "yen_carry_unwind": {
+     "usableDays": 3585,
+     "shareOn": 0.057,
+     "runs": 35,
+     "runsPerYear": 2.5,
+     "oneDay": 4
+    },
+    "treasury_volatility": {
+     "usableDays": 3585,
+     "shareOn": 0.066,
+     "runs": 15,
+     "runsPerYear": 1.1,
+     "oneDay": 4
+    },
+    "basis_trade_stress": {
+     "usableDays": 1923,
+     "shareOn": 0.025,
+     "runs": 8,
+     "runsPerYear": 1.1,
+     "oneDay": 1
+    },
+    "credit_spreads_widening": {
+     "usableDays": 3585,
+     "shareOn": 0.062,
+     "runs": 14,
+     "runsPerYear": 1,
+     "oneDay": 4
+    },
+    "ai_refinancing_stress": {
+     "usableDays": 393,
+     "shareOn": 0.127,
+     "runs": 4,
+     "runsPerYear": 2.7,
+     "oneDay": 0
+    },
+    "equity_vol_shock": {
+     "usableDays": 3585,
+     "shareOn": 0.046,
+     "runs": 36,
+     "runsPerYear": 2.6,
+     "oneDay": 9
+    },
+    "labor_weakening": {
+     "usableDays": 3528,
+     "shareOn": 0.173,
+     "runs": 3,
+     "runsPerYear": 0.2,
+     "oneDay": 0
+    },
+    "fed_liquidity_support": {
+     "usableDays": 3585,
+     "shareOn": 0.233,
+     "runs": 6,
+     "runsPerYear": 0.4,
+     "oneDay": 0
+    },
+    "fed_easing": {
+     "usableDays": 3585,
+     "shareOn": 0.129,
+     "runs": 4,
+     "runsPerYear": 0.3,
+     "oneDay": 0
+    },
+    "stagflation": {
+     "usableDays": 3528,
+     "shareOn": 0.023,
+     "runs": 2,
+     "runsPerYear": 0.1,
+     "oneDay": 0
+    }
+   },
+   "scenarios": {
+    "growth_scare_carry_unwind": [
+     {
+      "start": "2019-08-12",
+      "end": "2019-08-13",
+      "drop": -1.5,
+      "kind": "false",
+      "before": -0.3
+     },
+     {
+      "start": "2020-03-04",
+      "end": "2020-04-20",
+      "drop": -28.5,
+      "kind": "episode",
+      "episode": "dash_for_cash",
+      "before": -3.2
+     },
+     {
+      "start": "2023-03-20",
+      "end": "2023-03-24",
+      "drop": -0.4,
+      "kind": "episode",
+      "episode": "svb",
+      "before": 1.4
+     },
+     {
+      "start": "2024-08-05",
+      "end": "2024-08-07",
+      "drop": 0,
+      "kind": "episode",
+      "episode": "yen_carry_2024",
+      "before": -3.1
+     },
+     {
+      "start": "2025-04-07",
+      "end": "2025-04-23",
+      "drop": -1.6,
+      "kind": "episode",
+      "episode": "liberation_day",
+      "before": -16.8
+     }
+    ],
+    "oil_shock_inflation": [
+     {
+      "start": "2022-03-01",
+      "end": "2022-07-11",
+      "drop": -4,
+      "kind": "false",
+      "before": -9.6
+     },
+     {
+      "start": "2022-10-25",
+      "end": "2022-10-25",
+      "drop": -3.6,
+      "kind": "episode",
+      "episode": "uk_gilt_crisis",
+      "before": -4.9
+     }
+    ]
+   },
+   "falls": [
+    {
+     "peak": "2015-05-21",
+     "low": "2016-02-11",
+     "drop": -14.2,
+     "alarms": []
+    },
+    {
+     "peak": "2018-01-26",
+     "low": "2018-02-08",
+     "drop": -10.2,
+     "alarms": []
+    },
+    {
+     "peak": "2018-09-20",
+     "low": "2018-12-24",
+     "drop": -19.8,
+     "alarms": []
+    },
+    {
+     "peak": "2020-02-19",
+     "low": "2020-03-23",
+     "drop": -33.9,
+     "alarms": [
+      {
+       "scenario": "growth_scare_carry_unwind",
+       "start": "2020-03-04",
+       "alreadyDown": -7.6
+      }
+     ]
+    },
+    {
+     "peak": "2022-01-03",
+     "low": "2022-10-12",
+     "drop": -25.4,
+     "alarms": [
+      {
+       "scenario": "oil_shock_inflation",
+       "start": "2022-03-01",
+       "alreadyDown": -10.2
+      }
+     ]
+    },
+    {
+     "peak": "2025-02-19",
+     "low": "2025-04-08",
+     "drop": -18.9,
+     "alarms": [
+      {
+       "scenario": "growth_scare_carry_unwind",
+       "start": "2025-04-07",
+       "alreadyDown": -17.6
+      }
+     ]
+    },
+    {
+     "peak": "2026-10-06",
+     "low": "2026-12-15",
+     "drop": -11.8,
+     "alarms": []
+    }
+   ],
+   "summary": {
+    "early": 18,
+    "strict": 18,
+    "medianLead": 19,
+    "shareOn": 0.102,
+    "oneDay": 50,
+    "today": [
+     "fed_hikes_priced"
+    ],
+    "late": 11,
+    "missed": 10,
+    "already_on": 5,
+    "no_data": 0,
+    "scored": 39,
+    "earlyByChance": 6.5
+   }
+  },
+  "p95_hold3": {
+   "id": "p95_hold3",
+   "track": "95",
+   "hold": 3,
+   "level": "watch",
+   "conditions": [
+    {
+     "episode": "dash_for_cash",
+     "node": "us_yields_falling",
+     "result": "early",
+     "first": "2020-03-04",
+     "lead": 12,
+     "strict": true,
+     "chance": 0.146
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "fed_cuts_priced",
+     "result": "early",
+     "first": "2020-03-04",
+     "lead": 12,
+     "strict": true,
+     "chance": 0.131
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "yen_carry_unwind",
+     "result": "early",
+     "first": "2020-03-06",
+     "lead": 10,
+     "strict": true,
+     "chance": 0.248
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "equity_vol_shock",
+     "result": "early",
+     "first": "2020-02-26",
+     "lead": 19,
+     "strict": true,
+     "chance": 0.137
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "treasury_volatility",
+     "result": "early",
+     "first": "2020-03-09",
+     "lead": 7,
+     "strict": true,
+     "chance": 0.07
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "basis_trade_stress",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.045
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "credit_spreads_widening",
+     "result": "early",
+     "first": "2020-03-06",
+     "lead": 10,
+     "strict": true,
+     "chance": 0.104
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "fed_easing",
+     "result": "early",
+     "first": "2020-03-09",
+     "lead": 7,
+     "strict": true,
+     "chance": 0.044
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "fed_liquidity_support",
+     "result": "early",
+     "first": "2020-02-03",
+     "lead": 42,
+     "strict": true,
+     "chance": 0.127
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "fed_hikes_priced",
+     "result": "already_on",
+     "first": "2021-12-07",
+     "strict": false,
+     "chance": 0.126
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "long_end_selloff",
+     "result": "early",
+     "first": "2022-09-09",
+     "lead": 19,
+     "strict": true,
+     "chance": 0.1
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "japan_pressure",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.208
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "treasury_volatility",
+     "result": "early",
+     "first": "2022-09-05",
+     "lead": 23,
+     "strict": true,
+     "chance": 0.056
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "credit_spreads_widening",
+     "result": "early",
+     "first": "2022-09-07",
+     "lead": 21,
+     "strict": false,
+     "chance": 0.083
+    },
+    {
+     "episode": "svb",
+     "node": "us_yields_falling",
+     "result": "late",
+     "first": "2023-03-22",
+     "lead": -9,
+     "strict": false,
+     "chance": 0.1
+    },
+    {
+     "episode": "svb",
+     "node": "fed_cuts_priced",
+     "result": "late",
+     "first": "2023-03-27",
+     "lead": -14,
+     "strict": false,
+     "chance": 0.09
+    },
+    {
+     "episode": "svb",
+     "node": "treasury_volatility",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.046
+    },
+    {
+     "episode": "svb",
+     "node": "equity_vol_shock",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.089
+    },
+    {
+     "episode": "svb",
+     "node": "credit_spreads_widening",
+     "result": "late",
+     "first": "2023-03-17",
+     "lead": -4,
+     "strict": false,
+     "chance": 0.067
+    },
+    {
+     "episode": "svb",
+     "node": "fed_liquidity_support",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.092
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "labor_weakening",
+     "result": "already_on",
+     "first": "2024-04-12",
+     "strict": false,
+     "chance": 0.034
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "fed_cuts_priced",
+     "result": "already_on",
+     "first": "2024-06-06",
+     "strict": false,
+     "chance": 0.133
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "us_yields_falling",
+     "result": "late",
+     "first": "2024-08-07",
+     "lead": -2,
+     "strict": false,
+     "chance": 0.148
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "yen_carry_unwind",
+     "result": "early",
+     "first": "2024-07-25",
+     "lead": 11,
+     "strict": true,
+     "chance": 0.252
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "equity_vol_shock",
+     "result": "late",
+     "first": "2024-08-07",
+     "lead": -2,
+     "strict": false,
+     "chance": 0.14
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "credit_spreads_widening",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.106
+    },
+    {
+     "episode": "liberation_day",
+     "node": "yen_carry_unwind",
+     "result": "late",
+     "first": "2025-04-11",
+     "lead": -3,
+     "strict": false,
+     "chance": 0.173
+    },
+    {
+     "episode": "liberation_day",
+     "node": "equity_vol_shock",
+     "result": "early",
+     "first": "2025-03-12",
+     "lead": 27,
+     "strict": true,
+     "chance": 0.093
+    },
+    {
+     "episode": "liberation_day",
+     "node": "long_end_selloff",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.084
+    },
+    {
+     "episode": "liberation_day",
+     "node": "treasury_volatility",
+     "result": "late",
+     "first": "2025-04-14",
+     "lead": -6,
+     "strict": false,
+     "chance": 0.047
+    },
+    {
+     "episode": "liberation_day",
+     "node": "basis_trade_stress",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.038
+    },
+    {
+     "episode": "liberation_day",
+     "node": "credit_spreads_widening",
+     "result": "late",
+     "first": "2025-04-09",
+     "lead": -1,
+     "strict": false,
+     "chance": 0.07
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "oil_supply_shock",
+     "result": "early",
+     "first": "2026-03-16",
+     "lead": 22,
+     "strict": true,
+     "chance": 0.179
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "refined_products_squeeze",
+     "result": "early",
+     "first": "2026-03-13",
+     "lead": 25,
+     "strict": true,
+     "chance": 0.154
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "inflation_expectations_rising",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.147
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "fed_hikes_priced",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.179
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "long_end_selloff",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.15
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "treasury_volatility",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.085
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "oil_supply_shock",
+     "result": "early",
+     "first": "2026-09-18",
+     "lead": 14,
+     "strict": true,
+     "chance": 0.124
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "refined_products_squeeze",
+     "result": "already_on",
+     "first": "2026-07-03",
+     "strict": false,
+     "chance": 0.117
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "inflation_expectations_rising",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.11
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "fed_hikes_priced",
+     "result": "already_on",
+     "first": "2026-07-03",
+     "strict": false,
+     "chance": 0.134
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "long_end_selloff",
+     "result": "late",
+     "first": "2026-10-07",
+     "lead": -5,
+     "strict": false,
+     "chance": 0.108
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "treasury_volatility",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.06
+    }
+   ],
+   "nodes": {
+    "oil_supply_shock": {
+     "usableDays": 3585,
+     "shareOn": 0.085,
+     "runs": 13,
+     "runsPerYear": 0.9,
+     "oneDay": 1
+    },
+    "refined_products_squeeze": {
+     "usableDays": 3585,
+     "shareOn": 0.11,
+     "runs": 14,
+     "runsPerYear": 1,
+     "oneDay": 1
+    },
+    "inflation_expectations_rising": {
+     "usableDays": 3585,
+     "shareOn": 0.066,
+     "runs": 12,
+     "runsPerYear": 0.9,
+     "oneDay": 1
+    },
+    "fed_hikes_priced": {
+     "usableDays": 3585,
+     "shareOn": 0.263,
+     "runs": 18,
+     "runsPerYear": 1.3,
+     "oneDay": 2
+    },
+    "fed_cuts_priced": {
+     "usableDays": 3585,
+     "shareOn": 0.109,
+     "runs": 16,
+     "runsPerYear": 1.2,
+     "oneDay": 3
+    },
+    "long_end_selloff": {
+     "usableDays": 3585,
+     "shareOn": 0.03,
+     "runs": 12,
+     "runsPerYear": 0.9,
+     "oneDay": 2
+    },
+    "us_yields_falling": {
+     "usableDays": 3585,
+     "shareOn": 0.024,
+     "runs": 16,
+     "runsPerYear": 1.2,
+     "oneDay": 6
+    },
+    "japan_pressure": {
+     "usableDays": 3585,
+     "shareOn": 0.074,
+     "runs": 26,
+     "runsPerYear": 1.9,
+     "oneDay": 1
+    },
+    "yen_carry_unwind": {
+     "usableDays": 3585,
+     "shareOn": 0.028,
+     "runs": 26,
+     "runsPerYear": 1.9,
+     "oneDay": 7
+    },
+    "treasury_volatility": {
+     "usableDays": 3585,
+     "shareOn": 0.053,
+     "runs": 7,
+     "runsPerYear": 0.5,
+     "oneDay": 2
+    },
+    "basis_trade_stress": {
+     "usableDays": 1923,
+     "shareOn": 0.013,
+     "runs": 4,
+     "runsPerYear": 0.5,
+     "oneDay": 2
+    },
+    "credit_spreads_widening": {
+     "usableDays": 3585,
+     "shareOn": 0.054,
+     "runs": 10,
+     "runsPerYear": 0.7,
+     "oneDay": 0
+    },
+    "ai_refinancing_stress": {
+     "usableDays": 393,
+     "shareOn": 0.097,
+     "runs": 4,
+     "runsPerYear": 2.7,
+     "oneDay": 1
+    },
+    "equity_vol_shock": {
+     "usableDays": 3585,
+     "shareOn": 0.023,
+     "runs": 13,
+     "runsPerYear": 0.9,
+     "oneDay": 4
+    },
+    "labor_weakening": {
+     "usableDays": 3528,
+     "shareOn": 0.171,
+     "runs": 3,
+     "runsPerYear": 0.2,
+     "oneDay": 0
+    },
+    "fed_liquidity_support": {
+     "usableDays": 3585,
+     "shareOn": 0.225,
+     "runs": 15,
+     "runsPerYear": 1.1,
+     "oneDay": 0
+    },
+    "fed_easing": {
+     "usableDays": 3585,
+     "shareOn": 0.127,
+     "runs": 4,
+     "runsPerYear": 0.3,
+     "oneDay": 0
+    },
+    "stagflation": {
+     "usableDays": 3528,
+     "shareOn": 0.022,
+     "runs": 2,
+     "runsPerYear": 0.1,
+     "oneDay": 0
+    }
+   },
+   "scenarios": {
+    "growth_scare_carry_unwind": [
+     {
+      "start": "2020-03-06",
+      "end": "2020-04-20",
+      "drop": -24.7,
+      "kind": "episode",
+      "episode": "dash_for_cash",
+      "before": -8.4
+     },
+     {
+      "start": "2024-08-07",
+      "end": "2024-08-07",
+      "drop": 0,
+      "kind": "episode",
+      "episode": "yen_carry_2024",
+      "before": -2.8
+     },
+     {
+      "start": "2025-04-09",
+      "end": "2025-04-16",
+      "drop": -5.5,
+      "kind": "episode",
+      "episode": "liberation_day",
+      "before": -9.4
+     }
+    ],
+    "oil_shock_inflation": [
+     {
+      "start": "2022-03-10",
+      "end": "2022-03-30",
+      "drop": -6.3,
+      "kind": "other_stress",
+      "before": -8.9
+     },
+     {
+      "start": "2022-05-04",
+      "end": "2022-05-24",
+      "drop": -14.7,
+      "kind": "other_stress",
+      "before": -0.7
+     },
+     {
+      "start": "2022-07-11",
+      "end": "2022-07-11",
+      "drop": -1.7,
+      "kind": "false",
+      "before": -1.9
+     }
+    ]
+   },
+   "falls": [
+    {
+     "peak": "2015-05-21",
+     "low": "2016-02-11",
+     "drop": -14.2,
+     "alarms": []
+    },
+    {
+     "peak": "2018-01-26",
+     "low": "2018-02-08",
+     "drop": -10.2,
+     "alarms": []
+    },
+    {
+     "peak": "2018-09-20",
+     "low": "2018-12-24",
+     "drop": -19.8,
+     "alarms": []
+    },
+    {
+     "peak": "2020-02-19",
+     "low": "2020-03-23",
+     "drop": -33.9,
+     "alarms": [
+      {
+       "scenario": "growth_scare_carry_unwind",
+       "start": "2020-03-06",
+       "alreadyDown": -12.2
+      }
+     ]
+    },
+    {
+     "peak": "2022-01-03",
+     "low": "2022-10-12",
+     "drop": -25.4,
+     "alarms": [
+      {
+       "scenario": "oil_shock_inflation",
+       "start": "2022-03-10",
+       "alreadyDown": -11.2
+      },
+      {
+       "scenario": "oil_shock_inflation",
+       "start": "2022-05-04",
+       "alreadyDown": -10.3
+      },
+      {
+       "scenario": "oil_shock_inflation",
+       "start": "2022-07-11",
+       "alreadyDown": -19.6
+      }
+     ]
+    },
+    {
+     "peak": "2025-02-19",
+     "low": "2025-04-08",
+     "drop": -18.9,
+     "alarms": []
+    },
+    {
+     "peak": "2026-10-06",
+     "low": "2026-12-15",
+     "drop": -11.8,
+     "alarms": []
+    }
+   ],
+   "summary": {
+    "early": 16,
+    "strict": 15,
+    "medianLead": 14,
+    "shareOn": 0.087,
+    "oneDay": 33,
+    "today": [
+     "fed_hikes_priced"
+    ],
+    "late": 9,
+    "missed": 14,
+    "already_on": 5,
+    "no_data": 0,
+    "scored": 39,
+    "earlyByChance": 4.4
+   }
+  },
+  "stress_hold1": {
+   "id": "stress_hold1",
+   "track": "85",
+   "hold": 1,
+   "level": "stress",
+   "conditions": [
+    {
+     "episode": "dash_for_cash",
+     "node": "us_yields_falling",
+     "result": "early",
+     "first": "2020-02-03",
+     "lead": 42,
+     "strict": true,
+     "chance": 0.202
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "fed_cuts_priced",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.042
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "yen_carry_unwind",
+     "result": "early",
+     "first": "2020-03-04",
+     "lead": 12,
+     "strict": true,
+     "chance": 0.35
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "equity_vol_shock",
+     "result": "early",
+     "first": "2020-02-24",
+     "lead": 21,
+     "strict": true,
+     "chance": 0.179
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "treasury_volatility",
+     "result": "early",
+     "first": "2020-02-28",
+     "lead": 17,
+     "strict": true,
+     "chance": 0.141
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "basis_trade_stress",
+     "result": "late",
+     "first": "2020-03-17",
+     "lead": -1,
+     "strict": false,
+     "chance": 0.059
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "credit_spreads_widening",
+     "result": "early",
+     "first": "2020-03-04",
+     "lead": 12,
+     "strict": true,
+     "chance": 0.139
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "fed_easing",
+     "result": "early",
+     "first": "2020-03-05",
+     "lead": 11,
+     "strict": true,
+     "chance": 0.045
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "fed_liquidity_support",
+     "result": "late",
+     "first": "2020-03-19",
+     "lead": -3,
+     "strict": false,
+     "chance": 0.076
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "fed_hikes_priced",
+     "result": "early",
+     "first": "2022-08-25",
+     "lead": 34,
+     "strict": true,
+     "chance": 0.037
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "long_end_selloff",
+     "result": "early",
+     "first": "2022-08-30",
+     "lead": 29,
+     "strict": true,
+     "chance": 0.194
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "japan_pressure",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.235
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "treasury_volatility",
+     "result": "early",
+     "first": "2022-09-01",
+     "lead": 27,
+     "strict": true,
+     "chance": 0.113
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "credit_spreads_widening",
+     "result": "early",
+     "first": "2022-09-05",
+     "lead": 23,
+     "strict": true,
+     "chance": 0.112
+    },
+    {
+     "episode": "svb",
+     "node": "us_yields_falling",
+     "result": "late",
+     "first": "2023-03-20",
+     "lead": -7,
+     "strict": false,
+     "chance": 0.138
+    },
+    {
+     "episode": "svb",
+     "node": "fed_cuts_priced",
+     "result": "late",
+     "first": "2023-03-24",
+     "lead": -11,
+     "strict": false,
+     "chance": 0.029
+    },
+    {
+     "episode": "svb",
+     "node": "treasury_volatility",
+     "result": "late",
+     "first": "2023-03-13",
+     "lead": 0,
+     "strict": false,
+     "chance": 0.092
+    },
+    {
+     "episode": "svb",
+     "node": "equity_vol_shock",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.119
+    },
+    {
+     "episode": "svb",
+     "node": "credit_spreads_widening",
+     "result": "late",
+     "first": "2023-03-15",
+     "lead": -2,
+     "strict": false,
+     "chance": 0.091
+    },
+    {
+     "episode": "svb",
+     "node": "fed_liquidity_support",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.049
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "labor_weakening",
+     "result": "late",
+     "first": "2024-08-12",
+     "lead": -7,
+     "strict": false,
+     "chance": 0.023
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "fed_cuts_priced",
+     "result": "early",
+     "first": "2024-08-01",
+     "lead": 4,
+     "strict": true,
+     "chance": 0.042
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "us_yields_falling",
+     "result": "late",
+     "first": "2024-08-05",
+     "lead": 0,
+     "strict": false,
+     "chance": 0.206
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "yen_carry_unwind",
+     "result": "early",
+     "first": "2024-07-17",
+     "lead": 19,
+     "strict": true,
+     "chance": 0.355
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "equity_vol_shock",
+     "result": "late",
+     "first": "2024-08-05",
+     "lead": 0,
+     "strict": false,
+     "chance": 0.182
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "credit_spreads_widening",
+     "result": "late",
+     "first": "2024-08-07",
+     "lead": -2,
+     "strict": false,
+     "chance": 0.142
+    },
+    {
+     "episode": "liberation_day",
+     "node": "yen_carry_unwind",
+     "result": "late",
+     "first": "2025-04-09",
+     "lead": -1,
+     "strict": false,
+     "chance": 0.243
+    },
+    {
+     "episode": "liberation_day",
+     "node": "equity_vol_shock",
+     "result": "early",
+     "first": "2025-04-04",
+     "lead": 4,
+     "strict": true,
+     "chance": 0.123
+    },
+    {
+     "episode": "liberation_day",
+     "node": "long_end_selloff",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.164
+    },
+    {
+     "episode": "liberation_day",
+     "node": "treasury_volatility",
+     "result": "late",
+     "first": "2025-04-08",
+     "lead": 0,
+     "strict": false,
+     "chance": 0.096
+    },
+    {
+     "episode": "liberation_day",
+     "node": "basis_trade_stress",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.045
+    },
+    {
+     "episode": "liberation_day",
+     "node": "credit_spreads_widening",
+     "result": "early",
+     "first": "2025-04-07",
+     "lead": 1,
+     "strict": true,
+     "chance": 0.095
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "oil_supply_shock",
+     "result": "early",
+     "first": "2026-03-12",
+     "lead": 26,
+     "strict": true,
+     "chance": 0.19
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "refined_products_squeeze",
+     "result": "early",
+     "first": "2026-03-11",
+     "lead": 27,
+     "strict": true,
+     "chance": 0.189
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "inflation_expectations_rising",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.161
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "fed_hikes_priced",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.048
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "long_end_selloff",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.279
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "treasury_volatility",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.173
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "oil_supply_shock",
+     "result": "early",
+     "first": "2026-09-16",
+     "lead": 16,
+     "strict": true,
+     "chance": 0.134
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "refined_products_squeeze",
+     "result": "already_on",
+     "first": "2026-07-01",
+     "strict": false,
+     "chance": 0.144
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "inflation_expectations_rising",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.12
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "fed_hikes_priced",
+     "result": "early",
+     "first": "2026-09-14",
+     "lead": 18,
+     "strict": true,
+     "chance": 0.039
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "long_end_selloff",
+     "result": "late",
+     "first": "2026-10-05",
+     "lead": -3,
+     "strict": false,
+     "chance": 0.207
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "treasury_volatility",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.122
+    }
+   ],
+   "nodes": {
+    "oil_supply_shock": {
+     "usableDays": 3585,
+     "shareOn": 0.098,
+     "runs": 15,
+     "runsPerYear": 1.1,
+     "oneDay": 2
+    },
+    "refined_products_squeeze": {
+     "usableDays": 3585,
+     "shareOn": 0.128,
+     "runs": 19,
+     "runsPerYear": 1.4,
+     "oneDay": 3
+    },
+    "inflation_expectations_rising": {
+     "usableDays": 3585,
+     "shareOn": 0.079,
+     "runs": 14,
+     "runsPerYear": 1,
+     "oneDay": 3
+    },
+    "fed_hikes_priced": {
+     "usableDays": 3585,
+     "shareOn": 0.053,
+     "runs": 5,
+     "runsPerYear": 0.4,
+     "oneDay": 1
+    },
+    "fed_cuts_priced": {
+     "usableDays": 3585,
+     "shareOn": 0.022,
+     "runs": 5,
+     "runsPerYear": 0.4,
+     "oneDay": 0
+    },
+    "long_end_selloff": {
+     "usableDays": 3585,
+     "shareOn": 0.051,
+     "runs": 24,
+     "runsPerYear": 1.7,
+     "oneDay": 6
+    },
+    "us_yields_falling": {
+     "usableDays": 3585,
+     "shareOn": 0.038,
+     "runs": 22,
+     "runsPerYear": 1.6,
+     "oneDay": 3
+    },
+    "japan_pressure": {
+     "usableDays": 3585,
+     "shareOn": 0.1,
+     "runs": 31,
+     "runsPerYear": 2.3,
+     "oneDay": 6
+    },
+    "yen_carry_unwind": {
+     "usableDays": 3585,
+     "shareOn": 0.057,
+     "runs": 35,
+     "runsPerYear": 2.5,
+     "oneDay": 4
+    },
+    "treasury_volatility": {
+     "usableDays": 3585,
+     "shareOn": 0.066,
+     "runs": 15,
+     "runsPerYear": 1.1,
+     "oneDay": 4
+    },
+    "basis_trade_stress": {
+     "usableDays": 1923,
+     "shareOn": 0.007,
+     "runs": 5,
+     "runsPerYear": 0.7,
+     "oneDay": 2
+    },
+    "credit_spreads_widening": {
+     "usableDays": 3585,
+     "shareOn": 0.062,
+     "runs": 14,
+     "runsPerYear": 1,
+     "oneDay": 4
+    },
+    "ai_refinancing_stress": {
+     "usableDays": 393,
+     "shareOn": 0.069,
+     "runs": 5,
+     "runsPerYear": 3.3,
+     "oneDay": 1
+    },
+    "equity_vol_shock": {
+     "usableDays": 3585,
+     "shareOn": 0.021,
+     "runs": 17,
+     "runsPerYear": 1.2,
+     "oneDay": 6
+    },
+    "labor_weakening": {
+     "usableDays": 3528,
+     "shareOn": 0.092,
+     "runs": 2,
+     "runsPerYear": 0.1,
+     "oneDay": 0
+    },
+    "fed_liquidity_support": {
+     "usableDays": 3585,
+     "shareOn": 0.032,
+     "runs": 7,
+     "runsPerYear": 0.5,
+     "oneDay": 0
+    },
+    "fed_easing": {
+     "usableDays": 3585,
+     "shareOn": 0.086,
+     "runs": 4,
+     "runsPerYear": 0.3,
+     "oneDay": 0
+    },
+    "stagflation": {
+     "usableDays": 3528,
+     "shareOn": 0,
+     "runs": 0,
+     "runsPerYear": 0,
+     "oneDay": 0
+    }
+   },
+   "scenarios": {
+    "growth_scare_carry_unwind": [
+     {
+      "start": "2020-03-04",
+      "end": "2020-03-31",
+      "drop": -28.5,
+      "kind": "episode",
+      "episode": "dash_for_cash",
+      "before": -3.2
+     },
+     {
+      "start": "2023-03-24",
+      "end": "2023-03-24",
+      "drop": 0,
+      "kind": "episode",
+      "episode": "svb",
+      "before": -1.2
+     },
+     {
+      "start": "2024-08-05",
+      "end": "2024-08-07",
+      "drop": 0,
+      "kind": "episode",
+      "episode": "yen_carry_2024",
+      "before": -3.1
+     }
+    ],
+    "oil_shock_inflation": [
+     {
+      "start": "2022-03-08",
+      "end": "2022-07-11",
+      "drop": -1.1,
+      "kind": "false",
+      "before": -10.8
+     },
+     {
+      "start": "2022-10-25",
+      "end": "2022-10-25",
+      "drop": -3.6,
+      "kind": "episode",
+      "episode": "uk_gilt_crisis",
+      "before": -4.9
+     }
+    ]
+   },
+   "falls": [
+    {
+     "peak": "2015-05-21",
+     "low": "2016-02-11",
+     "drop": -14.2,
+     "alarms": []
+    },
+    {
+     "peak": "2018-01-26",
+     "low": "2018-02-08",
+     "drop": -10.2,
+     "alarms": []
+    },
+    {
+     "peak": "2018-09-20",
+     "low": "2018-12-24",
+     "drop": -19.8,
+     "alarms": []
+    },
+    {
+     "peak": "2020-02-19",
+     "low": "2020-03-23",
+     "drop": -33.9,
+     "alarms": [
+      {
+       "scenario": "growth_scare_carry_unwind",
+       "start": "2020-03-04",
+       "alreadyDown": -7.6
+      }
+     ]
+    },
+    {
+     "peak": "2022-01-03",
+     "low": "2022-10-12",
+     "drop": -25.4,
+     "alarms": [
+      {
+       "scenario": "oil_shock_inflation",
+       "start": "2022-03-08",
+       "alreadyDown": -13
+      }
+     ]
+    },
+    {
+     "peak": "2025-02-19",
+     "low": "2025-04-08",
+     "drop": -18.9,
+     "alarms": []
+    },
+    {
+     "peak": "2026-10-06",
+     "low": "2026-12-15",
+     "drop": -11.8,
+     "alarms": []
+    }
+   ],
+   "summary": {
+    "early": 18,
+    "strict": 18,
+    "medianLead": 18,
+    "shareOn": 0.059,
+    "oneDay": 45,
+    "today": [],
+    "late": 13,
+    "missed": 12,
+    "already_on": 1,
+    "no_data": 0,
+    "scored": 43,
+    "earlyByChance": 5.8
+   }
+  },
+  "stress_hold3": {
+   "id": "stress_hold3",
+   "track": "85",
+   "hold": 3,
+   "level": "stress",
+   "conditions": [
+    {
+     "episode": "dash_for_cash",
+     "node": "us_yields_falling",
+     "result": "early",
+     "first": "2020-03-04",
+     "lead": 12,
+     "strict": true,
+     "chance": 0.146
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "fed_cuts_priced",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.037
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "yen_carry_unwind",
+     "result": "early",
+     "first": "2020-03-06",
+     "lead": 10,
+     "strict": true,
+     "chance": 0.248
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "equity_vol_shock",
+     "result": "early",
+     "first": "2020-02-26",
+     "lead": 19,
+     "strict": true,
+     "chance": 0.077
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "treasury_volatility",
+     "result": "early",
+     "first": "2020-03-09",
+     "lead": 7,
+     "strict": true,
+     "chance": 0.07
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "basis_trade_stress",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.013
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "credit_spreads_widening",
+     "result": "early",
+     "first": "2020-03-06",
+     "lead": 10,
+     "strict": true,
+     "chance": 0.104
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "fed_easing",
+     "result": "early",
+     "first": "2020-03-09",
+     "lead": 7,
+     "strict": true,
+     "chance": 0.044
+    },
+    {
+     "episode": "dash_for_cash",
+     "node": "fed_liquidity_support",
+     "result": "late",
+     "first": "2020-03-23",
+     "lead": -7,
+     "strict": false,
+     "chance": 0.076
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "fed_hikes_priced",
+     "result": "early",
+     "first": "2022-08-29",
+     "lead": 30,
+     "strict": true,
+     "chance": 0.029
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "long_end_selloff",
+     "result": "early",
+     "first": "2022-09-09",
+     "lead": 19,
+     "strict": true,
+     "chance": 0.1
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "japan_pressure",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.208
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "treasury_volatility",
+     "result": "early",
+     "first": "2022-09-05",
+     "lead": 23,
+     "strict": true,
+     "chance": 0.056
+    },
+    {
+     "episode": "uk_gilt_crisis",
+     "node": "credit_spreads_widening",
+     "result": "early",
+     "first": "2022-09-07",
+     "lead": 21,
+     "strict": false,
+     "chance": 0.083
+    },
+    {
+     "episode": "svb",
+     "node": "us_yields_falling",
+     "result": "late",
+     "first": "2023-03-22",
+     "lead": -9,
+     "strict": false,
+     "chance": 0.1
+    },
+    {
+     "episode": "svb",
+     "node": "fed_cuts_priced",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.025
+    },
+    {
+     "episode": "svb",
+     "node": "treasury_volatility",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.046
+    },
+    {
+     "episode": "svb",
+     "node": "equity_vol_shock",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.049
+    },
+    {
+     "episode": "svb",
+     "node": "credit_spreads_widening",
+     "result": "late",
+     "first": "2023-03-17",
+     "lead": -4,
+     "strict": false,
+     "chance": 0.067
+    },
+    {
+     "episode": "svb",
+     "node": "fed_liquidity_support",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.049
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "labor_weakening",
+     "result": "late",
+     "first": "2024-08-14",
+     "lead": -9,
+     "strict": false,
+     "chance": 0.023
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "fed_cuts_priced",
+     "result": "late",
+     "first": "2024-08-05",
+     "lead": 0,
+     "strict": false,
+     "chance": 0.038
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "us_yields_falling",
+     "result": "late",
+     "first": "2024-08-07",
+     "lead": -2,
+     "strict": false,
+     "chance": 0.148
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "yen_carry_unwind",
+     "result": "early",
+     "first": "2024-07-25",
+     "lead": 11,
+     "strict": true,
+     "chance": 0.252
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "equity_vol_shock",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.079
+    },
+    {
+     "episode": "yen_carry_2024",
+     "node": "credit_spreads_widening",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.106
+    },
+    {
+     "episode": "liberation_day",
+     "node": "yen_carry_unwind",
+     "result": "late",
+     "first": "2025-04-11",
+     "lead": -3,
+     "strict": false,
+     "chance": 0.173
+    },
+    {
+     "episode": "liberation_day",
+     "node": "equity_vol_shock",
+     "result": "late",
+     "first": "2025-04-08",
+     "lead": 0,
+     "strict": false,
+     "chance": 0.051
+    },
+    {
+     "episode": "liberation_day",
+     "node": "long_end_selloff",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.084
+    },
+    {
+     "episode": "liberation_day",
+     "node": "treasury_volatility",
+     "result": "late",
+     "first": "2025-04-14",
+     "lead": -6,
+     "strict": false,
+     "chance": 0.047
+    },
+    {
+     "episode": "liberation_day",
+     "node": "basis_trade_stress",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.013
+    },
+    {
+     "episode": "liberation_day",
+     "node": "credit_spreads_widening",
+     "result": "late",
+     "first": "2025-04-09",
+     "lead": -1,
+     "strict": false,
+     "chance": 0.07
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "oil_supply_shock",
+     "result": "early",
+     "first": "2026-03-16",
+     "lead": 22,
+     "strict": true,
+     "chance": 0.179
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "refined_products_squeeze",
+     "result": "early",
+     "first": "2026-03-13",
+     "lead": 25,
+     "strict": true,
+     "chance": 0.154
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "inflation_expectations_rising",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.147
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "fed_hikes_priced",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.044
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "long_end_selloff",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.15
+    },
+    {
+     "episode": "hormuz_closure",
+     "node": "treasury_volatility",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.085
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "oil_supply_shock",
+     "result": "early",
+     "first": "2026-09-18",
+     "lead": 14,
+     "strict": true,
+     "chance": 0.124
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "refined_products_squeeze",
+     "result": "already_on",
+     "first": "2026-07-03",
+     "strict": false,
+     "chance": 0.117
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "inflation_expectations_rising",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.11
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "fed_hikes_priced",
+     "result": "early",
+     "first": "2026-09-16",
+     "lead": 16,
+     "strict": true,
+     "chance": 0.031
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "long_end_selloff",
+     "result": "late",
+     "first": "2026-10-07",
+     "lead": -5,
+     "strict": false,
+     "chance": 0.108
+    },
+    {
+     "episode": "october_2026_oil_peak",
+     "node": "treasury_volatility",
+     "result": "missed",
+     "strict": false,
+     "chance": 0.06
+    }
+   ],
+   "nodes": {
+    "oil_supply_shock": {
+     "usableDays": 3585,
+     "shareOn": 0.085,
+     "runs": 13,
+     "runsPerYear": 0.9,
+     "oneDay": 1
+    },
+    "refined_products_squeeze": {
+     "usableDays": 3585,
+     "shareOn": 0.11,
+     "runs": 14,
+     "runsPerYear": 1,
+     "oneDay": 1
+    },
+    "inflation_expectations_rising": {
+     "usableDays": 3585,
+     "shareOn": 0.066,
+     "runs": 12,
+     "runsPerYear": 0.9,
+     "oneDay": 1
+    },
+    "fed_hikes_priced": {
+     "usableDays": 3585,
+     "shareOn": 0.05,
+     "runs": 4,
+     "runsPerYear": 0.3,
+     "oneDay": 1
+    },
+    "fed_cuts_priced": {
+     "usableDays": 3585,
+     "shareOn": 0.017,
+     "runs": 4,
+     "runsPerYear": 0.3,
+     "oneDay": 0
+    },
+    "long_end_selloff": {
+     "usableDays": 3585,
+     "shareOn": 0.03,
+     "runs": 12,
+     "runsPerYear": 0.9,
+     "oneDay": 2
+    },
+    "us_yields_falling": {
+     "usableDays": 3585,
+     "shareOn": 0.024,
+     "runs": 16,
+     "runsPerYear": 1.2,
+     "oneDay": 6
+    },
+    "japan_pressure": {
+     "usableDays": 3585,
+     "shareOn": 0.074,
+     "runs": 26,
+     "runsPerYear": 1.9,
+     "oneDay": 1
+    },
+    "yen_carry_unwind": {
+     "usableDays": 3585,
+     "shareOn": 0.028,
+     "runs": 26,
+     "runsPerYear": 1.9,
+     "oneDay": 7
+    },
+    "treasury_volatility": {
+     "usableDays": 3585,
+     "shareOn": 0.053,
+     "runs": 7,
+     "runsPerYear": 0.5,
+     "oneDay": 2
+    },
+    "basis_trade_stress": {
+     "usableDays": 1923,
+     "shareOn": 0.002,
+     "runs": 2,
+     "runsPerYear": 0.3,
+     "oneDay": 1
+    },
+    "credit_spreads_widening": {
+     "usableDays": 3585,
+     "shareOn": 0.054,
+     "runs": 10,
+     "runsPerYear": 0.7,
+     "oneDay": 0
+    },
+    "ai_refinancing_stress": {
+     "usableDays": 393,
+     "shareOn": 0.02,
+     "runs": 4,
+     "runsPerYear": 2.7,
+     "oneDay": 1
+    },
+    "equity_vol_shock": {
+     "usableDays": 3585,
+     "shareOn": 0.012,
+     "runs": 7,
+     "runsPerYear": 0.5,
+     "oneDay": 0
+    },
+    "labor_weakening": {
+     "usableDays": 3528,
+     "shareOn": 0.091,
+     "runs": 2,
+     "runsPerYear": 0.1,
+     "oneDay": 0
+    },
+    "fed_liquidity_support": {
+     "usableDays": 3585,
+     "shareOn": 0.028,
+     "runs": 7,
+     "runsPerYear": 0.5,
+     "oneDay": 0
+    },
+    "fed_easing": {
+     "usableDays": 3585,
+     "shareOn": 0.084,
+     "runs": 4,
+     "runsPerYear": 0.3,
+     "oneDay": 0
+    },
+    "stagflation": {
+     "usableDays": 3528,
+     "shareOn": 0,
+     "runs": 0,
+     "runsPerYear": 0,
+     "oneDay": 0
+    }
+   },
+   "scenarios": {
+    "growth_scare_carry_unwind": [
+     {
+      "start": "2020-03-06",
+      "end": "2020-03-31",
+      "drop": -24.7,
+      "kind": "episode",
+      "episode": "dash_for_cash",
+      "before": -8.4
+     }
+    ],
+    "oil_shock_inflation": [
+     {
+      "start": "2022-03-10",
+      "end": "2022-03-30",
+      "drop": -6.3,
+      "kind": "other_stress",
+      "before": -8.9
+     },
+     {
+      "start": "2022-05-04",
+      "end": "2022-05-24",
+      "drop": -14.7,
+      "kind": "other_stress",
+      "before": -0.7
+     },
+     {
+      "start": "2022-07-11",
+      "end": "2022-07-11",
+      "drop": -1.7,
+      "kind": "false",
+      "before": -1.9
+     }
+    ]
+   },
+   "falls": [
+    {
+     "peak": "2015-05-21",
+     "low": "2016-02-11",
+     "drop": -14.2,
+     "alarms": []
+    },
+    {
+     "peak": "2018-01-26",
+     "low": "2018-02-08",
+     "drop": -10.2,
+     "alarms": []
+    },
+    {
+     "peak": "2018-09-20",
+     "low": "2018-12-24",
+     "drop": -19.8,
+     "alarms": []
+    },
+    {
+     "peak": "2020-02-19",
+     "low": "2020-03-23",
+     "drop": -33.9,
+     "alarms": [
+      {
+       "scenario": "growth_scare_carry_unwind",
+       "start": "2020-03-06",
+       "alreadyDown": -12.2
+      }
+     ]
+    },
+    {
+     "peak": "2022-01-03",
+     "low": "2022-10-12",
+     "drop": -25.4,
+     "alarms": [
+      {
+       "scenario": "oil_shock_inflation",
+       "start": "2022-03-10",
+       "alreadyDown": -11.2
+      },
+      {
+       "scenario": "oil_shock_inflation",
+       "start": "2022-05-04",
+       "alreadyDown": -10.3
+      },
+      {
+       "scenario": "oil_shock_inflation",
+       "start": "2022-07-11",
+       "alreadyDown": -19.6
+      }
+     ]
+    },
+    {
+     "peak": "2025-02-19",
+     "low": "2025-04-08",
+     "drop": -18.9,
+     "alarms": []
+    },
+    {
+     "peak": "2026-10-06",
+     "low": "2026-12-15",
+     "drop": -11.8,
+     "alarms": []
+    }
+   ],
+   "summary": {
+    "early": 15,
+    "strict": 14,
+    "medianLead": 16,
+    "shareOn": 0.046,
+    "oneDay": 24,
+    "today": [],
+    "late": 11,
+    "missed": 17,
+    "already_on": 1,
+    "no_data": 0,
+    "scored": 43,
+    "earlyByChance": 3.9
+   }
+  }
+ },
+ "links": [
+  {
+   "scenario": "growth_scare_carry_unwind",
+   "from": "labor_weakening",
+   "to": "fed_cuts_priced",
+   "lag": [
+    0,
+    30
+   ],
+   "causes": 1,
+   "followed": 0,
+   "usual": 0.07
+  },
+  {
+   "scenario": "growth_scare_carry_unwind",
+   "from": "fed_cuts_priced",
+   "to": "us_yields_falling",
+   "lag": [
+    0,
+    20
+   ],
+   "causes": 9,
+   "followed": 7,
+   "usual": 0.161
+  },
+  {
+   "scenario": "growth_scare_carry_unwind",
+   "from": "us_yields_falling",
+   "to": "yen_carry_unwind",
+   "lag": [
+    0,
+    20
+   ],
+   "causes": 22,
+   "followed": 10,
+   "usual": 0.31
+  },
+  {
+   "scenario": "growth_scare_carry_unwind",
+   "from": "yen_carry_unwind",
+   "to": "equity_vol_shock",
+   "lag": [
+    0,
+    10
+   ],
+   "causes": 57,
+   "followed": 13,
+   "usual": 0.135
+  },
+  {
+   "scenario": "growth_scare_carry_unwind",
+   "from": "equity_vol_shock",
+   "to": "credit_spreads_widening",
+   "lag": [
+    0,
+    30
+   ],
+   "causes": 41,
+   "followed": 21,
+   "usual": 0.201
+  },
+  {
+   "scenario": "growth_scare_carry_unwind",
+   "from": "equity_vol_shock",
+   "to": "fed_easing",
+   "lag": [
+    0,
+    60
+   ],
+   "causes": 42,
+   "followed": 2,
+   "usual": 0.051
+  },
+  {
+   "scenario": "oil_shock_inflation",
+   "from": "oil_supply_shock",
+   "to": "refined_products_squeeze",
+   "lag": [
+    0,
+    30
+   ],
+   "causes": 21,
+   "followed": 2,
+   "usual": 0.195
+  },
+  {
+   "scenario": "oil_shock_inflation",
+   "from": "refined_products_squeeze",
+   "to": "inflation_expectations_rising",
+   "lag": [
+    5,
+    60
+   ],
+   "causes": 23,
+   "followed": 6,
+   "usual": 0.358
+  },
+  {
+   "scenario": "oil_shock_inflation",
+   "from": "inflation_expectations_rising",
+   "to": "fed_hikes_priced",
+   "lag": [
+    0,
+    45
+   ],
+   "causes": 28,
+   "followed": 5,
+   "usual": 0.15
+  },
+  {
+   "scenario": "oil_shock_inflation",
+   "from": "fed_hikes_priced",
+   "to": "long_end_selloff",
+   "lag": [
+    0,
+    30
+   ],
+   "causes": 11,
+   "followed": 2,
+   "usual": 0.335
+  },
+  {
+   "scenario": "oil_shock_inflation",
+   "from": "long_end_selloff",
+   "to": "japan_pressure",
+   "lag": [
+    5,
+    60
+   ],
+   "causes": 39,
+   "followed": 20,
+   "usual": 0.491
+  },
+  {
+   "scenario": "oil_shock_inflation",
+   "from": "japan_pressure",
+   "to": "treasury_volatility",
+   "lag": [
+    0,
+    30
+   ],
+   "causes": 39,
+   "followed": 5,
+   "usual": 0.185
+  },
+  {
+   "scenario": "oil_shock_inflation",
+   "from": "treasury_volatility",
+   "to": "basis_trade_stress",
+   "lag": [
+    0,
+    15
+   ],
+   "causes": 20,
+   "followed": 1,
+   "usual": 0.043
+  },
+  {
+   "scenario": "oil_shock_inflation",
+   "from": "basis_trade_stress",
+   "to": "credit_spreads_widening",
+   "lag": [
+    0,
+    30
+   ],
+   "causes": 6,
+   "followed": 0,
+   "usual": 0.21
+  },
+  {
+   "scenario": "oil_shock_inflation",
+   "from": "credit_spreads_widening",
+   "to": "ai_refinancing_stress",
+   "lag": [
+    0,
+    90
+   ],
+   "causes": 1,
+   "followed": 0,
+   "usual": 0.564
+  },
+  {
+   "scenario": "oil_shock_inflation",
+   "from": "basis_trade_stress",
+   "to": "fed_liquidity_support",
+   "lag": [
+    0,
+    20
+   ],
+   "causes": 6,
+   "followed": 0,
+   "usual": 0.039
+  },
+  {
+   "scenario": "oil_shock_inflation",
+   "from": "inflation_expectations_rising",
+   "to": "stagflation",
+   "lag": [
+    90,
+    365
+   ],
+   "causes": 29,
+   "followed": 6,
+   "usual": 0.095
+  },
+  {
+   "scenario": "oil_shock_inflation",
+   "from": "credit_spreads_widening",
+   "to": "stagflation",
+   "lag": [
+    60,
+    270
+   ],
+   "causes": 29,
+   "followed": 1,
+   "usual": 0.072
+  }
+ ],
+ "forks": [
+  {
+   "id": "carry_unwind_origin",
+   "days": {
+    "us_led": 272,
+    "none": 3279,
+    "japan_led": 34
+   },
+   "episodes": {
+    "dash_for_cash": {
+     "us_led": {
+      "first": "2020-03-02",
+      "days": 12
+     }
+    },
+    "uk_gilt_crisis": {},
+    "svb": {
+     "us_led": {
+      "first": "2023-03-13",
+      "days": 10
+     }
+    },
+    "yen_carry_2024": {
+     "us_led": {
+      "first": "2024-07-15",
+      "days": 16
+     }
+    },
+    "liberation_day": {
+     "us_led": {
+      "first": "2025-03-04",
+      "days": 7
+     },
+     "japan_led": {
+      "first": "2025-03-17",
+      "days": 5
+     }
+    },
+    "hormuz_closure": {
+     "japan_led": {
+      "first": "2026-01-29",
+      "days": 7
+     },
+     "us_led": {
+      "first": "2026-02-17",
+      "days": 2
+     }
+    },
+    "october_2026_oil_peak": {
+     "japan_led": {
+      "first": "2026-09-03",
+      "days": 3
+     }
+    }
+   }
+  },
+  {
+   "id": "oil_rates_driver",
+   "days": {
+    "none": 3023,
+    "inflation_led": 534,
+    "growth_led": 28
+   },
+   "episodes": {
+    "dash_for_cash": {},
+    "uk_gilt_crisis": {},
+    "svb": {},
+    "yen_carry_2024": {
+     "inflation_led": {
+      "first": "2024-06-27",
+      "days": 5
+     }
+    },
+    "liberation_day": {
+     "inflation_led": {
+      "first": "2025-03-07",
+      "days": 3
+     }
+    },
+    "hormuz_closure": {
+     "inflation_led": {
+      "first": "2026-03-09",
+      "days": 65
+     }
+    },
+    "october_2026_oil_peak": {
+     "inflation_led": {
+      "first": "2026-08-28",
+      "days": 37
+     }
+    }
+   }
+  },
+  {
+   "id": "sell_america",
+   "days": {
+    "none": 3412,
+    "lower_us_rates": 133,
+    "leaving_us": 40
+   },
+   "episodes": {
+    "dash_for_cash": {
+     "lower_us_rates": {
+      "first": "2020-04-09",
+      "days": 1
+     }
+    },
+    "uk_gilt_crisis": {},
+    "svb": {},
+    "yen_carry_2024": {
+     "lower_us_rates": {
+      "first": "2024-07-18",
+      "days": 4
+     }
+    },
+    "liberation_day": {
+     "lower_us_rates": {
+      "first": "2025-03-03",
+      "days": 6
+     },
+     "leaving_us": {
+      "first": "2025-03-18",
+      "days": 7
+     }
+    },
+    "hormuz_closure": {},
+    "october_2026_oil_peak": {}
+   }
+  },
+  {
+   "id": "fed_path",
+   "days": {
+    "none": 2120,
+    "hikes": 1018,
+    "cuts": 447
+   },
+   "episodes": {
+    "dash_for_cash": {
+     "cuts": {
+      "first": "2020-03-02",
+      "days": 10
+     }
+    },
+    "uk_gilt_crisis": {
+     "hikes": {
+      "first": "2022-08-16",
+      "days": 55
+     }
+    },
+    "svb": {
+     "cuts": {
+      "first": "2023-03-14",
+      "days": 11
+     }
+    },
+    "yen_carry_2024": {
+     "cuts": {
+      "first": "2024-06-12",
+      "days": 58
+     }
+    },
+    "liberation_day": {
+     "cuts": {
+      "first": "2025-04-04",
+      "days": 20
+     }
+    },
+    "hormuz_closure": {
+     "hikes": {
+      "first": "2026-05-20",
+      "days": 3
+     }
+    },
+    "october_2026_oil_peak": {
+     "hikes": {
+      "first": "2026-08-17",
+      "days": 65
+     }
+    }
+   }
+  },
+  {
+   "id": "treasury_selloff_driver",
+   "days": {
+    "none": 2643,
+    "no_data": 890,
+    "fed_repricing": 28,
+    "supply_or_basis": 24
+   },
+   "episodes": {
+    "dash_for_cash": {},
+    "uk_gilt_crisis": {},
+    "svb": {},
+    "yen_carry_2024": {},
+    "liberation_day": {},
+    "hormuz_closure": {
+     "supply_or_basis": {
+      "first": "2026-03-27",
+      "days": 5
+     },
+     "fed_repricing": {
+      "first": "2026-05-13",
+      "days": 3
+     }
+    },
+    "october_2026_oil_peak": {
+     "fed_repricing": {
+      "first": "2026-09-02",
+      "days": 10
+     },
+     "supply_or_basis": {
+      "first": "2026-09-24",
+      "days": 2
+     }
+    }
+   }
+  }
+ ],
+ "extra": {
+  "dash_for_cash": [
+   {
+    "node": "refined_products_squeeze",
+    "result": "late",
+    "first": "2020-03-26",
+    "lead": -10
+   },
+   {
+    "node": "japan_pressure",
+    "result": "late",
+    "first": "2020-03-19",
+    "lead": -3
+   }
+  ],
+  "uk_gilt_crisis": [
+   {
+    "node": "yen_carry_unwind",
+    "result": "early",
+    "first": "2022-09-22",
+    "lead": 6
+   },
+   {
+    "node": "equity_vol_shock",
+    "result": "early",
+    "first": "2022-09-26",
+    "lead": 2
+   }
+  ],
+  "svb": [
+   {
+    "node": "inflation_expectations_rising",
+    "result": "early",
+    "first": "2023-02-16",
+    "lead": 25
+   },
+   {
+    "node": "long_end_selloff",
+    "result": "early",
+    "first": "2023-02-13",
+    "lead": 28
+   },
+   {
+    "node": "japan_pressure",
+    "result": "early",
+    "first": "2023-02-16",
+    "lead": 25
+   },
+   {
+    "node": "yen_carry_unwind",
+    "result": "late",
+    "first": "2023-03-13",
+    "lead": 0
+   }
+  ],
+  "yen_carry_2024": [
+   {
+    "node": "oil_supply_shock",
+    "result": "early",
+    "first": "2024-06-28",
+    "lead": 38
+   },
+   {
+    "node": "japan_pressure",
+    "result": "early",
+    "first": "2024-07-04",
+    "lead": 32
+   },
+   {
+    "node": "treasury_volatility",
+    "result": "late",
+    "first": "2024-08-05",
+    "lead": 0
+   }
+  ],
+  "liberation_day": [
+   {
+    "node": "inflation_expectations_rising",
+    "result": "early",
+    "first": "2025-03-28",
+    "lead": 11
+   },
+   {
+    "node": "fed_cuts_priced",
+    "result": "early",
+    "first": "2025-04-04",
+    "lead": 4
+   },
+   {
+    "node": "us_yields_falling",
+    "result": "early",
+    "first": "2025-04-04",
+    "lead": 4
+   }
+  ],
+  "hormuz_closure": [
+   {
+    "node": "us_yields_falling",
+    "result": "early",
+    "first": "2026-02-24",
+    "lead": 42
+   },
+   {
+    "node": "japan_pressure",
+    "result": "early",
+    "first": "2026-03-20",
+    "lead": 18
+   },
+   {
+    "node": "yen_carry_unwind",
+    "result": "early",
+    "first": "2026-02-17",
+    "lead": 49
+   },
+   {
+    "node": "credit_spreads_widening",
+    "result": "early",
+    "first": "2026-02-26",
+    "lead": 40
+   },
+   {
+    "node": "equity_vol_shock",
+    "result": "early",
+    "first": "2026-03-06",
+    "lead": 32
+   },
+   {
+    "node": "fed_liquidity_support",
+    "result": "early",
+    "first": "2026-02-12",
+    "lead": 54
+   }
+  ],
+  "october_2026_oil_peak": [
+   {
+    "node": "us_yields_falling",
+    "result": "late",
+    "first": "2026-10-28",
+    "lead": -26
+   },
+   {
+    "node": "yen_carry_unwind",
+    "result": "early",
+    "first": "2026-09-03",
+    "lead": 29
+   },
+   {
+    "node": "credit_spreads_widening",
+    "result": "late",
+    "first": "2026-10-02",
+    "lead": 0
+   },
+   {
+    "node": "ai_refinancing_stress",
+    "result": "late",
+    "first": "2026-10-30",
+    "lead": -28
+   },
+   {
+    "node": "equity_vol_shock",
+    "result": "late",
+    "first": "2026-11-05",
+    "lead": -34
+   }
+  ]
+ },
+ "edgeFirst": {
+  "dash_for_cash": {
+   "growth_scare_carry_unwind/fed_cuts_priced>us_yields_falling": "2020-03-02",
+   "growth_scare_carry_unwind/us_yields_falling>yen_carry_unwind": "2020-03-02",
+   "growth_scare_carry_unwind/yen_carry_unwind>equity_vol_shock": "2020-03-02",
+   "growth_scare_carry_unwind/equity_vol_shock>credit_spreads_widening": "2020-01-31",
+   "growth_scare_carry_unwind/equity_vol_shock>fed_easing": "2020-01-27",
+   "oil_shock_inflation/refined_products_squeeze>inflation_expectations_rising": "2020-04-07",
+   "oil_shock_inflation/japan_pressure>treasury_volatility": "2020-03-19",
+   "oil_shock_inflation/treasury_volatility>basis_trade_stress": "2020-03-05",
+   "oil_shock_inflation/basis_trade_stress>credit_spreads_widening": "2020-03-05",
+   "oil_shock_inflation/basis_trade_stress>fed_liquidity_support": "2020-03-05",
+   "oil_shock_inflation/credit_spreads_widening>stagflation": "2020-04-10"
+  },
+  "uk_gilt_crisis": {
+   "growth_scare_carry_unwind/equity_vol_shock>credit_spreads_widening": "2022-09-26",
+   "oil_shock_inflation/refined_products_squeeze>inflation_expectations_rising": "2022-08-16",
+   "oil_shock_inflation/inflation_expectations_rising>fed_hikes_priced": "2022-08-16",
+   "oil_shock_inflation/fed_hikes_priced>long_end_selloff": "2022-08-22",
+   "oil_shock_inflation/long_end_selloff>japan_pressure": "2022-08-30",
+   "oil_shock_inflation/japan_pressure>treasury_volatility": "2022-08-30"
+  },
+  "svb": {
+   "growth_scare_carry_unwind/fed_cuts_priced>us_yields_falling": "2023-03-14",
+   "growth_scare_carry_unwind/us_yields_falling>yen_carry_unwind": "2023-03-14",
+   "growth_scare_carry_unwind/yen_carry_unwind>equity_vol_shock": "2023-03-13",
+   "growth_scare_carry_unwind/equity_vol_shock>credit_spreads_widening": "2023-03-13",
+   "oil_shock_inflation/refined_products_squeeze>inflation_expectations_rising": "2023-02-13",
+   "oil_shock_inflation/inflation_expectations_rising>fed_hikes_priced": "2023-02-16",
+   "oil_shock_inflation/long_end_selloff>japan_pressure": "2023-02-16",
+   "oil_shock_inflation/japan_pressure>treasury_volatility": "2023-02-16"
+  },
+  "yen_carry_2024": {
+   "growth_scare_carry_unwind/labor_weakening>fed_cuts_priced": "2024-06-12",
+   "growth_scare_carry_unwind/fed_cuts_priced>us_yields_falling": "2024-06-19",
+   "growth_scare_carry_unwind/us_yields_falling>yen_carry_unwind": "2024-07-31",
+   "growth_scare_carry_unwind/yen_carry_unwind>equity_vol_shock": "2024-07-24",
+   "growth_scare_carry_unwind/equity_vol_shock>credit_spreads_widening": "2024-08-05",
+   "oil_shock_inflation/credit_spreads_widening>stagflation": "2024-06-19"
+  },
+  "liberation_day": {
+   "growth_scare_carry_unwind/labor_weakening>fed_cuts_priced": "2025-03-04",
+   "growth_scare_carry_unwind/fed_cuts_priced>us_yields_falling": "2025-04-04",
+   "growth_scare_carry_unwind/us_yields_falling>yen_carry_unwind": "2025-03-04",
+   "growth_scare_carry_unwind/yen_carry_unwind>equity_vol_shock": "2025-03-04",
+   "growth_scare_carry_unwind/equity_vol_shock>credit_spreads_widening": "2025-04-03",
+   "growth_scare_carry_unwind/equity_vol_shock>fed_easing": "2025-03-03"
+  },
+  "hormuz_closure": {
+   "growth_scare_carry_unwind/equity_vol_shock>credit_spreads_widening": "2026-03-06",
+   "growth_scare_carry_unwind/equity_vol_shock>fed_easing": "2026-03-06",
+   "oil_shock_inflation/oil_supply_shock>refined_products_squeeze": "2026-03-09",
+   "oil_shock_inflation/refined_products_squeeze>inflation_expectations_rising": "2026-03-19",
+   "oil_shock_inflation/inflation_expectations_rising>fed_hikes_priced": "2026-03-19",
+   "oil_shock_inflation/fed_hikes_priced>long_end_selloff": "2026-05-20",
+   "oil_shock_inflation/long_end_selloff>japan_pressure": "2026-03-23",
+   "oil_shock_inflation/japan_pressure>treasury_volatility": "2026-03-20"
+  },
+  "october_2026_oil_peak": {
+   "growth_scare_carry_unwind/equity_vol_shock>credit_spreads_widening": "2026-11-05",
+   "oil_shock_inflation/oil_supply_shock>refined_products_squeeze": "2026-08-17",
+   "oil_shock_inflation/refined_products_squeeze>inflation_expectations_rising": "2026-08-26",
+   "oil_shock_inflation/inflation_expectations_rising>fed_hikes_priced": "2026-09-11",
+   "oil_shock_inflation/fed_hikes_priced>long_end_selloff": "2026-09-24",
+   "oil_shock_inflation/long_end_selloff>japan_pressure": "2026-09-25",
+   "oil_shock_inflation/japan_pressure>treasury_volatility": "2026-09-25",
+   "oil_shock_inflation/credit_spreads_widening>ai_refinancing_stress": "2026-11-05"
+  }
+ }
+}

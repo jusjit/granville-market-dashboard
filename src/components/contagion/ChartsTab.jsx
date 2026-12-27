@@ -117,7 +117,7 @@ export default function ChartsTab({ board, chartId, onChart, onReload }) {
   const [range, setRange] = useState('3'), [focus, setFocus] = useState(null)
   const raw = chartId.startsWith('series:') ? registry.series[chartId.slice(7)] : null
   const item = raw ?? registry.indicators[chartId]
-  const { lines, error } = useLines([chartId])
+  const { lines, error } = useLines([chartId], { to: today })
   const line = lines?.[chartId]
   const all = useMemo(() => episodes(registry, today), [registry, today])
 
@@ -151,7 +151,7 @@ export default function ChartsTab({ board, chartId, onChart, onReload }) {
         {data.length > 0 && <Chart data={data} units={item.units} levels={levels} shaded={shaded} notes={notes} />}
         {levels.length > 0 && (
           <p className="mt-2 text-[11px] text-slate-500">
-            Today’s levels: {levels.map(c => `${c.level} ${withUnits(c.value, item.units)}`).join(', ')}.
+            {board.replay ? 'Levels on this date' : 'Today’s levels'}: {levels.map(c => `${c.level} ${withUnits(c.value, item.units)}`).join(', ')}.
             {registry.indicators[chartId].history && ' Earlier states used the levels known at the time.'}
           </p>
         )}

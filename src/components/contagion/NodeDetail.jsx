@@ -69,7 +69,7 @@ export default function NodeDetail({ id, board, scenarioId, onSelect, onChart })
   const { registry, states } = board
   const node = registry.nodes[id], s = states.node[id]
   const from = new Date(Date.parse(board.today) - 365 * 86400000).toISOString().slice(0, 10)
-  const { lines, error } = useLines(node.indicators.map(i => i.id), from)
+  const { lines, error } = useLines(node.indicators.map(i => i.id), { from, to: board.today })
   const names = Object.fromEntries(Object.values(registry.nodes).map(n => [n.id, n.name]))
   const links = Object.values(registry.scenarios)
     .filter(x => x.status !== 'archived' && (scenarioId === 'all' || x.id === scenarioId))

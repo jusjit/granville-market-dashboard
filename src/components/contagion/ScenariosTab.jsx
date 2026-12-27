@@ -115,12 +115,12 @@ function Card({ scenario: s, board, onNode, onForks }) {
         </div>
       )}
 
-      <div>
+      {!board.replay && <div>
         <h4 className="text-xs font-semibold text-slate-400">Latest changes</h4>
         {recent.length === 0
           ? <p className="mt-1 text-sm text-slate-500">None recorded yet.</p>
           : <ul className="mt-1 space-y-1 text-sm text-slate-300">{recent.map(e => <li key={e.id}><span className="text-[11px] text-slate-500">{fmtDate(e.as_of)}</span> {eventText(e, registry)}</li>)}</ul>}
-      </div>
+      </div>}
 
       <details>
         <summary className={SUMMARY}>Past parallels, amplifiers and dampeners</summary>
