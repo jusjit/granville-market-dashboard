@@ -1,4 +1,4 @@
-import { buildAuctionTable } from './treasuryMetrics'
+import { buildAuctionTable, mergeAuctions } from './treasuryMetrics'
 
 const BASE = 'https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query'
 const FIELDS = [
@@ -11,7 +11,7 @@ const FIELDS = [
 // 330 days back so every tenor shown in the 90-day window has up to 6 prior same-tenor auctions.
 const LOOKBACK_DAYS = 330
 export const DISPLAY_DAYS = 90
-const CACHE_KEY = 'treasury_auctions_v2'
+const CACHE_KEY = 'treasury_auctions_v3'
 const CACHE_TTL_MS = 30 * 60 * 1000
 
 function daysAgo(n) {
@@ -37,16 +37,26 @@ async function fetchRawAuctions() {
   const cached = readCache()
   if (cached) return cached
   const url = `${BASE}?fields=${FIELDS}&sort=-auction_date&page[size]=400&filter=security_type:in:(Note,Bond),auction_date:gte:${daysAgo(LOOKBACK_DAYS)}`
-  const res = await fetch(url)
-  if (!res.ok) throw new Error(`Treasury: HTTP ${res.status}`)
-  const json = await res.json()
-  const entry = { rows: json.data ?? [], fetchedAt: Date.now() }
-  writeCache(entry)
+  // Fiscal Data has the history but stopped updating in October 2026; TreasuryDirect has recent results.
+  const load = async u => {
+    const r = await fetch(u)
+    if (!r.ok) throw new Error(`Treasury: HTTP ${r.status}`)
+    return r.json()
+  }
+  const [fiscal, recent] = await Promise.allSettled([load(url), load('/api/reference?type=auctions')])
+  if (fiscal.status === 'rejected' && recent.status === 'rejected') throw fiscal.reason
+  const entry = {
+    rows: mergeAuctions(fiscal.value?.data ?? [], recent.value?.rows ?? []),
+    fetchedAt: Date.now(),
+    warning: recent.status === 'rejected' ? 'Recent auctions may be missing: TreasuryDirect could not be loaded.'
+      : fiscal.status === 'rejected' ? 'Older auctions could not be loaded, so comparisons use fewer auctions.' : null,
+  }
+  if (!entry.warning) writeCache(entry)
   return entry
 }
 
 export async function fetchTreasuryAuctions() {
-  const { rows, fetchedAt } = await fetchRawAuctions()
+  const { rows, fetchedAt, warning } = await fetchRawAuctions()
   const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' })
   const table = buildAuctionTable(rows, { today })
   const cutoff = daysAgo(DISPLAY_DAYS)
@@ -56,5 +66,6 @@ export async function fetchTreasuryAuctions() {
     excluded: table.excluded.filter(r => r.auctionDate >= cutoff),
     allCoupons: table.coupons,
     fetchedAt,
+    warning,
   }
 }

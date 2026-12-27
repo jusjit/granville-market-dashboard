@@ -640,7 +640,7 @@ Replaces Macro Conditions; private dashboard only (approved 2026-12-27: once the
 - Commands: `node scripts/contagion-ingest.mjs --dry-run` tests every live source without storing; without the flag it loads history from 2010; `--full` re-checks all of it.
 - `/api/contagion` is deliberately NOT in `OPEN_PATHS` (licensed data). Middleware lets Bearer requests through and the function checks the secret; without `DASHBOARD_PASSWORD` it always answers 401.
 - Schedule: `.github/workflows/contagion-ingest.yml`, weekdays 14:00 and 23:15 UTC.
-- **Source quirks**: Fed Data Download answers with an empty file for several seconds while it builds one (retried). Fiscal Data `auctions_query` stopped updating about 2026-10-20, so recent auctions come from TreasuryDirect (`/TA_WS/securities/auctioned`); the older Treasury Auctions panel still uses only Fiscal Data. TIC needs the history file plus `slt_table5.txt`. Term premium is Kim-Wright, not ACM.
+- **Source quirks**: Fed Data Download answers with an empty file for several seconds while it builds one (retried). Fiscal Data `auctions_query` stopped updating about 2026-10-20, so recent auctions come from TreasuryDirect (`/TA_WS/securities/auctioned`); the Treasury Auctions panel merges both through `/api/reference?type=auctions` (`lib/treasuryDirect.mjs`, needed because TreasuryDirect blocks browser requests). TIC needs the history file plus `slt_table5.txt`. Term premium is Kim-Wright, not ACM.
 - **EIA API** (`EIA_API_KEY`, in local `.env`; not on Vercel yet): rejects Node's default client name with an HTML 403, so send a `User-Agent`. Returns at most 5,000 rows per request, and `/v2/seriesid/` ignores `start`, so page with `offset` (newest first).
 
 ## Known Limitations & Gotchas
