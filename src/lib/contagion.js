@@ -137,7 +137,7 @@ export function mapGraph(registry, scenarioId) {
 
 // Rows run top to bottom, causes above effects. Links that skip rows get invisible stops, so they bend
 // around the conditions in between. Merged scenarios can form a loop; links that close one are drawn but ignored for rows.
-export function mapLayout({ nodes, edges }, width, { rowHeight = 92, nodeHeight = 52, gap = 10, maxNode = 190 } = {}) {
+export function mapLayout({ nodes, edges }, width, { rowHeight = 100, nodeHeight = 60, gap = 10, maxNode = 190 } = {}) {
   const out = Object.fromEntries(nodes.map(n => [n, []])), mark = {}, forward = []
   for (const e of edges) out[e.from].push(e)
   const visit = n => {
