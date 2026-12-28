@@ -395,7 +395,7 @@
 - id: dollar_change_10d
   name: Broad dollar, 10-session change
   units: "%"
-  inputs: [{ series: broad_dollar }]
+  inputs: [{ series: dollar_daily }]
   transform: { type: change, periods: 10, as: percent }
   quality_notes: The Fed publishes this index once a week, so it can be a week behind. The UUP fund is fresher but drops each December when it pays its dividend.
 - id: gold_change_10d
@@ -403,9 +403,411 @@
   units: "%"
   inputs: [{ series: gld }]
   transform: { type: change, periods: 10, as: percent }
+  history: { lookback_years: 10, min_years: 3 }
+  thresholds: { high: *pct_high }
 - id: term_premium_change_20d
   name: 10-year term premium, 20-session change
   units: pp
   inputs: [{ series: term_premium_10y }]
   transform: { type: change, periods: 20, as: difference }
   quality_notes: A model estimate from the Fed, published about a week late.
+
+# --- Company shares against the S&P 500 ---
+# Dividing by the S&P 500 takes out moves shared by the whole market.
+- id: nvda_vs_spx_60d
+  name: "Nvidia against the S&P 500, 60-session change"
+  units: "%"
+  inputs: [{ series: nvda }, { series: spx }]
+  combine: ratio
+  transform: { type: change, periods: 60, as: percent }
+  history: { lookback_years: 10, min_years: 3 }
+  thresholds: { low: *pct_low }
+- id: avgo_vs_spx_60d
+  name: "Broadcom against the S&P 500, 60-session change"
+  units: "%"
+  inputs: [{ series: avgo }, { series: spx }]
+  combine: ratio
+  transform: { type: change, periods: 60, as: percent }
+  history: { lookback_years: 10, min_years: 3 }
+  thresholds: { low: *pct_low }
+- id: bizd_vs_spx_60d
+  name: "Private-credit lenders (BIZD) against the S&P 500, 60-session change"
+  units: "%"
+  inputs: [{ series: bizd }, { series: spx }]
+  combine: ratio
+  transform: { type: change, periods: 60, as: percent }
+  history: { lookback_years: 10, min_years: 3 }
+  thresholds: { low: *pct_low }
+  quality_notes: "Price only. The fund pays out about 2% to 3% a quarter, which pulls this down slightly at all times."
+- id: apo_vs_spx_60d
+  name: "Apollo against the S&P 500, 60-session change"
+  units: "%"
+  inputs: [{ series: apo }, { series: spx }]
+  combine: ratio
+  transform: { type: change, periods: 60, as: percent }
+  history: { lookback_years: 10, min_years: 3 }
+  thresholds: { low: *pct_low }
+- id: ares_vs_spx_60d
+  name: "Ares against the S&P 500, 60-session change"
+  units: "%"
+  inputs: [{ series: ares }, { series: spx }]
+  combine: ratio
+  transform: { type: change, periods: 60, as: percent }
+  history: { lookback_years: 10, min_years: 3 }
+  thresholds: { low: *pct_low }
+- id: bx_vs_spx_60d
+  name: "Blackstone against the S&P 500, 60-session change"
+  units: "%"
+  inputs: [{ series: bx }, { series: spx }]
+  combine: ratio
+  transform: { type: change, periods: 60, as: percent }
+  history: { lookback_years: 10, min_years: 3 }
+  thresholds: { low: *pct_low }
+- id: kkr_vs_spx_60d
+  name: "KKR against the S&P 500, 60-session change"
+  units: "%"
+  inputs: [{ series: kkr }, { series: spx }]
+  combine: ratio
+  transform: { type: change, periods: 60, as: percent }
+  history: { lookback_years: 10, min_years: 3 }
+  thresholds: { low: *pct_low }
+- id: owl_vs_spx_60d
+  name: "Blue Owl against the S&P 500, 60-session change"
+  units: "%"
+  inputs: [{ series: owl }, { series: spx }]
+  combine: ratio
+  transform: { type: change, periods: 60, as: percent }
+  history: { lookback_years: 10, min_years: 3 }
+  thresholds: { low: *pct_low }
+  quality_notes: "Before May 2021 this is the blank-check company Blue Owl merged with, so early readings mean little."
+- id: crbg_vs_spx_60d
+  name: "Corebridge against the S&P 500, 60-session change"
+  units: "%"
+  inputs: [{ series: crbg }, { series: spx }]
+  combine: ratio
+  transform: { type: change, periods: 60, as: percent }
+  history: { lookback_years: 10, min_years: 3 }
+  thresholds: { low: *pct_low }
+- id: jxn_vs_spx_60d
+  name: "Jackson Financial against the S&P 500, 60-session change"
+  units: "%"
+  inputs: [{ series: jxn }, { series: spx }]
+  combine: ratio
+  transform: { type: change, periods: 60, as: percent }
+  history: { lookback_years: 10, min_years: 3 }
+  thresholds: { low: *pct_low }
+- id: bhf_vs_spx_60d
+  name: "Brighthouse Financial against the S&P 500, 60-session change"
+  units: "%"
+  inputs: [{ series: bhf }, { series: spx }]
+  combine: ratio
+  transform: { type: change, periods: 60, as: percent }
+  history: { lookback_years: 10, min_years: 3 }
+  thresholds: { low: *pct_low }
+- id: lnc_vs_spx_60d
+  name: "Lincoln National against the S&P 500, 60-session change"
+  units: "%"
+  inputs: [{ series: lnc }, { series: spx }]
+  combine: ratio
+  transform: { type: change, periods: 60, as: percent }
+  history: { lookback_years: 10, min_years: 3 }
+  thresholds: { low: *pct_low }
+- id: cof_vs_spx_60d
+  name: "Capital One against the S&P 500, 60-session change"
+  units: "%"
+  inputs: [{ series: cof }, { series: spx }]
+  combine: ratio
+  transform: { type: change, periods: 60, as: percent }
+  history: { lookback_years: 10, min_years: 3 }
+  thresholds: { low: *pct_low }
+- id: syf_vs_spx_60d
+  name: "Synchrony against the S&P 500, 60-session change"
+  units: "%"
+  inputs: [{ series: syf }, { series: spx }]
+  combine: ratio
+  transform: { type: change, periods: 60, as: percent }
+  history: { lookback_years: 10, min_years: 3 }
+  thresholds: { low: *pct_low }
+- id: ally_vs_spx_60d
+  name: "Ally Financial against the S&P 500, 60-session change"
+  units: "%"
+  inputs: [{ series: ally }, { series: spx }]
+  combine: ratio
+  transform: { type: change, periods: 60, as: percent }
+  history: { lookback_years: 10, min_years: 3 }
+  thresholds: { low: *pct_low }
+
+# --- Entered by hand ---
+- id: capex_guidance_change
+  name: "Hyperscaler capex guidance, change on the quarter"
+  units: "%"
+  inputs: [{ series: hyperscaler_capex_guidance }]
+  transform: { type: change, periods: 1, as: percent }
+  thresholds:
+    low:
+      watch: { value: 0, basis: heuristic, rationale: "Guidance has stopped growing." }
+      stress: { value: -5, basis: heuristic, rationale: "Starting guess; nothing has been entered yet to calibrate it." }
+      break: { value: -10, basis: heuristic, rationale: "Starting guess; nothing has been entered yet to calibrate it." }
+- id: insurer_downgrades
+  name: "Life insurer rating downgrades in the quarter"
+  units: "count"
+  inputs: [{ series: insurer_rating_downgrades }]
+  transform: { type: level }
+  thresholds:
+    high:
+      watch: { value: 2, basis: heuristic, rationale: "Starting guess; nothing has been entered yet to calibrate it." }
+      stress: { value: 5, basis: heuristic, rationale: "Starting guess; nothing has been entered yet to calibrate it." }
+      break: { value: 10, basis: heuristic, rationale: "Starting guess; nothing has been entered yet to calibrate it." }
+- id: bdc_pik_level
+  name: "Private-credit income paid in kind"
+  units: "% of income"
+  inputs: [{ series: bdc_pik_share }]
+  transform: { type: level }
+  thresholds:
+    high:
+      watch: { value: 8, basis: heuristic, rationale: "Starting guess; nothing has been entered yet to calibrate it." }
+      stress: { value: 12, basis: heuristic, rationale: "Starting guess; nothing has been entered yet to calibrate it." }
+      break: { value: 16, basis: heuristic, rationale: "Starting guess; nothing has been entered yet to calibrate it." }
+
+# --- Households ---
+- id: card_delinquency_change_1y
+  name: "Credit card serious delinquency, change on the year"
+  units: "pp"
+  inputs: [{ series: card_delinquency_transition }]
+  transform: { type: change, periods: 4, as: difference }
+  history: { lookback_years: 10, min_years: 3 }
+  thresholds: { high: *pct_high }
+  quality_notes: "Quarterly, and about six weeks late."
+- id: card_delinquency_level
+  name: "Credit card balances becoming seriously delinquent"
+  units: "% a year"
+  inputs: [{ series: card_delinquency_transition }]
+  transform: { type: level }
+  history: { lookback_years: 10, min_years: 3 }
+  thresholds: { high: *pct_high }
+  quality_notes: "Quarterly, and about six weeks late."
+- id: auto_delinquency_change_1y
+  name: "Auto loan serious delinquency, change on the year"
+  units: "pp"
+  inputs: [{ series: auto_delinquency_transition }]
+  transform: { type: change, periods: 4, as: difference }
+  history: { lookback_years: 10, min_years: 3 }
+  thresholds: { high: *pct_high }
+  quality_notes: "Quarterly, and about six weeks late."
+- id: auto_delinquency_level
+  name: "Auto loan balances becoming seriously delinquent"
+  units: "% a year"
+  inputs: [{ series: auto_delinquency_transition }]
+  transform: { type: level }
+  history: { lookback_years: 10, min_years: 3 }
+  thresholds: { high: *pct_high }
+  quality_notes: "Quarterly, and about six weeks late."
+- id: real_spending_change_3m
+  name: "Real consumer spending, 3-month change"
+  units: "%"
+  inputs: [{ series: real_consumer_spending }]
+  transform: { type: change, periods: 3, as: percent }
+  history: { lookback_years: 10, min_years: 3 }
+  thresholds: { low: *pct_low }
+- id: loan_standards_level
+  name: "Banks tightening business loan standards"
+  units: "net %"
+  inputs: [{ series: loan_officer_tightening }]
+  transform: { type: level }
+  history: { lookback_years: 10, min_years: 3 }
+  thresholds: { high: *pct_high }
+  quality_notes: "Quarterly."
+
+# --- Term premium, dollar and gold ---
+- id: auction_cover_10y
+  name: "10-year auction bid-to-cover, against the last 12 auctions"
+  units: "std devs"
+  inputs: [{ series: auction_bid_cover_10y }]
+  transform: { type: zscore, periods: 12 }
+  history: { lookback_years: 10, min_years: 3 }
+  thresholds: { low: *pct_low }
+- id: auction_dealers_10y
+  name: "10-year auction dealer share, against the last 12 auctions"
+  units: "std devs"
+  inputs: [{ series: auction_dealer_share_10y }]
+  transform: { type: zscore, periods: 12 }
+  history: { lookback_years: 10, min_years: 3 }
+  thresholds: { high: *pct_high }
+- id: auction_cover_30y
+  name: "30-year auction bid-to-cover, against the last 12 auctions"
+  units: "std devs"
+  inputs: [{ series: auction_bid_cover_30y }]
+  transform: { type: zscore, periods: 12 }
+  history: { lookback_years: 10, min_years: 3 }
+  thresholds: { low: *pct_low }
+- id: auction_dealers_30y
+  name: "30-year auction dealer share, against the last 12 auctions"
+  units: "std devs"
+  inputs: [{ series: auction_dealer_share_30y }]
+  transform: { type: zscore, periods: 12 }
+  history: { lookback_years: 10, min_years: 3 }
+  thresholds: { high: *pct_high }
+- id: dollar_change_20d
+  name: "Broad dollar, 20-session change"
+  units: "%"
+  inputs: [{ series: dollar_daily }]
+  transform: { type: change, periods: 20, as: percent }
+  history: { lookback_years: 10, min_years: 3 }
+  thresholds: { low: *pct_low }
+  quality_notes: "Our daily estimate of the Fed's broad dollar index, which itself comes out about a week late."
+- id: gold_change_60d
+  name: "Gold (GLD), 60-session change"
+  units: "%"
+  inputs: [{ series: gld }]
+  transform: { type: change, periods: 60, as: percent }
+  history: { lookback_years: 10, min_years: 3 }
+  thresholds: { high: *pct_high }
+
+# --- Sudden shocks ---
+- id: vix_change_5d
+  name: "VIX, 5-session change"
+  units: "points"
+  inputs: [{ series: vix }]
+  transform: { type: change, periods: 5, as: difference }
+  history: { lookback_years: 10, min_years: 3 }
+  thresholds: { high: *pct_high }
+- id: spx_change_5d
+  name: "S&P 500, 5-session change"
+  units: "%"
+  inputs: [{ series: spx }]
+  transform: { type: change, periods: 5, as: percent }
+  history: { lookback_years: 10, min_years: 3 }
+  thresholds: { low: *pct_low }
+- id: oil_etf_change_5d
+  name: "Brent ETF, 5-session change"
+  units: "%"
+  inputs: [{ series: bno }]
+  transform: { type: change, periods: 5, as: percent }
+  history: { lookback_years: 10, min_years: 3 }
+  thresholds: { high: *pct_high }
+
+# --- Used only by forks, so no thresholds ---
+- id: oil_etf_change_10d
+  name: "Brent ETF, 10-session change"
+  units: "%"
+  inputs: [{ series: bno }]
+  transform: { type: change, periods: 10, as: percent }
+- id: oil_etf_change_20d
+  name: "Brent ETF, 20-session change"
+  units: "%"
+  inputs: [{ series: bno }]
+  transform: { type: change, periods: 20, as: percent }
+
+# --- Context for shocks and "sell America" ---
+- id: geo_news_level
+  name: "Geopolitical news, 7-day average"
+  units: "index"
+  inputs: [{ series: geo_news_index }]
+  transform: { type: level }
+  history: { lookback_years: 10, min_years: 3 }
+  thresholds: { high: *pct_high }
+  quality_notes: "Updated on Mondays, so it can miss the first week of an event. Stayed high for long stretches, such as 2022."
+- id: us_euro_10y_gap_change_20d
+  name: "US minus euro-area 10-year yield, 20-session change"
+  units: "pp"
+  inputs: [{ series: us_10y }, { series: euro_10y, scale: -1 }]
+  combine: spread
+  transform: { type: change, periods: 20, as: difference }
+  history: { lookback_years: 10, min_years: 3 }
+  thresholds: { high: *pct_high }
+  quality_notes: "A wider gap usually lifts the dollar. A wider gap with a falling dollar is the unusual mix behind the sell America idea."
+- id: geo_news_vs_60d
+  name: "Geopolitical news, compared with the 60 days before"
+  units: "times"
+  inputs: [{ series: geo_news_index }]
+  transform: { type: vs_average, periods: 60 }
+  history: { lookback_years: 10, min_years: 3 }
+  thresholds: { high: *pct_high }
+  quality_notes: "Finds a jump in coverage even when the level was already high."
+- id: spx_change_20d
+  name: "S&P 500, 20-session change"
+  units: "%"
+  inputs: [{ series: spx }]
+  transform: { type: change, periods: 20, as: percent }
+- id: broad_dollar_change_20d
+  name: "Broad dollar, official Fed index, 20-session change"
+  units: "%"
+  inputs: [{ series: broad_dollar }]
+  transform: { type: change, periods: 20, as: percent }
+  history: { lookback_years: 10, min_years: 3 }
+  thresholds: { low: *pct_low }
+  quality_notes: "Checks our daily estimate. Published weekly, so it can be a week behind."
+
+# --- Slow measures for a loss of trust in the dollar (12 months) ---
+- id: foreign_custody_change_52w
+  name: Foreign official Treasury custody holdings, 52-week change
+  units: "%"
+  inputs: [{ series: foreign_custody_treasuries }]
+  transform: { type: change, periods: 52, as: percent }
+  history: { lookback_years: 10, min_years: 3 }
+  thresholds: { low: *pct_low }
+  quality_notes: "Holdings moved to private custodians look the same as sales."
+- id: foreign_official_holdings_change_12m
+  name: Treasuries held by foreign official accounts, 12-month change
+  units: "%"
+  inputs: [{ series: foreign_official_treasury_holdings }]
+  transform: { type: change, periods: 12, as: percent }
+  history: { lookback_years: 10, min_years: 3 }
+  thresholds: { low: *pct_low }
+  quality_notes: "Broader than the custody figure, but about seven weeks late."
+- id: dollar_reserve_share_change_1y
+  name: Dollar share of world reserves, 1-year change
+  units: pp
+  inputs: [{ series: dollar_reserve_share }]
+  transform: { type: change, periods: 4, as: difference }
+  history: { lookback_years: 10, min_years: 3 }
+  thresholds: { low: *pct_low }
+  quality_notes: "Three months late, and it falls when the dollar weakens even if no one sells."
+- id: gold_change_250d
+  name: Gold (GLD), 250-session change
+  units: "%"
+  inputs: [{ series: gld }]
+  transform: { type: change, periods: 250, as: percent }
+  thresholds:
+    high:
+      watch: { value: 10, basis: heuristic, rationale: "Round number. Gold has gained about this much in a year many times, so it only counts together with real yields." }
+      stress: { value: 20, basis: heuristic, rationale: "Round number. Gold has gained about this much in a year many times, so it only counts together with real yields." }
+      break: { value: 30, basis: heuristic, rationale: "Round number. Gold has gained about this much in a year many times, so it only counts together with real yields." }
+- id: us_real_10y_change_250d
+  name: US 10-year real yield, 250-session change
+  units: pp
+  inputs: [{ series: us_real_10y }]
+  transform: { type: change, periods: 250, as: difference }
+  thresholds:
+    high:
+      watch: { value: 0, basis: heuristic, rationale: "Zero means real yields are no lower than a year ago, so they do not explain a rise in gold." }
+      stress: { value: 0.5, basis: heuristic, rationale: "Zero means real yields are no lower than a year ago, so they do not explain a rise in gold." }
+      break: { value: 1, basis: heuristic, rationale: "Zero means real yields are no lower than a year ago, so they do not explain a rise in gold." }
+- id: dollar_change_250d
+  name: Broad dollar, 250-session change
+  units: "%"
+  inputs: [{ series: dollar_daily }]
+  transform: { type: change, periods: 250, as: percent }
+  thresholds:
+    low:
+      watch: { value: -2, basis: heuristic, rationale: "Round number. A fall this large in a year is more than noise." }
+      stress: { value: -5, basis: heuristic, rationale: "Round number. A fall this large in a year is more than noise." }
+      break: { value: -10, basis: heuristic, rationale: "Round number. A fall this large in a year is more than noise." }
+- id: us_euro_10y_gap_change_250d
+  name: US minus euro-area 10-year yield, 250-session change
+  units: pp
+  inputs: [{ series: us_10y }, { series: euro_10y, scale: -1 }]
+  combine: spread
+  transform: { type: change, periods: 250, as: difference }
+  thresholds:
+    high:
+      watch: { value: 0, basis: heuristic, rationale: "Zero means the US yield advantage is no smaller than a year ago, so it does not explain a weaker dollar." }
+      stress: { value: 0.5, basis: heuristic, rationale: "Zero means the US yield advantage is no smaller than a year ago, so it does not explain a weaker dollar." }
+      break: { value: 1, basis: heuristic, rationale: "Zero means the US yield advantage is no smaller than a year ago, so it does not explain a weaker dollar." }
+- id: term_premium_change_250d
+  name: 10-year term premium, 250-session change
+  units: pp
+  inputs: [{ series: term_premium_10y }]
+  transform: { type: change, periods: 250, as: difference }
+  history: { lookback_years: 10, min_years: 3 }
+  thresholds: { high: *pct_high }

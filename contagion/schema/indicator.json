@@ -22,7 +22,7 @@
       "oneOf": [
         { "type": "object", "additionalProperties": false, "required": ["type"], "properties": { "type": { "enum": ["level", "sahm_gap"] } } },
         { "type": "object", "additionalProperties": false, "required": ["type", "periods", "as"], "properties": { "type": { "const": "change" }, "periods": { "type": "integer", "minimum": 1, "description": "Observations back, not calendar days." }, "as": { "enum": ["difference", "percent"] } } },
-        { "type": "object", "additionalProperties": false, "required": ["type", "periods"], "properties": { "type": { "enum": ["zscore", "percentile", "rolling"] }, "periods": { "type": "integer", "minimum": 5 } } }
+        { "type": "object", "additionalProperties": false, "required": ["type", "periods"], "properties": { "type": { "enum": ["zscore", "percentile", "rolling", "vs_average"] }, "periods": { "type": "integer", "minimum": 5 } } }
       ]
     },
     "history": {

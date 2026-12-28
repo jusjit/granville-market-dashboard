@@ -71,6 +71,7 @@ export function conditionLines(c, registry) {
   if (c.any) return [c.any.flatMap(x => conditionLines(x, registry)).join(', or ')]
   if (c.node) return [`${registry.nodes[c.node].name} at ${nodeState(c.at_least).label.toLowerCase()} or worse`]
   const ind = registry.indicators[c.indicator]
+  if (c.at_least) return [`${ind.name} at ${nodeState(c.at_least).label.toLowerCase()} or worse`]
   return [`${ind.name} ${OPS[c.op]} ${withUnits(c.value, ind.units)}`]
 }
 
@@ -94,6 +95,8 @@ export function eventText(e, registry) {
     const f = registry.forks[e.subject_id], read = state => forkReading(f, { state }).label
     return f ? `${f.title}: ${read(e.from_state)} → ${read(e.to_state)}` : e.subject_id
   }
+  if (e.subject_id.endsWith('/stage')) return `Stage: ${STAGE[e.from_state]?.label ?? e.from_state} → ${STAGE[e.to_state]?.label ?? e.to_state}`
+  if (e.subject_id.endsWith('/trigger')) return `Trigger ${{ met: 'met', not_met: 'no longer met', no_data: 'cannot be checked' }[e.to_state] ?? e.to_state}: ${registry.scenarios[e.subject_id.split('/')[0]]?.trigger?.text ?? ''}`
   const [scenario, falsifier] = e.subject_id.split('/falsifier_')
   if (falsifier) {
     const text = registry.scenarios[scenario]?.falsifiers[falsifier - 1]?.text ?? ''
@@ -107,6 +110,28 @@ export function eventText(e, registry) {
 export function scenarioEvents(events, scenario) {
   const nodes = new Set(scenario.chain.nodes), forks = new Set(scenario.forks)
   return events.filter(e => (e.kind === 'node' ? nodes.has(e.subject_id) : e.kind === 'fork' ? forks.has(e.subject_id) : e.subject_id.split('/')[0] === scenario.id))
+}
+
+export const STAGE = {
+  none: { label: 'Below half' },
+  building: { label: 'Building' },
+  sustained: { label: 'Sustained' },
+}
+
+// Scenarios share conditions, so one market move can raise several at once. For every scenario that is
+// building or sustained, this splits its lit conditions into its own and those another such scenario also counts.
+export function overlap(registry, states) {
+  const raised = Object.values(registry.scenarios).filter(s => s.status !== 'archived' && ['building', 'sustained'].includes(states.scenario[`${s.id}/stage`]?.state))
+  const lit = Object.fromEntries(raised.map(s => [s.id, s.chain.nodes.filter(n => isElevated(states.node[n]?.state))]))
+  const usedBy = n => raised.filter(s => lit[s.id].includes(n)).map(s => s.id)
+  const all = [...new Set(Object.values(lit).flat())]
+  return {
+    raised: raised.map(s => s.id), conditions: all.length, shared: all.filter(n => usedBy(n).length > 1),
+    byScenario: Object.fromEntries(raised.map(s => [s.id, {
+      own: lit[s.id].filter(n => usedBy(n).length === 1),
+      shared: lit[s.id].filter(n => usedBy(n).length > 1).map(node => ({ node, with: usedBy(node).filter(id => id !== s.id) })),
+    }])),
+  }
 }
 
 // Links where the pressure has arrived but the next condition has not answered.
@@ -137,7 +162,7 @@ export function mapGraph(registry, scenarioId) {
 
 // Rows run top to bottom, causes above effects. Links that skip rows get invisible stops, so they bend
 // around the conditions in between. Merged scenarios can form a loop; links that close one are drawn but ignored for rows.
-export function mapLayout({ nodes, edges }, width, { rowHeight = 92, nodeHeight = 52, gap = 10, maxNode = 190 } = {}) {
+export function mapLayout({ nodes, edges }, width, { rowHeight = 100, nodeHeight = 60, gap = 10, maxNode = 190 } = {}) {
   const out = Object.fromEntries(nodes.map(n => [n, []])), mark = {}, forward = []
   for (const e of edges) out[e.from].push(e)
   const visit = n => {
@@ -191,4 +216,12 @@ export function mapLayout({ nodes, edges }, width, { rowHeight = 92, nodeHeight 
       return { ...edge, d, reversed: row[edge.from] > row[edge.to] }
     }),
   }
+}
+
+// The layout at this width, or at the smallest wider one that keeps boxes readable (the map then scrolls sideways).
+export const MIN_BOX = 86
+export function readableLayout(graph, width) {
+  let layout = mapLayout(graph, width)
+  for (let w = width + 40; layout.nodeWidth < MIN_BOX && w < 4000; w += 40) layout = mapLayout(graph, w)
+  return layout
 }

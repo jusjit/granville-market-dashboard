@@ -17,7 +17,7 @@ Written before any score was computed. I had already seen the engine's readings 
 
 **Chance.** For each expected condition: how often a new run begins inside a stretch of the same length picked at random from all weekdays since April 2013. Adding these up gives the early results to expect from luck alone.
 
-**Scenario alarms and false alarms.** An alarm starts when at least half of a scenario's conditions that have data are on. Alarms less than 30 days apart count as one. An alarm is
+**Scenario alarms and false alarms.** An alarm starts when at least half of a scenario's conditions that have data are on. A scenario with a trigger must also have met it recently, and can set its own number of conditions (added 2026-12-27, after the first results). Alarms less than 30 days apart count as one. An alarm is
 - *in a test episode* if it overlaps an episode window (from 30 days before the start);
 - *other market stress* if not, but the S&P 500 closed at least 5% below its alarm-day close within the next 60 calendar days;
 - *false* otherwise.

@@ -1,0 +1,71 @@
+# Weak links in this story, kept here on purpose:
+# - Mortgages: most US home loans have fixed rates and owners hold a lot of equity, so a 2008-style chain is unlikely.
+# - Student loans: losses fall mostly on the federal government, not on banks.
+id: household_credit_cascade
+title: Household credit cascade (labor-led)
+thesis: >-
+  Job losses rise, and households fall behind on credit cards and auto loans.
+  Subprime auto bonds and consumer lenders take losses and lend less, and spending slows.
+  Mortgages are a weak link because most are fixed-rate with high equity, and student loan losses fall mostly on the federal government.
+status: watching
+created: "2026-12-27"
+my_notes: ""
+
+chain:
+  nodes: [labor_weakening, household_delinquencies, consumer_lender_stress, consumer_spending_slowdown, fed_cuts_priced]
+  edges:
+    - from: labor_weakening
+      to: household_delinquencies
+      mechanism: People who lose income miss card and car payments first. A balance counts as seriously late after 90 days.
+      lag_days: [60, 270]
+    - from: labor_weakening
+      to: consumer_spending_slowdown
+      mechanism: Lost income, and fear of losing it, cuts spending directly.
+      lag_days: [0, 120]
+    - from: household_delinquencies
+      to: consumer_lender_stress
+      mechanism: Card and auto lenders set aside more for losses, and buyers of subprime auto bonds want more pay.
+      lag_days: [0, 90]
+    - from: consumer_lender_stress
+      to: consumer_spending_slowdown
+      mechanism: Lenders cut limits and approvals, so households can borrow less to spend.
+      lag_days: [0, 180]
+    - from: consumer_spending_slowdown
+      to: fed_cuts_priced
+      mechanism: Weak spending points to slower growth, so investors expect rate cuts.
+      lag_days: [0, 60]
+
+forks: [household_stress_cause, fed_path]
+
+falsifiers:
+  - text: Delinquencies are rising but unemployment is not, so this is not led by job losses.
+    when:
+      all:
+        - { node: household_delinquencies, at_least: watch }
+        - { indicator: sahm_gap, op: lt, value: 0.2 }
+  - text: Card and auto delinquencies are both lower than a year ago.
+    when:
+      all:
+        - { indicator: card_delinquency_change_1y, op: lt, value: 0 }
+        - { indicator: auto_delinquency_change_1y, op: lt, value: 0 }
+  - text: Unemployment is rising but real spending grows at least 0.5% in three months, so households are coping.
+    when:
+      all:
+        - { node: labor_weakening, at_least: watch }
+        - { indicator: real_spending_change_3m, op: gte, value: 0.5 }
+
+analogs:
+  - name: Pandemic job losses
+    start: "2020-03-01"
+    end: "2020-12-31"
+    note: Unemployment soared but delinquencies fell, because of government payments and paused loans. The chain should break at the second step.
+  - name: Post-pandemic delinquency rise
+    start: "2022-07-01"
+    end: "2024-06-30"
+    note: Card and auto delinquencies rose for two years with low unemployment, so it was led by debt costs and not jobs.
+
+amplifiers:
+  - { note: "Student loan collections resuming, which takes money from the same households." }
+dampeners:
+  - { note: "Government payments or paused loan bills, as in 2020." }
+  - { node: fed_easing, note: Card rates follow the Fed down within weeks. }

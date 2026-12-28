@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { X } from 'lucide-react'
-import { isElevated, LINK_STATE, linkState, mapGraph, mapLayout, nodeState } from '../../lib/contagion'
+import { isElevated, LINK_STATE, linkState, mapGraph, nodeState, readableLayout } from '../../lib/contagion'
 import NodeDetail from './NodeDetail'
 import { LinkMark, Pills, StateBadge } from './parts'
 import { CARD } from './styles'
@@ -35,7 +35,7 @@ function MapNode({ node, layout, name, state, selected, onSelect }) {
 export default function MapTab({ board, scenarioId, onScenario, selected, onSelect, onChart }) {
   const { registry, states } = board
   const [ref, width] = useWidth()
-  const layout = useMemo(() => (width ? mapLayout(mapGraph(registry, scenarioId), width) : null), [registry, scenarioId, width])
+  const layout = useMemo(() => (width ? readableLayout(mapGraph(registry, scenarioId), width) : null), [registry, scenarioId, width])
   const scenarios = Object.values(registry.scenarios).filter(s => s.status !== 'archived')
 
   useEffect(() => {
@@ -52,13 +52,15 @@ export default function MapTab({ board, scenarioId, onScenario, selected, onSele
   return (
     <div className="space-y-3">
       <Pills label="Scenario" value={scenarioId} onChange={onScenario} options={[['all', 'All scenarios'], ...scenarios.map(s => [s.id, s.title])]} />
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <div className={`${CARD} p-3`}>
           <div className="mb-4 flex flex-wrap gap-x-4 gap-y-1.5 text-[11px] text-slate-400">
             {['normal', 'watch', 'stress', 'break', 'no_data'].map(s => <StateBadge key={s} state={s} />)}
             {['active', 'confirmed', 'waiting', 'overdue', 'inactive'].map(s => <span key={s} className="inline-flex items-center gap-1.5"><LinkMark state={s} />{linkState(s).label}</span>)}
           </div>
-          <div ref={ref} className="relative" style={{ height: layout ? layout.height : 400 }}>
+          {layout?.width > width && <p className="mb-2 text-[11px] text-slate-400">Scroll sideways to see the whole map, or pick one scenario above.</p>}
+          <div ref={ref} className="overflow-x-auto">
+          <div className="relative" style={{ width: layout?.width, height: layout ? layout.height : 400 }}>
             {layout && (
               <svg aria-hidden width={layout.width} height={layout.height} className="absolute inset-0">
                 <defs>
@@ -81,6 +83,7 @@ export default function MapTab({ board, scenarioId, onScenario, selected, onSele
             {layout?.nodes.map(n => (
               <MapNode key={n.id} node={n} layout={layout} name={registry.nodes[n.id].name} state={states.node[n.id]?.state ?? 'no_data'} selected={selected === n.id} onSelect={onSelect} />
             ))}
+          </div>
           </div>
         </div>
         {/* A side column on wide screens, a sheet over the bottom of the screen on phones. */}

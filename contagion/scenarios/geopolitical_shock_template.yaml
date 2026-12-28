@@ -1,0 +1,82 @@
+# Template for a sudden event, such as a carrier lost or a military operation that stretches US forces.
+# To track a real event: copy this file, rename the id and title, describe the event in "thesis" and "my_notes",
+# set status to active, and adjust the chain. Then run: npm run contagion
+id: geopolitical_shock_template
+title: Geopolitical shock (template)
+thesis: >-
+  A sudden event hits markets: volatility jumps, stocks fall and oil rises within days.
+  By the second week the path splits. The shock escalates, fades as the risk is priced out, or stays contained.
+  Lasting damage needs oil to stay high, not just jump.
+status: watching
+created: "2026-12-27"
+my_notes: ""
+
+trigger:
+  text: Geopolitical news is unusually heavy, and oil or gold jumps.
+  when:
+    all:
+      - any:
+          - { indicator: geo_news_vs_60d, side: high, at_least: watch }
+          - { indicator: geo_news_level, side: high, at_least: stress }
+      - any:
+          - { indicator: oil_etf_change_5d, side: high, at_least: watch }
+          - { indicator: gold_change_10d, side: high, at_least: watch }
+  within_weekdays: 10
+  rationale: Heuristic, chosen after looking at 2013 to 2026. Tells a geopolitical shock from an ordinary market drop. The news index updates on Mondays, so the trigger can be a week or more late.
+
+chain:
+  nodes: [risk_off_shock, oil_supply_shock, equity_vol_shock, gold_rising, inflation_expectations_rising, credit_spreads_widening]
+  edges:
+    - from: risk_off_shock
+      to: oil_supply_shock
+      mechanism: If supply is really lost, the first jump in oil turns into a lasting rise.
+      lag_days: [0, 45]
+      confirms_if: { indicator: oil_etf_change_20d, op: gte, value: 10 }
+    - from: risk_off_shock
+      to: equity_vol_shock
+      mechanism: Investors buy protection and leveraged funds cut risk.
+      lag_days: [0, 14]
+      confirms_if: { indicator: vix_vix3m_ratio, op: gte, value: 1 }
+    - from: risk_off_shock
+      to: gold_rising
+      mechanism: Investors move into assets that do not depend on any government.
+      lag_days: [0, 45]
+    - from: oil_supply_shock
+      to: inflation_expectations_rising
+      mechanism: Oil that stays high feeds into expected inflation.
+      lag_days: [5, 60]
+    - from: equity_vol_shock
+      to: credit_spreads_widening
+      mechanism: Volatility that does not fade makes investors demand more pay for credit risk.
+      lag_days: [0, 30]
+
+forks: [geo_second_week, sell_america, oil_rates_driver]
+
+falsifiers:
+  - text: Oil is falling during the shock, so markets see weak demand or something other than lost supply.
+    when:
+      all:
+        - { node: risk_off_shock, at_least: watch }
+        - { indicator: oil_etf_change_5d, op: lte, value: -3 }
+  - text: The VIX curve returns to normal within a week and stays there.
+
+analogs:
+  - name: Hormuz closure
+    start: "2026-02-28"
+    end: ongoing
+    note: The escalation case. Oil stayed high for months.
+  - name: Russia invades Ukraine
+    start: "2022-02-24"
+    end: "2022-04-30"
+    note: Oil jumped for two weeks, then gave much of it back while inflation worries stayed.
+  - name: June 2025 strikes on Iran
+    start: "2025-06-13"
+    end: "2025-07-15"
+    note: The contained case. Oil jumped, then fell back within two weeks when a ceasefire was announced.
+
+amplifiers:
+  - { note: "Low oil stocks or little spare production capacity." }
+  - { note: "Several crises at once, which stretch US forces." }
+dampeners:
+  - { note: "Releases from strategic oil reserves." }
+  - { note: "A credible ceasefire or reopened shipping route." }
