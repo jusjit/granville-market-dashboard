@@ -537,7 +537,7 @@
   history: { lookback_years: 10, min_years: 3 }
   thresholds: { low: *pct_low }
 
-# --- Entered by hand ---
+# --- Collected by search or from filings ---
 - id: capex_guidance_change
   name: "Hyperscaler capex guidance, change on the quarter"
   units: "%"
@@ -546,8 +546,8 @@
   thresholds:
     low:
       watch: { value: 0, basis: heuristic, rationale: "Guidance has stopped growing." }
-      stress: { value: -5, basis: heuristic, rationale: "Starting guess; nothing has been entered yet to calibrate it." }
-      break: { value: -10, basis: heuristic, rationale: "Starting guess; nothing has been entered yet to calibrate it." }
+      stress: { value: -5, basis: heuristic, rationale: "Starting guess; only two quarters are stored." }
+      break: { value: -10, basis: heuristic, rationale: "Starting guess; only two quarters are stored." }
 - id: insurer_downgrades
   name: "Life insurer groups downgraded in the quarter"
   units: "count"
@@ -559,15 +559,15 @@
       stress: { value: 5, basis: heuristic, rationale: "Starting guess; nothing has been entered yet to calibrate it." }
       break: { value: 10, basis: heuristic, rationale: "Starting guess; nothing has been entered yet to calibrate it." }
 - id: bdc_pik_level
-  name: "Private-credit income paid in kind"
+  name: "Private lenders' interest paid in kind"
   units: "% of income"
   inputs: [{ series: bdc_pik_share }]
   transform: { type: level }
   thresholds:
     high:
-      watch: { value: 8, basis: heuristic, rationale: "Starting guess; nothing has been entered yet to calibrate it." }
-      stress: { value: 12, basis: heuristic, rationale: "Starting guess; nothing has been entered yet to calibrate it." }
-      break: { value: 16, basis: heuristic, rationale: "Starting guess; nothing has been entered yet to calibrate it." }
+      watch: { value: 8, basis: heuristic, rationale: "Round number. The ten lenders ranged from 6.0% to 8.9% between 2023 and 2026." }
+      stress: { value: 12, basis: heuristic, rationale: "Round number. The ten lenders ranged from 6.0% to 8.9% between 2023 and 2026." }
+      break: { value: 16, basis: heuristic, rationale: "Round number. The ten lenders ranged from 6.0% to 8.9% between 2023 and 2026." }
 
 # --- Households ---
 - id: card_delinquency_change_1y

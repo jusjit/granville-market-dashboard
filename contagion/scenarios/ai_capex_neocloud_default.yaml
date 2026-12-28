@@ -45,7 +45,7 @@ chain:
 forks: [ai_stress_reach]
 
 falsifiers:
-  - text: Capex guidance is still growing, so demand for AI computing is holding. Needs the quarterly figure entered by hand.
+  - text: Capex guidance is still growing, so demand for AI computing is holding. Each winter the guidance moves to a new year, so that change does not count as growth.
     when: { indicator: capex_guidance_change, op: gt, value: 0 }
   - text: H100 rental prices are stable or rising, so the chips backing the debt keep their value.
     when: { indicator: gpu_h100_change_13w, op: gte, value: 0 }

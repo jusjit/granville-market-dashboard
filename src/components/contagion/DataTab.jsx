@@ -25,7 +25,7 @@ function SeriesRow({ s }) {
       <p className="text-[11px] text-slate-500">
         <span className={status.cls}>{status.label}</span>
         {s.latestDate && ` · ${s.latestDate} (${s.ageDays}d old)`} · {s.source}
-        {s.manual && ' · entered by hand'}
+        {s.manual && ' · collected by web search or by hand'}
         {s.confidence === 'low' && ' · low confidence'}
       </p>
       {s.lastError && <p className="text-[11px] text-red-400">Last fetch failed: {s.lastError}</p>}
@@ -111,7 +111,7 @@ export default function DataTab() {
             {problems.length === 0
               ? `All ${automatic} automatic series are up to date.`
               : `${problems.length} of ${automatic} automatic series need attention.`}
-            <span className="text-slate-500"> {manual.filter(s => s.status === 'fresh').length} of {manual.length} hand-entered series are current.</span>
+            <span className="text-slate-500"> {manual.filter(s => s.status === 'fresh').length} of {manual.length} series collected by web search are current.</span>
           </p>
           {problems.length > 0 && <ul className="divide-y divide-slate-800">{problems.map(s => <SeriesRow key={s.id} s={s} />)}</ul>}
           {due.length > 0 && (

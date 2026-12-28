@@ -79,14 +79,14 @@
 - id: initial_claims
   name: Initial jobless claims
   units: thousands
-  source: US Department of Labor weekly release, entered by hand
+  source: US Department of Labor weekly release, as reported in the news
   adapter: manual
   frequency: weekly
   expected_lag_days: 5
-  stale_after_days: 14
+  stale_after_days: 16
   revised: true
   status: manual
-  quality_notes: The Labor Department file refused automated requests.
+  quality_notes: The Labor Department file refuses automated requests, so a scheduled web search collects it. Dated to the Saturday the week ends.
 - id: core_pce_index
   name: Core PCE price index
   units: index

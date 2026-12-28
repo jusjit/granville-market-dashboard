@@ -393,38 +393,42 @@
   quality_notes: "Advertised prices, not transactions. The median moves when providers join or leave."
   license_note: "GetDeploying, CC BY 4.0, via Open-Sourced Rates Observatory, irates.today."
 # --- Entered by hand ---
-- id: boj_policy_rate
-  name: "Bank of Japan policy rate"
+- id: boj_overnight_rate
+  name: "Bank of Japan overnight rate"
   units: "%"
-  source: "Bank of Japan statement"
-  adapter: manual
-  frequency: monthly
-  expected_lag_days: 0
-  stale_after_days: 70
-  revised: true
-  status: manual
-  quality_notes: "Enter after each policy meeting, even if unchanged."
+  source: "Bank of Japan Time-Series Data Search"
+  adapter: boj
+  params: { db: FM01, code: STRDCLUCON }
+  frequency: daily
+  expected_lag_days: 1
+  stale_after_days: 12
+  revised: false
+  status: verified
+  quality_notes: "Average overnight loan rate between banks, which the Bank of Japan steers. It sits just below the policy rate."
+  license_note: "Reuse allowed with the source named. This service uses the API provided by the Bank of Japan Time-Series Data Search. The Bank of Japan does not guarantee the content of the service."
 - id: fed_projected_rate
   name: "Fed median projected rate, end of next year"
   units: "%"
   source: "Federal Reserve Summary of Economic Projections"
-  adapter: manual
+  adapter: fed_projections
+  params: {}
   frequency: quarterly
   expected_lag_days: 0
   stale_after_days: 110
-  revised: true
-  status: manual
+  revised: false
+  status: verified
+  quality_notes: "Dated to the meeting. The target year moves forward each March. The Fed's calendar page links back to 2021."
 - id: hyperscaler_capex_guidance
-  name: "Hyperscaler capex guidance, next 12 months"
+  name: "Hyperscaler capex guidance, calendar year"
   units: "$bn"
-  source: "Company earnings releases"
+  source: "Company earnings releases and calls"
   adapter: manual
   frequency: quarterly
   expected_lag_days: 0
-  stale_after_days: 110
+  stale_after_days: 130
   revised: true
   status: manual
-  quality_notes: "Total for Microsoft, Alphabet, Amazon and Meta. Keep the method the same each quarter."
+  quality_notes: "Midpoints added up for Microsoft, Alphabet, Amazon and Meta, each on its own definition. Dated to the last of the four reports. Each winter it moves to the new year, so that change is not like the others."
 - id: insurer_rating_downgrades
   name: "Life insurer groups downgraded in the quarter"
   units: "count"
@@ -435,17 +439,24 @@
   stale_after_days: 110
   revised: true
   status: manual
-  quality_notes: "US life and annuity insurers. Counted by group: several companies under one owner count once, and so do cuts by several agencies. Found by searching news and agency releases, so some may be missed."
+  quality_notes: "US life and annuity insurers. Counted by group: several companies under one owner count once, and so do cuts by several agencies. Collected by a scheduled web search, so some may be missed."
 - id: bdc_pik_share
-  name: "BDC income paid in kind (PIK)"
+  name: "Private lenders' interest paid in kind (PIK)"
   units: "% of income"
-  source: "BDC quarterly filings"
-  adapter: manual
+  source: "US Securities and Exchange Commission company filings, our calculation"
+  adapter: sec_share
+  params:
+    part: InterestIncomeOperatingPaidInKind
+    whole: GrossInvestmentIncomeOperating
+    # Blue Owl Capital, Prospect, Hercules, MidCap Financial, New Mountain, Barings, Carlyle Secured, Apollo Debt Solutions, Golub, Oaktree Specialty
+    companies: ["1655888", "1287032", "1280784", "1278752", "1496099", "1379785", "1544206", "1837532", "1476765", "1414932"]
+    start: "2023-12-31"
   frequency: quarterly
-  expected_lag_days: 45
-  stale_after_days: 160
+  expected_lag_days: 60
+  stale_after_days: 165
   revised: true
-  status: manual
+  status: verified
+  quality_notes: "Ten lenders that tag this figure every quarter, added together. Leaves out Ares, FS KKR and Blackstone, which do not, and dividends paid in kind. A quarter is stored only when all ten have reported. Fourth quarters are the full year minus nine months."
 - id: loan_officer_tightening
   name: "Banks tightening business loan standards"
   units: "net %"

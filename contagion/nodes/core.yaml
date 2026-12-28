@@ -135,7 +135,7 @@
   rule: { type: worst_of_key }
   indicators:
     - { id: sahm_gap, role: key, side: high }
-    - { id: claims_change_13w, role: supporting, side: high, note: Entered by hand. }
+    - { id: claims_change_13w, role: supporting, side: high, note: Collected by a scheduled web search. }
   quality_notes: The key indicator is monthly, so this node can lag the economy by weeks.
 
 - id: fed_liquidity_support
@@ -170,7 +170,7 @@
   indicators:
     - { id: nvda_vs_spx_60d, role: key, side: low }
     - { id: avgo_vs_spx_60d, role: key, side: low }
-    - { id: capex_guidance_change, role: supporting, side: low, note: "Entered by hand." }
+    - { id: capex_guidance_change, role: supporting, side: low, note: "Collected by a scheduled web search." }
     - { id: gpu_h100_change_13w, role: supporting, side: low, note: "Falling rents cut the value of the chips backing the debt." }
   quality_notes: "Shares stand in for spending plans, which companies update only once a quarter."
 
@@ -180,7 +180,7 @@
   rule: { type: worst_of_key }
   indicators:
     - { id: bizd_vs_spx_60d, role: key, side: low }
-    - { id: bdc_pik_level, role: supporting, side: high, note: "Entered by hand." }
+    - { id: bdc_pik_level, role: supporting, side: high }
     - { id: loan_standards_level, role: supporting, side: high }
   quality_notes: "Shows the market price of listed lenders. Marks on private funds are not public."
 
@@ -211,8 +211,8 @@
   description: Rating agencies cut the ratings of life insurers, which can trigger withdrawals and collateral calls.
   rule: { type: worst_of_key }
   indicators:
-    - { id: insurer_downgrades, role: key, side: high, note: "Entered by hand." }
-  quality_notes: "Shows No data until a count is entered in the Data tab."
+    - { id: insurer_downgrades, role: key, side: high, note: "Collected by a scheduled web search." }
+  quality_notes: "Shows No data if the quarterly search has not stored a count."
 
 - id: household_delinquencies
   name: Household delinquencies rising
