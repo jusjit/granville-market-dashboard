@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import registry from '../../lib/contagion/registry.mjs'
-import { conditionLines, episodes, eventText, linkText, mapGraph, mapLayout, MIN_BOX, niceTicks, readableLayout, scenarioEvents, stalledLinks, withUnits } from './contagion.js'
+import { conditionLines, episodes, eventText, linkText, mapGraph, mapLayout, MIN_BOX, niceTicks, overlap, readableLayout, scenarioEvents, stalledLinks, withUnits } from './contagion.js'
 
 const overlaps = ({ nodes, nodeWidth, nodeHeight }) => nodes.some((a, i) => nodes.slice(i + 1).some(b => Math.abs(a.x - b.x) < nodeWidth && Math.abs(a.y - b.y) < nodeHeight))
 
@@ -69,4 +69,13 @@ test('axis ticks are round and always cover the data', () => {
     const t = niceTicks(lo, hi)
     assert.ok(t[0] <= lo && t.at(-1) >= hi && t.length > 1 && t.length < 8, `${lo} ${hi}: ${t}`)
   }
+})
+
+test('overlap separates shared conditions from a scenario\'s own', () => {
+  const s = (id, nodes) => ({ id, status: 'watching', chain: { nodes } }), on = { state: 'watch' }
+  const reg = { scenarios: { a: s('a', ['x', 'y']), b: s('b', ['y', 'z']), c: s('c', ['y']) } }
+  const o = overlap(reg, { node: { x: on, y: on, z: { state: 'normal' } }, scenario: { 'a/stage': { state: 'sustained' }, 'b/stage': { state: 'building' }, 'c/stage': { state: 'none' } } })
+  assert.deepEqual([o.raised, o.conditions, o.shared], [['a', 'b'], 2, ['y']])
+  assert.deepEqual(o.byScenario.a, { own: ['x'], shared: [{ node: 'y', with: ['b'] }] })
+  assert.deepEqual(o.byScenario.b.own, [])
 })

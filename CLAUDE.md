@@ -641,6 +641,8 @@ Replaced Macro Conditions, which is gone from both sites; private dashboard only
   - Company-share indicators are divided by the S&P 500 (`*_vs_spx_60d`) to take out market-wide moves.
   - `nyfed_hhdc` adapter reads the New York Fed household debt spreadsheet (`readSheet`, no dependency). Its terms allow storing and reuse with attribution.
   - Still entered by hand: hyperscaler capex guidance, insurer downgrades, BDC PIK share, jobless claims, BOJ rate, Fed projections. `insurer_downgrades` shows No data until a count is entered.
+  - **Stages and overlap**: each scenario stores a `<id>/stage` row (`none`, `building` at half its conditions, `sustained` after `SUSTAINED_DAYS` = 5 weekdays in a row). `overlap()` in `src/lib/contagion.js` splits lit conditions into a scenario's own and those another raised scenario also counts. Any summary (such as the daily briefing) must report a shared condition once and treat only sustained scenarios as standing out.
+  - Background sources: `gpr` adapter (Caldara-Iacoviello news index, Stata file read by `readStata`, updated Mondays) and `ecb_yield` (euro-area 10-year). Supporting indicators only. A scenario-level trigger was proposed on 2026-12-27 and not built.
   - `params.start` drops unusable early history (BNO has an unadjusted split on 2013-08-29).
   - Map: `readableLayout` widens a crowded map and it scrolls sideways; single scenarios must fit 320 px (tested).
   - Do not trim `expected` lists or edit episodes to improve the score.

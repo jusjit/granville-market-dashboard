@@ -267,6 +267,7 @@
   rule: { type: worst_of_key }
   indicators:
     - { id: dollar_change_20d, role: key, side: low }
+    - { id: us_euro_10y_gap_change_20d, role: supporting, side: high }
 
 - id: gold_rising
   name: Gold rising fast
@@ -291,4 +292,5 @@
     - { id: vix_change_5d, role: key, side: high }
     - { id: spx_change_5d, role: key, side: low }
     - { id: oil_etf_change_5d, role: key, side: high }
+    - { id: geo_news_level, role: supporting, side: high }
   quality_notes: "Shows a sudden shock, not its cause. Check the Geo Regime panel and log the event."

@@ -563,3 +563,16 @@
   revised: true
   status: verified
   quality_notes: "Dated to the first of the month it covers. Revised, so replays use revised data."
+- id: geo_news_index
+  name: Geopolitical risk news index, 7-day average
+  units: index
+  source: Caldara and Iacoviello, Geopolitical Risk Index, matteoiacoviello.com/gpr.htm
+  adapter: gpr
+  params: { column: GPRD_MA7 }
+  frequency: daily
+  expected_lag_days: 6
+  stale_after_days: 10
+  revised: true
+  status: verified
+  quality_notes: Counts articles about geopolitical tension in ten newspapers. Updated on Mondays, so it can miss the first week of an event. The latest days are preliminary.
+  license_note: Creative Commons BY. Cite Caldara and Iacoviello (2022), Measuring Geopolitical Risk, American Economic Review.

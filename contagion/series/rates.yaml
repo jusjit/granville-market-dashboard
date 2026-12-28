@@ -171,3 +171,16 @@
   status: verified
   quality_notes: Starts July 2024. Used instead of 1y10y, which had readings on only 366 days against 602.
   license_note: Derived series, use with attribution to Open-Sourced Rates Observatory, irates.today.
+- id: euro_10y
+  name: Euro-area 10-year AAA government yield
+  units: "%"
+  source: European Central Bank, euro area yield curves
+  adapter: ecb_yield
+  params: { curve: G_N_A, tenor: 10Y }
+  frequency: daily
+  expected_lag_days: 1
+  stale_after_days: 7
+  revised: false
+  status: verified
+  quality_notes: Spot yield fitted to AAA-rated euro-area government bonds, close to but not the same as the German 10-year.
+  license_note: Free reuse with the ECB named as the source.

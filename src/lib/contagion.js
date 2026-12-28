@@ -94,6 +94,7 @@ export function eventText(e, registry) {
     const f = registry.forks[e.subject_id], read = state => forkReading(f, { state }).label
     return f ? `${f.title}: ${read(e.from_state)} → ${read(e.to_state)}` : e.subject_id
   }
+  if (e.subject_id.endsWith('/stage')) return `Stage: ${STAGE[e.from_state]?.label ?? e.from_state} → ${STAGE[e.to_state]?.label ?? e.to_state}`
   const [scenario, falsifier] = e.subject_id.split('/falsifier_')
   if (falsifier) {
     const text = registry.scenarios[scenario]?.falsifiers[falsifier - 1]?.text ?? ''
@@ -107,6 +108,28 @@ export function eventText(e, registry) {
 export function scenarioEvents(events, scenario) {
   const nodes = new Set(scenario.chain.nodes), forks = new Set(scenario.forks)
   return events.filter(e => (e.kind === 'node' ? nodes.has(e.subject_id) : e.kind === 'fork' ? forks.has(e.subject_id) : e.subject_id.split('/')[0] === scenario.id))
+}
+
+export const STAGE = {
+  none: { label: 'Below half' },
+  building: { label: 'Building' },
+  sustained: { label: 'Sustained' },
+}
+
+// Scenarios share conditions, so one market move can raise several at once. For every scenario that is
+// building or sustained, this splits its lit conditions into its own and those another such scenario also counts.
+export function overlap(registry, states) {
+  const raised = Object.values(registry.scenarios).filter(s => s.status !== 'archived' && ['building', 'sustained'].includes(states.scenario[`${s.id}/stage`]?.state))
+  const lit = Object.fromEntries(raised.map(s => [s.id, s.chain.nodes.filter(n => isElevated(states.node[n]?.state))]))
+  const usedBy = n => raised.filter(s => lit[s.id].includes(n)).map(s => s.id)
+  const all = [...new Set(Object.values(lit).flat())]
+  return {
+    raised: raised.map(s => s.id), conditions: all.length, shared: all.filter(n => usedBy(n).length > 1),
+    byScenario: Object.fromEntries(raised.map(s => [s.id, {
+      own: lit[s.id].filter(n => usedBy(n).length === 1),
+      shared: lit[s.id].filter(n => usedBy(n).length > 1).map(node => ({ node, with: usedBy(node).filter(id => id !== s.id) })),
+    }])),
+  }
 }
 
 // Links where the pressure has arrived but the next condition has not answered.

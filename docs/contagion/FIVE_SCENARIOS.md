@@ -12,6 +12,14 @@ Replayed 2026-12-27 over every weekday since April 2013, with the 90th percentil
 
 The AI and private credit scenarios share conditions, so most of their alarms fall on the same dates. The test episodes were not chosen with these scenarios in mind, so an overlap is weak evidence.
 
+## Stages and overlap (all seven scenarios)
+
+A scenario is "building" while at least half of its conditions with data are on, and "sustained" after five weekdays in a row. Counting only sustained ones cuts alarms from 61 to 27 and false ones from 29 to 11. The cost is speed: test episodes flagged before their worst day drop from 5 of 7 to 4 of 7, and April 2025 is the one lost.
+
+Scenarios share conditions (14 of 32 are in more than one), so alarms are not independent. The 61 alarms came from 28 separate market stretches, and the 27 sustained ones from 12. The AI and private credit scenarios were on together on 101 days, and on none of them did both have a condition of their own on. The dashboard lists shared and unique conditions for this reason.
+
+Two background sources were added on 2026-12-27: a geopolitical news index and the euro-area 10-year yield. They do not switch any condition on.
+
 ## Known weaknesses
 
 - **"Sell America" did not reach half its conditions in April 2025**, its closest match. Gold, the dollar, long yields and Treasury volatility each came on, but not together, and term premium and foreign holdings never did. The fork test did show "Selling US assets" for a few days.

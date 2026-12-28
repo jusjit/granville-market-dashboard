@@ -695,3 +695,22 @@
   units: "%"
   inputs: [{ series: bno }]
   transform: { type: change, periods: 20, as: percent }
+
+# --- Context for shocks and "sell America" ---
+- id: geo_news_level
+  name: "Geopolitical news, 7-day average"
+  units: "index"
+  inputs: [{ series: geo_news_index }]
+  transform: { type: level }
+  history: { lookback_years: 10, min_years: 3 }
+  thresholds: { high: *pct_high }
+  quality_notes: "Updated on Mondays, so it can miss the first week of an event. Stayed high for long stretches, such as 2022."
+- id: us_euro_10y_gap_change_20d
+  name: "US minus euro-area 10-year yield, 20-session change"
+  units: "pp"
+  inputs: [{ series: us_10y }, { series: euro_10y, scale: -1 }]
+  combine: spread
+  transform: { type: change, periods: 20, as: difference }
+  history: { lookback_years: 10, min_years: 3 }
+  thresholds: { high: *pct_high }
+  quality_notes: "A wider gap usually lifts the dollar. A wider gap with a falling dollar is the unusual mix behind the sell America idea."
