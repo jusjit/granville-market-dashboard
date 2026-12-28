@@ -576,3 +576,16 @@
   status: verified
   quality_notes: Counts articles about geopolitical tension in ten newspapers. Updated on Mondays, so it can miss the first week of an event. The latest days are preliminary.
   license_note: Creative Commons BY. Cite Caldara and Iacoviello (2022), Measuring Geopolitical Risk, American Economic Review.
+- id: dollar_reserve_share
+  name: Dollar share of world foreign exchange reserves
+  units: "%"
+  source: International Monetary Fund, Currency Composition of Official Foreign Exchange Reserves (COFER)
+  adapter: imf_cofer
+  params: { key: G001.AFXRA.CI_USD.SHRO_PT.Q }
+  frequency: quarterly
+  expected_lag_days: 92
+  stale_after_days: 200
+  revised: true
+  status: verified
+  quality_notes: Published about three months after the quarter ends. A weaker dollar lowers the share even if no one sells.
+  license_note: "IMF terms allow storing and reuse with attribution (Source: International Monetary Fund, COFER, data.imf.org), but not bulk automated downloads. Fetch this one series only."

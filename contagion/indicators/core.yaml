@@ -737,3 +737,77 @@
   history: { lookback_years: 10, min_years: 3 }
   thresholds: { low: *pct_low }
   quality_notes: "Checks our daily estimate. Published weekly, so it can be a week behind."
+
+# --- Slow measures for a loss of trust in the dollar (12 months) ---
+- id: foreign_custody_change_52w
+  name: Foreign official Treasury custody holdings, 52-week change
+  units: "%"
+  inputs: [{ series: foreign_custody_treasuries }]
+  transform: { type: change, periods: 52, as: percent }
+  history: { lookback_years: 10, min_years: 3 }
+  thresholds: { low: *pct_low }
+  quality_notes: "Holdings moved to private custodians look the same as sales."
+- id: foreign_official_holdings_change_12m
+  name: Treasuries held by foreign official accounts, 12-month change
+  units: "%"
+  inputs: [{ series: foreign_official_treasury_holdings }]
+  transform: { type: change, periods: 12, as: percent }
+  history: { lookback_years: 10, min_years: 3 }
+  thresholds: { low: *pct_low }
+  quality_notes: "Broader than the custody figure, but about seven weeks late."
+- id: dollar_reserve_share_change_1y
+  name: Dollar share of world reserves, 1-year change
+  units: pp
+  inputs: [{ series: dollar_reserve_share }]
+  transform: { type: change, periods: 4, as: difference }
+  history: { lookback_years: 10, min_years: 3 }
+  thresholds: { low: *pct_low }
+  quality_notes: "Three months late, and it falls when the dollar weakens even if no one sells."
+- id: gold_change_250d
+  name: Gold (GLD), 250-session change
+  units: "%"
+  inputs: [{ series: gld }]
+  transform: { type: change, periods: 250, as: percent }
+  thresholds:
+    high:
+      watch: { value: 10, basis: heuristic, rationale: "Round number. Gold has gained about this much in a year many times, so it only counts together with real yields." }
+      stress: { value: 20, basis: heuristic, rationale: "Round number. Gold has gained about this much in a year many times, so it only counts together with real yields." }
+      break: { value: 30, basis: heuristic, rationale: "Round number. Gold has gained about this much in a year many times, so it only counts together with real yields." }
+- id: us_real_10y_change_250d
+  name: US 10-year real yield, 250-session change
+  units: pp
+  inputs: [{ series: us_real_10y }]
+  transform: { type: change, periods: 250, as: difference }
+  thresholds:
+    high:
+      watch: { value: 0, basis: heuristic, rationale: "Zero means real yields are no lower than a year ago, so they do not explain a rise in gold." }
+      stress: { value: 0.5, basis: heuristic, rationale: "Zero means real yields are no lower than a year ago, so they do not explain a rise in gold." }
+      break: { value: 1, basis: heuristic, rationale: "Zero means real yields are no lower than a year ago, so they do not explain a rise in gold." }
+- id: dollar_change_250d
+  name: Broad dollar, 250-session change
+  units: "%"
+  inputs: [{ series: dollar_daily }]
+  transform: { type: change, periods: 250, as: percent }
+  thresholds:
+    low:
+      watch: { value: -2, basis: heuristic, rationale: "Round number. A fall this large in a year is more than noise." }
+      stress: { value: -5, basis: heuristic, rationale: "Round number. A fall this large in a year is more than noise." }
+      break: { value: -10, basis: heuristic, rationale: "Round number. A fall this large in a year is more than noise." }
+- id: us_euro_10y_gap_change_250d
+  name: US minus euro-area 10-year yield, 250-session change
+  units: pp
+  inputs: [{ series: us_10y }, { series: euro_10y, scale: -1 }]
+  combine: spread
+  transform: { type: change, periods: 250, as: difference }
+  thresholds:
+    high:
+      watch: { value: 0, basis: heuristic, rationale: "Zero means the US yield advantage is no smaller than a year ago, so it does not explain a weaker dollar." }
+      stress: { value: 0.5, basis: heuristic, rationale: "Zero means the US yield advantage is no smaller than a year ago, so it does not explain a weaker dollar." }
+      break: { value: 1, basis: heuristic, rationale: "Zero means the US yield advantage is no smaller than a year ago, so it does not explain a weaker dollar." }
+- id: term_premium_change_250d
+  name: 10-year term premium, 250-session change
+  units: pp
+  inputs: [{ series: term_premium_10y }]
+  transform: { type: change, periods: 250, as: difference }
+  history: { lookback_years: 10, min_years: 3 }
+  thresholds: { high: *pct_high }

@@ -1,0 +1,71 @@
+# Slow scenario: measured over 12 months, and judged over months, not days. The sudden version is term_premium_sell_america.yaml.
+id: dollar_trust_loss
+title: Loss of trust in the dollar (Suez-type)
+thesis: >-
+  A geopolitical setback makes other countries doubt US power and reliability, as Suez did for Britain.
+  Foreign governments slowly hold fewer Treasuries and more gold. The dollar then falls even though US yields stay higher, and the US pays more to borrow.
+  Unlike Britain, the US has no fixed exchange rate to defend, so the damage would show in who holds dollars, not in a run on reserves.
+status: watching
+created: "2026-12-27"
+my_notes: ""
+
+trigger:
+  text: A setback that damages US standing. This is your judgment, not a market test.
+  event: { name: Hormuz closure, start: "2026-02-28" }
+  rationale: Markets cannot show whether an event damaged trust, so the start date is set by hand.
+sustained_after_weekdays: 60 # about three months; the readings move slowly, so five days would mean nothing
+
+chain:
+  nodes: [foreign_governments_retreat, gold_despite_real_yields, dollar_despite_yields, us_borrowing_premium]
+  edges:
+    - from: foreign_governments_retreat
+      to: gold_despite_real_yields
+      mechanism: Governments that want fewer dollars have few large alternatives, and gold depends on no other country.
+      lag_days: [0, 365]
+    - from: foreign_governments_retreat
+      to: dollar_despite_yields
+      mechanism: Fewer steady buyers of dollar assets weaken the dollar even when US yields are attractive.
+      lag_days: [30, 365]
+    - from: dollar_despite_yields
+      to: us_borrowing_premium
+      mechanism: Holders who expect a weaker dollar want a higher yield to lend to the US for a long time.
+      lag_days: [0, 365]
+
+forks: [foreign_selling_reason, treasury_shock_cause]
+
+falsifiers:
+  - text: The dollar is up over the year along with the US yield advantage, so the usual link between them still holds.
+    when:
+      all:
+        - { indicator: dollar_change_250d, op: gt, value: 0 }
+        - { indicator: us_euro_10y_gap_change_250d, op: gt, value: 0 }
+  - text: Total foreign official holdings are up over the year while the New York Fed figure is down, so Treasuries are moving to other custodians and not being sold.
+    when:
+      all:
+        - { indicator: foreign_official_holdings_change_12m, op: gt, value: 0 }
+        - { indicator: foreign_custody_change_52w, op: lt, value: 0 }
+  - text: The dollar's share of world reserves is no lower than a year ago.
+    when: { indicator: dollar_reserve_share_change_1y, op: gte, value: 0 }
+  - text: Hormuz reopens on terms that other countries see as a US success.
+
+analogs:
+  - name: Suez and the pound
+    start: "1956-10-29"
+    end: "1967-11-18"
+    note: The run on the pound lasted weeks and ended when Britain agreed to withdraw. The 14% devaluation came 11 years later, after another Middle East war. One reading is that Suez exposed the pound's weakness and did not cause it.
+  - name: End of the dollar's link to gold
+    start: "1971-08-15"
+    end: "1973-03-31"
+    note: The closest US case. Foreign governments had been swapping dollars for gold, and the dollar then fell. It had a fixed exchange rate, which it does not have now.
+  - name: Reserve selling in 2022
+    start: "2022-03-01"
+    end: "2022-11-30"
+    note: The lookalike. Foreign holdings fell after Russia's reserves were frozen, but the dollar rose, which fits governments defending their own currencies.
+
+amplifiers:
+  - { note: "Sanctions or frozen reserves that make governments worry their dollars could be cut off." }
+  - { note: "Large US deficits that need steady foreign buyers." }
+  - { note: "Allies paying for oil, or settling trade, in other currencies." }
+dampeners:
+  - { note: "No other market is large and open enough to replace Treasuries." }
+  - { node: fed_liquidity_support, note: "Fed dollar lending to foreign central banks keeps them tied to the dollar." }

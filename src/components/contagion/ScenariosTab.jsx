@@ -51,12 +51,13 @@ function Shared({ part, names, titles }) {
 
 function Trigger({ scenario: s, board }) {
   if (!s.trigger) return null
-  const t = board.states.scenario[`${s.id}/trigger`], met = t?.state === 'met', n = s.trigger.within_weekdays
-  const status = met ? `Trigger met${t.last === board.asOf ? '' : `, last on ${fmtDate(t.last)}`}.` : t?.state === 'not_met' ? `Not triggered in the last ${n} weekdays.` : 'Trigger: no data.'
+  const { event } = s.trigger, t = board.states.scenario[`${s.id}/trigger`], met = t?.state === 'met', n = s.trigger.within_weekdays
+  const status = event ? (met ? `Started by: ${event.name}, ${fmtDate(event.start)}.` : `Not started. Counts from: ${event.name}, ${fmtDate(event.start)}.`)
+    : met ? `Trigger met${t.last === board.asOf ? '' : `, last on ${fmtDate(t.last)}`}.` : t?.state === 'not_met' ? `Not triggered in the last ${n} weekdays.` : 'Trigger: no data.'
   return (
     <details className="mb-2 text-sm">
       <summary className="cursor-pointer text-slate-400"><span className={met ? 'font-semibold text-slate-100' : 'text-slate-300'}>{status}</span> {s.trigger.text}</summary>
-      <p className="mt-1 text-[11px] text-slate-500">Test: {conditionLines(s.trigger.when, board.registry).join('; and ')}. Until it is met, this scenario is not marked building or sustained.</p>
+      <p className="mt-1 text-[11px] text-slate-500">{event ? s.trigger.rationale : `Test: ${conditionLines(s.trigger.when, board.registry).join('; and ')}. Until it is met, this scenario is not marked building or sustained.`}{s.sustained_after_weekdays ? ` It takes ${s.sustained_after_weekdays} weekdays to count as sustained.` : ''}</p>
     </details>
   )
 }

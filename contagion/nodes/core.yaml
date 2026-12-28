@@ -295,3 +295,37 @@
     - { id: oil_etf_change_5d, role: key, side: high }
     - { id: geo_news_level, role: supporting, side: high }
   quality_notes: "Shows a sudden shock, not its cause. Check the Geo Regime panel and log the event."
+
+# --- Loss of trust in the dollar: slow conditions measured over 12 months ---
+- id: foreign_governments_retreat
+  name: Foreign governments holding fewer Treasuries
+  description: Over a year, foreign central banks and governments cut the Treasuries they keep at the New York Fed.
+  rule: { type: worst_of_key }
+  indicators:
+    - { id: foreign_custody_change_52w, role: key, side: low }
+    - { id: foreign_official_holdings_change_12m, role: supporting, side: low }
+    - { id: dollar_reserve_share_change_1y, role: supporting, side: low }
+  quality_notes: "Holdings can also move to private custodians, which looks the same here."
+
+- id: gold_despite_real_yields
+  name: Gold up without lower real yields
+  description: Over a year gold rises while US real yields do not fall, so something other than interest rates is behind it.
+  rule: { type: at_least, count: 2 }
+  indicators:
+    - { id: gold_change_250d, role: key, side: high }
+    - { id: us_real_10y_change_250d, role: key, side: high }
+
+- id: dollar_despite_yields
+  name: Dollar down despite higher US yields
+  description: Over a year the dollar falls although US yields keep or widen their lead over euro-area yields.
+  rule: { type: at_least, count: 2 }
+  indicators:
+    - { id: dollar_change_250d, role: key, side: low }
+    - { id: us_euro_10y_gap_change_250d, role: key, side: high }
+
+- id: us_borrowing_premium
+  name: US paying more to borrow long term
+  description: Over a year investors want more extra yield for holding long-term US debt.
+  rule: { type: worst_of_key }
+  indicators:
+    - { id: term_premium_change_250d, role: key, side: high }

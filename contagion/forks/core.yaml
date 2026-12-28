@@ -226,3 +226,26 @@
       meaning: Oil jumped but has stopped rising, and the VIX curve is back to normal.
   otherwise: There was no recent oil shock, or the signs conflict.
   rationale: Heuristic cut-offs. Read this only after a known event, about a week in. If the dollar falls while the 10-year yield rises, the shock is also hurting trust in US assets; see the dollar, yields and gold test.
+
+- id: foreign_selling_reason
+  title: Foreign Treasury holdings vs dollar vs gold
+  question: Are foreign governments losing trust in the dollar, or selling to defend their own currencies?
+  shows: [foreign_custody_change_52w, dollar_change_250d, gold_change_250d]
+  branches:
+    - id: losing_trust
+      label: Losing trust in the dollar
+      when:
+        all:
+          - { indicator: foreign_custody_change_52w, op: lte, value: -3 }
+          - { indicator: dollar_change_250d, op: lte, value: -2 }
+          - { indicator: gold_change_250d, op: gte, value: 10 }
+      meaning: Holdings and the dollar are both down over a year while gold is up, which fits a move out of dollar assets.
+    - id: defending_currencies
+      label: Defending their currencies
+      when:
+        all:
+          - { indicator: foreign_custody_change_52w, op: lte, value: -3 }
+          - { indicator: dollar_change_250d, op: gte, value: 2 }
+      meaning: Holdings are down while the dollar is up, which fits governments selling Treasuries to support their own currencies.
+  otherwise: Foreign holdings are not down much, or the dollar and gold do not point one way.
+  rationale: Heuristic round numbers. Moves to private custodians can look like selling in both cases.

@@ -44,6 +44,16 @@ Dollar conditions now use our own daily estimate: ECB exchange rates with the Fe
 
 "Sell America" alarms move from 23 to 16 April 2025 and from 16 to 10 February 2026. January 2022 no longer raises one, because the dollar's fall was borderline. The trigger table above was scored with the Fed's index.
 
+## Eighth scenario: loss of trust in the dollar (Suez-type)
+
+Added 2026-12-27 from the user's thesis: a geopolitical setback slowly costs the US the trust that supports the dollar. It is separate from "sell America", which covers sudden moves. It counts from the Hormuz closure (28 February 2026, set by hand), uses 12-month measures, and needs 60 weekdays in a row to be sustained.
+
+- **Since Hormuz:** building on and off from March, mostly from 2 June to 4 November 2026, and sustained from 9 to 25 September. Foreign holdings, gold and (from mid-September) term premium were on. **The dollar condition was never on in 2026.**
+- **Before Hormuz**, ignoring the start date, the same readings would have been sustained once since 2017: June to August 2021, from a weaker dollar and higher term premium. Building alone was common, so it means little.
+- **The pattern started before Hormuz.** The "losing trust" fork reading was on for most of October 2025 to May 2026. That fits Suez exposing a weakness more than causing one, and it is also evidence that Hormuz was not the cause.
+- **On 27 December 2026:** 1 of 4 on (foreign holdings, down 7.5% in a year). The dollar is up, which meets one falsifier, and the fork reads "Defending their currencies".
+- Levels for gold, the dollar, real yields and the yield gap are round numbers set before this replay. There is no modern US case to test against.
+
 ## Known weaknesses
 
 - **"Sell America" did not reach half its conditions in April 2025**, its closest match. Gold, the dollar, long yields and Treasury volatility each came on, but not together, and term premium and foreign holdings never did. The fork test did show "Selling US assets" for a few days.

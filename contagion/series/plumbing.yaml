@@ -29,7 +29,7 @@
   params: { release: H41, package: 7c037361d7d4efc82b17dcd09ff94755, columns: [RESH4FG_N.WW], divide_by: 1000 }
   frequency: weekly
   expected_lag_days: 1
-  stale_after_days: 10
+  stale_after_days: 14 # a holiday can delay the release by several days
   revised: false
   status: verified
 - id: ust_leveraged_short

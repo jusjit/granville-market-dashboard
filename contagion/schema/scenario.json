@@ -12,16 +12,19 @@
     "my_notes": { "type": "string" },
     "trigger": {
       "description": "What must happen before this scenario can be building or sustained. Leave it out if any mix of its conditions is enough.",
-      "type": "object", "additionalProperties": false, "required": ["text", "when", "within_weekdays", "rationale"],
+      "type": "object", "additionalProperties": false, "required": ["text", "rationale"],
+      "oneOf": [{ "required": ["when", "within_weekdays"], "not": { "required": ["event"] } }, { "required": ["event"], "not": { "anyOf": [{ "required": ["when"] }, { "required": ["within_weekdays"] }, { "required": ["same_dates"] }] } }],
       "properties": {
         "text": { "type": "string", "minLength": 15 },
         "when": { "$ref": "common.json#/definitions/condition" },
+        "event": { "description": "A real event picked by hand, instead of a test. It counts from start until end, or for good.", "type": "object", "additionalProperties": false, "required": ["name", "start"], "properties": { "name": { "$ref": "common.json#/definitions/text" }, "start": { "$ref": "common.json#/definitions/date" }, "end": { "$ref": "common.json#/definitions/date" } } },
         "within_weekdays": { "type": "integer", "minimum": 1, "maximum": 130, "description": "How long the trigger counts after the last day it was met." },
         "same_dates": { "type": "boolean", "description": "Compare every indicator on the latest day that all of them cover. Use it when one is published later than the others. Tests may then name indicators only." },
         "needs": { "type": "integer", "minimum": 1, "description": "Conditions that must be on. Default: half of those with data." },
         "rationale": { "type": "string", "minLength": 15 }
       }
     },
+    "sustained_after_weekdays": { "type": "integer", "minimum": 5, "maximum": 250, "description": "Weekdays in a row before building becomes sustained. Default 5." },
     "chain": {
       "type": "object", "additionalProperties": false, "required": ["nodes", "edges"],
       "properties": {
