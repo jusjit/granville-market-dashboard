@@ -1,6 +1,6 @@
 # The five added scenarios: how they behaved in the past
 
-Replayed 2026-12-27 over every weekday since April 2013, with the 90th percentile levels and the rules in `REPLAY_RULES.md`. These scenarios have not been tuned. An alarm means at least half of a scenario's conditions with data were on. "False" means no test episode was under way and the S&P 500 did not close 5% lower within 60 days.
+Replayed 2026-12-27 over every weekday since April 2013, with the 90th percentile levels and the rules in `REPLAY_RULES.md`. The table shows the scenarios as first built, before triggers. An alarm means at least half of a scenario's conditions with data were on. "False" means no test episode was under way and the S&P 500 did not close 5% lower within 60 days.
 
 | Scenario | Alarms | In a test episode | Other market stress | False |
 |---|---|---|---|---|
@@ -18,7 +18,25 @@ A scenario is "building" while at least half of its conditions with data are on,
 
 Scenarios share conditions (14 of 32 are in more than one), so alarms are not independent. The 61 alarms came from 28 separate market stretches, and the 27 sustained ones from 12. The AI and private credit scenarios were on together on 101 days, and on none of them did both have a condition of their own on. The dashboard lists shared and unique conditions for this reason.
 
-Two background sources were added on 2026-12-27: a geopolitical news index and the euro-area 10-year yield. They do not switch any condition on.
+Two background sources were added on 2026-12-27: a geopolitical news index and the euro-area 10-year yield. They do not switch any condition on, but the triggers below use them.
+
+## Triggers (added 2026-12-27)
+
+Three scenarios now need a specific event before they can be building or sustained. **The rules were chosen after looking at this same history, so expect them to do worse on new events.**
+
+| Scenario | Trigger | Alarms before | Alarms after | False after |
+|---|---|---|---|---|
+| AI capex cut and neocloud default | AI chip suppliers well behind the market, or AI borrowers under pressure, in the last 20 weekdays | 9 | 1 | 0 |
+| Geopolitical shock (template) | Unusually heavy geopolitical news plus a jump in oil or gold, in the last 10 weekdays | 19 | 4 | 2 |
+| Term premium and "sell America" | Dollar down sharply, stocks down, US yields up more than euro-area yields over the same 20 sessions, in the last 20 weekdays. Then 2 of 7 conditions | 8 | 4 | 1 |
+
+- Remaining alarms: AI in April 2025; geopolitical in September 2020 (false), February 2022 (Ukraine, "false" only because stocks did not fall another 5%), August 2022 and March 2026; "sell America" in February 2018 (false), January 2022, April 2025 and February 2026.
+- Across all seven scenarios, alarms fall from 61 to 34 (false 29 to 14). Counting only sustained ones, 27 to 20 (false 11 to 6). The same test episodes are flagged before their worst day as without triggers.
+- The AI and private credit scenarios no longer overlap on any past day.
+- The AI scenario now has a single past case, so its record says almost nothing.
+- Triggers confirm more than they warn. "Sell America" came on 23 April 2025, after the stock market low, partly because the dollar index is published about a week late.
+- The replay assumes the news index is always six days old. Live it can be faster, because it is read as soon as it is updated.
+- A first version compared last week's dollar with today's stocks and yields and gave 8 alarms with 5 false. `same_dates` fixes that mismatch.
 
 ## Known weaknesses
 

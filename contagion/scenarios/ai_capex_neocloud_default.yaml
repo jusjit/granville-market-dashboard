@@ -8,6 +8,15 @@ status: watching
 created: "2026-12-27"
 my_notes: ""
 
+trigger:
+  text: AI chip suppliers fall well behind the market, or AI borrowers find it harder to refinance.
+  when:
+    any:
+      - { node: ai_demand_doubts, at_least: watch }
+      - { node: ai_refinancing_stress, at_least: watch }
+  within_weekdays: 20
+  rationale: Heuristic. Most of the other conditions are shared with the private credit scenario, so without this it would light up with no AI problem.
+
 chain:
   nodes: [ai_demand_doubts, ai_refinancing_stress, private_credit_discounts, alt_manager_stress, life_insurer_stress, credit_spreads_widening]
   edges:

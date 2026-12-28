@@ -8,6 +8,19 @@ status: watching
 created: "2026-12-27"
 my_notes: ""
 
+trigger:
+  text: Over the same 20 sessions the dollar falls sharply, stocks fall, and US yields rise by more than euro-area yields.
+  when:
+    all:
+      - { indicator: dollar_change_20d, side: low, at_least: watch }
+      - { indicator: us_10y_change_20d, op: gt, value: 0 }
+      - { indicator: us_euro_10y_gap_change_20d, op: gt, value: 0 }
+      - { indicator: spx_change_20d, op: lt, value: 0 }
+  same_dates: true # the dollar index is published about a week after the others
+  within_weekdays: 20
+  needs: 2
+  rationale: Heuristic, chosen after looking at 2013 to 2026. Higher US yields normally lift the dollar, so all of these together are unusual. Auctions, term premium and foreign holdings move slowly, so two conditions are enough.
+
 chain:
   nodes: [weak_long_auctions, term_premium_rising, long_end_selloff, dollar_falling, gold_rising, foreign_custody_falling, treasury_volatility]
   edges:

@@ -403,6 +403,8 @@
   units: "%"
   inputs: [{ series: gld }]
   transform: { type: change, periods: 10, as: percent }
+  history: { lookback_years: 10, min_years: 3 }
+  thresholds: { high: *pct_high }
 - id: term_premium_change_20d
   name: 10-year term premium, 20-session change
   units: pp
@@ -714,3 +716,16 @@
   history: { lookback_years: 10, min_years: 3 }
   thresholds: { high: *pct_high }
   quality_notes: "A wider gap usually lifts the dollar. A wider gap with a falling dollar is the unusual mix behind the sell America idea."
+- id: geo_news_vs_60d
+  name: "Geopolitical news, compared with the 60 days before"
+  units: "times"
+  inputs: [{ series: geo_news_index }]
+  transform: { type: vs_average, periods: 60 }
+  history: { lookback_years: 10, min_years: 3 }
+  thresholds: { high: *pct_high }
+  quality_notes: "Finds a jump in coverage even when the level was already high."
+- id: spx_change_20d
+  name: "S&P 500, 20-session change"
+  units: "%"
+  inputs: [{ series: spx }]
+  transform: { type: change, periods: 20, as: percent }

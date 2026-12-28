@@ -71,6 +71,7 @@ export function conditionLines(c, registry) {
   if (c.any) return [c.any.flatMap(x => conditionLines(x, registry)).join(', or ')]
   if (c.node) return [`${registry.nodes[c.node].name} at ${nodeState(c.at_least).label.toLowerCase()} or worse`]
   const ind = registry.indicators[c.indicator]
+  if (c.at_least) return [`${ind.name} at ${nodeState(c.at_least).label.toLowerCase()} or worse`]
   return [`${ind.name} ${OPS[c.op]} ${withUnits(c.value, ind.units)}`]
 }
 
@@ -95,6 +96,7 @@ export function eventText(e, registry) {
     return f ? `${f.title}: ${read(e.from_state)} → ${read(e.to_state)}` : e.subject_id
   }
   if (e.subject_id.endsWith('/stage')) return `Stage: ${STAGE[e.from_state]?.label ?? e.from_state} → ${STAGE[e.to_state]?.label ?? e.to_state}`
+  if (e.subject_id.endsWith('/trigger')) return `Trigger ${{ met: 'met', not_met: 'no longer met', no_data: 'cannot be checked' }[e.to_state] ?? e.to_state}: ${registry.scenarios[e.subject_id.split('/')[0]]?.trigger?.text ?? ''}`
   const [scenario, falsifier] = e.subject_id.split('/falsifier_')
   if (falsifier) {
     const text = registry.scenarios[scenario]?.falsifiers[falsifier - 1]?.text ?? ''

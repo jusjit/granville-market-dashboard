@@ -49,6 +49,18 @@ function Shared({ part, names, titles }) {
   )
 }
 
+function Trigger({ scenario: s, board }) {
+  if (!s.trigger) return null
+  const t = board.states.scenario[`${s.id}/trigger`], met = t?.state === 'met', n = s.trigger.within_weekdays
+  const status = met ? `Trigger met${t.last === board.asOf ? '' : `, last on ${fmtDate(t.last)}`}.` : t?.state === 'not_met' ? `Not triggered in the last ${n} weekdays.` : 'Trigger: no data.'
+  return (
+    <details className="mb-2 text-sm">
+      <summary className="cursor-pointer text-slate-400"><span className={met ? 'font-semibold text-slate-100' : 'text-slate-300'}>{status}</span> {s.trigger.text}</summary>
+      <p className="mt-1 text-[11px] text-slate-500">Test: {conditionLines(s.trigger.when, board.registry).join('; and ')}. Until it is met, this scenario is not marked building or sustained.</p>
+    </details>
+  )
+}
+
 function OverlapNote({ overlap: o }) {
   if (o.shared.length === 0) return null
   return (
@@ -120,10 +132,11 @@ function Card({ scenario: s, board, part, onNode, onForks }) {
       </header>
 
       <div>
+        <Trigger scenario={s} board={board} />
         {raised && (
           <p className="mb-2 text-sm text-slate-300">
             <span className={`mr-2 rounded px-1.5 py-0.5 text-xs font-semibold ${stage.state === 'sustained' ? 'bg-amber-300 text-slate-950' : 'border border-amber-300 text-amber-300'}`}>{STAGE[stage.state].label}</span>
-            At least half on for {stage.value} weekday{stage.value === 1 ? '' : 's'}, since {fmtDate(stage.since)}.
+            {s.trigger?.needs ? `At least ${s.trigger.needs} conditions` : 'At least half'} on for {stage.value} weekday{stage.value === 1 ? '' : 's'}, since {fmtDate(stage.since)}.
           </p>
         )}
         <Progress scenario={s} board={board} names={names} onNode={onNode} />

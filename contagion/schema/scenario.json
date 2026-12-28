@@ -10,6 +10,18 @@
     "status": { "enum": ["active", "watching", "archived"] },
     "created": { "$ref": "common.json#/definitions/date" },
     "my_notes": { "type": "string" },
+    "trigger": {
+      "description": "What must happen before this scenario can be building or sustained. Leave it out if any mix of its conditions is enough.",
+      "type": "object", "additionalProperties": false, "required": ["text", "when", "within_weekdays", "rationale"],
+      "properties": {
+        "text": { "type": "string", "minLength": 15 },
+        "when": { "$ref": "common.json#/definitions/condition" },
+        "within_weekdays": { "type": "integer", "minimum": 1, "maximum": 130, "description": "How long the trigger counts after the last day it was met." },
+        "same_dates": { "type": "boolean", "description": "Compare every indicator on the latest day that all of them cover. Use it when one is published later than the others. Tests may then name indicators only." },
+        "needs": { "type": "integer", "minimum": 1, "description": "Conditions that must be on. Default: half of those with data." },
+        "rationale": { "type": "string", "minLength": 15 }
+      }
+    },
     "chain": {
       "type": "object", "additionalProperties": false, "required": ["nodes", "edges"],
       "properties": {

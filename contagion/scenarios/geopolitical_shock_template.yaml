@@ -11,6 +11,19 @@ status: watching
 created: "2026-12-27"
 my_notes: ""
 
+trigger:
+  text: Geopolitical news is unusually heavy, and oil or gold jumps.
+  when:
+    all:
+      - any:
+          - { indicator: geo_news_vs_60d, side: high, at_least: watch }
+          - { indicator: geo_news_level, side: high, at_least: stress }
+      - any:
+          - { indicator: oil_etf_change_5d, side: high, at_least: watch }
+          - { indicator: gold_change_10d, side: high, at_least: watch }
+  within_weekdays: 10
+  rationale: Heuristic, chosen after looking at 2013 to 2026. Tells a geopolitical shock from an ordinary market drop. The news index updates on Mondays, so the trigger can be a week or more late.
+
 chain:
   nodes: [risk_off_shock, oil_supply_shock, equity_vol_shock, gold_rising, inflation_expectations_rising, credit_spreads_widening]
   edges:
