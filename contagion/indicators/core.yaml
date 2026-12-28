@@ -549,7 +549,7 @@
       stress: { value: -5, basis: heuristic, rationale: "Starting guess; nothing has been entered yet to calibrate it." }
       break: { value: -10, basis: heuristic, rationale: "Starting guess; nothing has been entered yet to calibrate it." }
 - id: insurer_downgrades
-  name: "Life insurer rating downgrades in the quarter"
+  name: "Life insurer groups downgraded in the quarter"
   units: "count"
   inputs: [{ series: insurer_rating_downgrades }]
   transform: { type: level }

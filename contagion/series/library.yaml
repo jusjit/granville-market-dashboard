@@ -426,7 +426,7 @@
   status: manual
   quality_notes: "Total for Microsoft, Alphabet, Amazon and Meta. Keep the method the same each quarter."
 - id: insurer_rating_downgrades
-  name: "Life insurer rating downgrades in the quarter"
+  name: "Life insurer groups downgraded in the quarter"
   units: "count"
   source: "Rating agency releases"
   adapter: manual
@@ -435,6 +435,7 @@
   stale_after_days: 110
   revised: true
   status: manual
+  quality_notes: "US life and annuity insurers. Counted by group: several companies under one owner count once, and so do cuts by several agencies. Found by searching news and agency releases, so some may be missed."
 - id: bdc_pik_share
   name: "BDC income paid in kind (PIK)"
   units: "% of income"
