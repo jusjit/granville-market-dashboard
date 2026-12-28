@@ -267,6 +267,7 @@
   rule: { type: worst_of_key }
   indicators:
     - { id: dollar_change_20d, role: key, side: low }
+    - { id: broad_dollar_change_20d, role: supporting, side: low }
     - { id: us_euro_10y_gap_change_20d, role: supporting, side: high }
 
 - id: gold_rising

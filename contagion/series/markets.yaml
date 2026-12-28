@@ -126,3 +126,22 @@
   revised: false
   status: verified
   quality_notes: Listed March 2025.
+- id: dollar_daily
+  name: Dollar index, daily estimate
+  units: index
+  source: Calculated from European Central Bank reference rates (via frankfurter.app) with Federal Reserve H.10 weights
+  adapter: ecb_basket
+  params:
+    base: USD
+    start: "2010-01-01" # 100 on this day. Never change it: every stored value depends on it.
+    # Add a block with a later "from" when the Fed publishes new weights. Never edit an old block, or all stored history changes.
+    # https://www.federalreserve.gov/releases/h10/weights/default.htm
+    weights:
+      - from: "2010-01-01"
+        values: { AUD: 1.436, BRL: 1.889, CAD: 12.769, CNY: 10.891, HKD: 1.070, IDR: 0.688, INR: 3.351, ILS: 0.874, JPY: 5.182, KRW: 3.621, MYR: 1.439, MXN: 14.801, PHP: 0.621, SEK: 0.624, SGD: 2.212, CHF: 2.975, THB: 1.426, GBP: 5.246, EUR: 21.007 }
+  frequency: daily
+  expected_lag_days: 0
+  stale_after_days: 5
+  revised: false
+  status: verified
+  quality_notes: Our estimate, not the Fed's figure. Covers 19 of its 26 currencies (92% by weight). 20-day changes have a 0.96 correlation with the official index. Rates are set about 8:15am New York, so moves in the US day show up the next day. The 2026 weights are used for all past years.

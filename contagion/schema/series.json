@@ -8,7 +8,7 @@
     "name": { "$ref": "common.json#/definitions/text" },
     "units": { "type": "string", "minLength": 1 },
     "source": { "$ref": "common.json#/definitions/text" },
-    "adapter": { "enum": ["treasury", "nyfed", "fed_kim_wright", "fed_ddp", "eia", "mof_japan", "ecb_fx", "cftc_tff", "cboe", "tradier", "ofr", "irates", "bls", "bea", "boe", "tic", "auctions", "nyfed_hhdc", "ecb_yield", "gpr", "manual"] },
+    "adapter": { "enum": ["treasury", "nyfed", "fed_kim_wright", "fed_ddp", "eia", "mof_japan", "ecb_fx", "cftc_tff", "cboe", "tradier", "ofr", "irates", "bls", "bea", "boe", "tic", "auctions", "nyfed_hhdc", "ecb_yield", "gpr", "ecb_basket", "manual"] },
     "params": { "type": "object" },
     "frequency": { "enum": ["intraday", "daily", "weekly", "monthly", "quarterly"] },
     "expected_lag_days": { "type": "integer", "minimum": 0, "description": "Calendar days from the observation date to publication. Replay uses it to avoid lookahead." },

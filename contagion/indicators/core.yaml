@@ -395,7 +395,7 @@
 - id: dollar_change_10d
   name: Broad dollar, 10-session change
   units: "%"
-  inputs: [{ series: broad_dollar }]
+  inputs: [{ series: dollar_daily }]
   transform: { type: change, periods: 10, as: percent }
   quality_notes: The Fed publishes this index once a week, so it can be a week behind. The UUP fund is fresher but drops each December when it pays its dividend.
 - id: gold_change_10d
@@ -650,11 +650,11 @@
 - id: dollar_change_20d
   name: "Broad dollar, 20-session change"
   units: "%"
-  inputs: [{ series: broad_dollar }]
+  inputs: [{ series: dollar_daily }]
   transform: { type: change, periods: 20, as: percent }
   history: { lookback_years: 10, min_years: 3 }
   thresholds: { low: *pct_low }
-  quality_notes: "Published weekly, so it can be a week behind."
+  quality_notes: "Our daily estimate of the Fed's broad dollar index, which itself comes out about a week late."
 - id: gold_change_60d
   name: "Gold (GLD), 60-session change"
   units: "%"
@@ -729,3 +729,11 @@
   units: "%"
   inputs: [{ series: spx }]
   transform: { type: change, periods: 20, as: percent }
+- id: broad_dollar_change_20d
+  name: "Broad dollar, official Fed index, 20-session change"
+  units: "%"
+  inputs: [{ series: broad_dollar }]
+  transform: { type: change, periods: 20, as: percent }
+  history: { lookback_years: 10, min_years: 3 }
+  thresholds: { low: *pct_low }
+  quality_notes: "Checks our daily estimate. Published weekly, so it can be a week behind."

@@ -34,9 +34,15 @@ Three scenarios now need a specific event before they can be building or sustain
 - Across all seven scenarios, alarms fall from 61 to 34 (false 29 to 14). Counting only sustained ones, 27 to 20 (false 11 to 6). The same test episodes are flagged before their worst day as without triggers.
 - The AI and private credit scenarios no longer overlap on any past day.
 - The AI scenario now has a single past case, so its record says almost nothing.
-- Triggers confirm more than they warn. "Sell America" came on 23 April 2025, after the stock market low, partly because the dollar index is published about a week late.
+- Triggers confirm more than they warn. "Sell America" came on 23 April 2025, after the stock market low, partly because the dollar index was then published about a week late (see the next section).
 - The replay assumes the news index is always six days old. Live it can be faster, because it is read as soon as it is updated.
 - A first version compared last week's dollar with today's stocks and yields and gave 8 alarms with 5 false. `same_dates` fixes that mismatch.
+
+## Daily dollar index (switched 2026-12-27)
+
+Dollar conditions now use our own daily estimate: ECB exchange rates with the Fed's weights, 19 of 26 currencies, 92% by weight. Its 20-day changes have a 0.96 correlation with the Fed's index and usually differ by about 0.2 points. The Fed's index is kept as a check.
+
+"Sell America" alarms move from 23 to 16 April 2025 and from 16 to 10 February 2026. January 2022 no longer raises one, because the dollar's fall was borderline. The trigger table above was scored with the Fed's index.
 
 ## Known weaknesses
 
