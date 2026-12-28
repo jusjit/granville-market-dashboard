@@ -62,6 +62,34 @@ function Trigger({ scenario: s, board }) {
   )
 }
 
+// One line per labelled part, such as "Changed: ...".
+function BriefingText({ text }) {
+  return text.split('\n').map(line => {
+    const at = line.indexOf(': ')
+    return <p key={line}><span className="font-semibold text-slate-100">{line.slice(0, at + 1)}</span>{line.slice(at + 1)}</p>
+  })
+}
+
+function Briefing({ briefings }) {
+  const [latest, ...earlier] = briefings ?? []
+  if (!latest) return null
+  return (
+    <section className={`${CARD} p-4 text-sm text-slate-300 lg:col-span-2`}>
+      <h3 className="mb-2 text-base font-semibold text-slate-100">Briefing, {fmtDate(latest.as_of)}</h3>
+      <div className="max-w-prose space-y-2"><BriefingText text={latest.text} /></div>
+      <p className="mt-3 text-[11px] text-slate-500">{latest.model === 'plain' ? 'Written by code from the stored readings' : 'Partly written by AI and checked against the stored readings'}. A new one appears only when a reading changes.</p>
+      {earlier.length > 0 && (
+        <details className="mt-1">
+          <summary className={SUMMARY}>Earlier briefings</summary>
+          <div className="mt-2 max-w-prose space-y-4 text-xs text-slate-400">
+            {earlier.map(b => <div key={b.id} className="space-y-1"><p className="text-slate-300">{fmtDate(b.as_of)}</p><BriefingText text={b.text} /></div>)}
+          </div>
+        </details>
+      )}
+    </section>
+  )
+}
+
 function OverlapNote({ overlap: o }) {
   if (o.shared.length === 0) return null
   return (
@@ -195,6 +223,7 @@ export default function ScenariosTab({ board, onNode, onForks }) {
   const shared = overlap(board.registry, board.states)
   return (
     <div className="grid items-start gap-4 lg:grid-cols-2">
+      <Briefing briefings={board.briefings} />
       <OverlapNote overlap={shared} />
       {list.map(s => <Card key={s.id} scenario={s} board={board} part={shared.byScenario[s.id]} onNode={onNode} onForks={onForks} />)}
     </div>

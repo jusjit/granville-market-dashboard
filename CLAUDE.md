@@ -610,7 +610,7 @@ REST API.
   current quotes, not historical — SPY/VIXY backfill not available via
   Finnhub.
 
-## Contagion Scenario Engine (Phases 0-5 live)
+## Contagion Scenario Engine (Phases 0-6)
 Replaced Macro Conditions, which is gone from both sites; private dashboard only (approved 2026-12-27). Plan and data findings: `docs/contagion/PHASE0_REPORT.md`. User checkpoints: after Phase 1, after Phase 5.
 - **Config, not code**: `contagion/{series,indicators,nodes,forks,scenarios}/*.yaml`, schemas in `contagion/schema/`. A new scenario = one YAML file. Edit YAML, then `npm run contagion` (validates, writes `lib/contagion/registry.mjs`; commit both). `npm run build` and CI fail on invalid or out-of-date config.
 - **series** = raw data, stored once (source, lag, licence). **indicators** = series + transform + thresholds, each with a rationale and basis. **nodes** use `key` (sets state) or `supporting` (context) indicators; no weights. **forks** are shared discriminator tests.
@@ -648,6 +648,11 @@ Replaced Macro Conditions, which is gone from both sites; private dashboard only
   - `imf_cofer` adapter: dollar share of reserves, one series. IMF terms allow storing with attribution but ban bulk automated downloads, so do not add many IMF series.
   - Background sources: `gpr` adapter (Caldara-Iacoviello news index, Stata file read by `readStata`, updated Mondays) and `ecb_yield` (euro-area 10-year). Supporting indicators, and used by triggers.
   - **Triggers**: optional `trigger` block in a scenario file (`text`, `when`, `within_weekdays`, `rationale`, optional `needs` and `same_dates`). Until it has been met recently the stage stays `none`. Used by AI capex, geopolitical template and "sell America". Stored as `<id>/trigger`. A trigger can instead name a real `event` with a start date. `sustained_after_weekdays` sets a longer wait for slow scenarios. Use `same_dates` when a test mixes a late series (such as the Fed's weekly dollar index) with current ones. Conditions can also test an indicator's level: `{ indicator, side, at_least }`.
+  - **Daily briefing (Phase 6, 2026-12-27)**: `lib/contagion/briefing.mjs`, run at the end of each ingest and shown above the scenario cards. Code picks the facts and writes the bottom line and caution; `gemini-3-flash-preview` through 1min.ai words only "Changed" and "Unchanged".
+    - `draftFault` rejects a draft with over 150 words, a number that is not in the facts, a wrong or misplaced condition state, a reading date given as a change date, or forecast and trade words. Three tries, then `plainBriefing` (stored with model `plain`). These checks exist because early drafts got states wrong; do not loosen them.
+    - Written only when a condition, fork, stage, trigger or falsifier changed since the last one (`inputs.last_event`), after cancelling moves that reversed. Links alone, and quiet sources dropping out, do not count. Stored in `contagion_briefings` (append-only) with its facts and rejected drafts.
+    - `node scripts/contagion-states.mjs --save` marks its changes `rerun`, so config edits are not reported as market moves. Run it before the next scheduled update after any config change.
+    - Try it without storing: `node scripts/contagion-briefing.mjs --from=2025-04-02 --to=2025-04-07` (`--facts` skips the model).
   - `params.start` drops unusable early history (BNO has an unadjusted split on 2013-08-29).
   - Map: `readableLayout` widens a crowded map and it scrolls sideways; single scenarios must fit 320 px (tested).
   - Do not trim `expected` lists or edit episodes to improve the score.

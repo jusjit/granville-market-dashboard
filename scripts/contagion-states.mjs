@@ -1,7 +1,7 @@
 // Prints what the engine reads, using stored data.
 //   node scripts/contagion-states.mjs                     today, prints only
 //   node scripts/contagion-states.mjs --as-of=2024-08-05  a past date, using only values published by then
-//   node scripts/contagion-states.mjs --save              today, and stores states and changes
+//   node scripts/contagion-states.mjs --save              today, and stores states and changes (use after editing config; the briefing treats these changes as edits)
 import fs from 'node:fs'
 import { createEngine } from '../lib/contagion/engine.mjs'
 import { createDb, nyToday } from '../lib/contagion/ingest.mjs'
@@ -18,7 +18,7 @@ const today = nyToday()
 const asOf = process.argv.find(a => a.startsWith('--as-of='))?.slice(8)
 let result
 if (process.argv.includes('--save') && !asOf) {
-  const saved = await runStates({ registry, db, today })
+  const saved = await runStates({ registry, db, today, rerun: true })
   result = saved.result
   console.log(`stored ${saved.stored} states, ${saved.events.length} changes`)
   for (const e of saved.events) console.log(`  changed: ${e.kind} ${e.subject_id}: ${e.from_state} -> ${e.to_state}`)

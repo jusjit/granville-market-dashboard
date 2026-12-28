@@ -3,7 +3,7 @@
 //   GET ?view=board          config, latest states, recent changes and notes (&as_of=YYYY-MM-DD replays a past date)
 //   GET ?view=episode&id=x   daily states through one past episode
 //   GET ?view=lines&ids=a,b  chart lines for indicators, or raw series as series:<id> (optional &from=YYYY-MM-DD)
-//   POST ?action=ingest      fetch all series, then update states (cron, Bearer SNAPSHOT_SECRET; optional &only=id,id)
+//   POST ?action=ingest      fetch all series, update states, then write a briefing if a reading changed (cron, Bearer SNAPSHOT_SECRET; optional &only=id,id)
 //   POST ?action=manual      store a hand-entered value (signed-in browser)
 //   POST ?action=annotate    store a dated note (signed-in browser)
 //   POST ?action=hide-note   retire a note without deleting it (signed-in browser)
@@ -12,9 +12,10 @@
 import { createHash, timingSafeEqual } from 'node:crypto'
 import registry from '../lib/contagion/registry.mjs'
 import { annotationRow, createDb, healthReport, isDate, manualRow, nyToday, runIngest } from '../lib/contagion/ingest.mjs'
-import { runStates } from '../lib/contagion/states.mjs'
+import { askModel, runBriefing } from '../lib/contagion/briefing.mjs'
+import { runStates, stateRows } from '../lib/contagion/states.mjs'
 import { REPLAY_START } from '../lib/contagion/replay.mjs'
-import { boardView, episodeView, linesView, replayBoard } from '../lib/contagion/views.mjs'
+import { boardView, byKind, episodeView, linesView, replayBoard } from '../lib/contagion/views.mjs'
 
 const equal = (a, b) => {
   const [x, y] = [a, b].map(v => createHash('sha256').update(String(v)).digest())
@@ -66,10 +67,14 @@ export default async function handler(req, res) {
       const { run_id, results } = await runIngest({ registry, db, env: process.env, only, today })
       const failed = results.filter(r => r.status === 'error').map(r => ({ series: r.series_id, error: r.error }))
       const sum = k => results.reduce((n, r) => n + r[k], 0)
-      const { events } = await runStates({ registry, db, today })
+      const { result, events } = await runStates({ registry, db, today })
+      // A failed briefing must not fail the data update. The next run picks up the same changes.
+      const ask = prompt => askModel(prompt, { key: process.env.ONEMIN_KEY })
+      const briefing = await runBriefing({ registry, db, states: byKind(stateRows(result)), asOf: today, ask })
+        .then(b => (b.written ? b.model : 'no change'), e => { console.error('briefing', e); return `failed: ${e.message}` })
       // One source being down is normal and shows in Data health. Only a total failure is an error here.
       return res.status(results.length && failed.length === results.length ? 502 : 200)
-        .json({ run_id, series: results.length, rows_new: sum('rows_new'), rows_revised: sum('rows_revised'), state_changes: events.length, failed })
+        .json({ run_id, series: results.length, rows_new: sum('rows_new'), rows_revised: sum('rows_revised'), state_changes: events.length, briefing, failed })
     }
     if (action === 'manual' || action === 'annotate') {
       const { row, error } = (action === 'manual' ? manualRow : annotationRow)(registry, req.body, today)
